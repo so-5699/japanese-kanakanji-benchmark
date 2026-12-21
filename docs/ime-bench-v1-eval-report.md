@@ -4,7 +4,7 @@
 - 対象データ: `data/ime-bench-v1-1000.jsonl`（通常入力1,000問、805,618 bytes、SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）
 - 内容: 既存850問（c-0001〜c-0850）＋新規150問（c-0851〜c-1000）の通常入力1,000問。
 - 予測ログ: `predictions/*.json`（23評価行×1,000問）
-- 集計: `docs/summary_v1_1000.json`／`docs/ime-bench-v1-eval-results.csv`（23行の横長表）／`docs/ime-bench-v1-eval-breakdowns.csv`（1,196行の層別縦長表）
+- 集計: `docs/ime-bench-v1-eval-summary.json`／`docs/ime-bench-v1-eval-results.csv`（23行の横長表）／`docs/ime-bench-v1-eval-breakdowns.csv`（1,196行の層別縦長表）
 - 数値表記: パーセンテージ（%）および `pt` 差分は、生の正解件数に基づく比率から小数第3位を四捨五入（ROUND_HALF_UP）して小数第2位まで表示する。`pt` 差分は丸め前の生値同士の差を四捨五入している。
 
 ## 1. 概要

@@ -56,7 +56,7 @@ configs:
 - 層別の傾向：表記の書き分けを扱う `orthography` の23行平均が 69.87% で最も低く、続いて `smartphone_short` 70.13%、`long_context` 75.70% でした。`long_context` の中では複数文の `multi_sentence` が 69.19% です。全23行が正解した問題は 432問（43.20%）です。
 - 端数処理：パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
-同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/summary_v1_1000.json` と同一内容です）。
+同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同一内容です）。
 
 ## ファイル構成
 
