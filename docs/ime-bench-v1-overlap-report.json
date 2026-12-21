@@ -132,7 +132,7 @@
       "unique_items": 1847
     },
     {
-      "group": "しんさんの既存公開データセット群",
+      "group": "so-5699 の既存公開データセット群",
       "files": [
         {
           "path": "hf-crosslink8/data/dokeiiongo.jsonl",
@@ -222,7 +222,7 @@
     "kkc_survey/src/nya3/*.json（ime-bench-src/AJIMEE-Bench/JWTD_v2 と同一の複製）",
     "kkc_survey/src/zero/*（ime-bench-src/ZeroConvert-IME 由来の複製）",
     "hf-dokeiiongo / hf-doonigigo / hf-hirakiwake / hf-jukujikun / hf-kougo / hf-josushi / hf-ijidokun の各 *_zenz_format.jsonl（hf-crosslink8/data と同系統の複製）",
-    "clean-eval-for-athena/ood_clean_set.jsonl（しんさんの既存公開データセット群からの派生評価セット。原典データで照合済み）"
+    "clean-eval-for-athena/ood_clean_set.jsonl（so-5699 の既存公開データセット群からの派生評価セット。原典データで照合済み）"
   ],
   "unavailable_sources": [
     {
@@ -310,7 +310,7 @@
             "ime-bench-v1-f-0104"
           ]
         },
-        "しんさんの既存公開データセット群": {
+        "so-5699 の既存公開データセット群": {
           "distinct_target_ids": 0,
           "ids": []
         },
@@ -932,7 +932,7 @@
             "ime-bench-v1-f-0126"
           ]
         },
-        "しんさんの既存公開データセット群": {
+        "so-5699 の既存公開データセット群": {
           "distinct_target_ids": 0,
           "ids": []
         },
@@ -1886,7 +1886,7 @@
             "ime-bench-v1-c-0307"
           ]
         },
-        "しんさんの既存公開データセット群": {
+        "so-5699 の既存公開データセット群": {
           "distinct_target_ids": 0,
           "ids": []
         },
@@ -2337,7 +2337,7 @@
         "ime-bench-v1-f-0139"
       ],
       "by_group_ids": {
-        "しんさんの既存公開データセット群": [
+        "so-5699 の既存公開データセット群": [
           "ime-bench-v1-c-0110",
           "ime-bench-v1-c-0256",
           "ime-bench-v1-c-0258",
@@ -2501,7 +2501,7 @@
           "distinct_target_ids": 0,
           "ids": []
         },
-        "しんさんの既存公開データセット群": {
+        "so-5699 の既存公開データセット群": {
           "distinct_target_ids": 11,
           "ids": [
             "ime-bench-v1-c-0110",
@@ -2567,7 +2567,7 @@
           "view": "full",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full"
@@ -2575,7 +2575,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "313",
               "kind": "full"
@@ -2835,7 +2835,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -2886,13 +2886,13 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "surface"
@@ -2912,7 +2912,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -2963,13 +2963,13 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "surface"
@@ -2989,7 +2989,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -3143,7 +3143,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -3161,7 +3161,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -3315,7 +3315,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -3701,7 +3701,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -3770,49 +3770,49 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "621",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "621",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "560",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "560",
               "kind": "surface"
@@ -3838,7 +3838,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -3907,49 +3907,49 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "621",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "621",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "560",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "560",
               "kind": "surface"
@@ -3972,7 +3972,7 @@
           "source_count": 11,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -4035,13 +4035,13 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "368",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "368",
               "kind": "surface"
@@ -4058,7 +4058,7 @@
           "source_count": 11,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -4121,13 +4121,13 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "368",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "368",
               "kind": "surface"
@@ -5040,7 +5040,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -5194,7 +5194,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -5216,7 +5216,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -5370,7 +5370,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -5682,7 +5682,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -5836,7 +5836,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -5858,7 +5858,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -6012,7 +6012,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -6428,7 +6428,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -6582,7 +6582,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -6605,7 +6605,7 @@
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
             "ZeroConvert-IME",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -6759,7 +6759,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "full"
@@ -7132,7 +7132,7 @@
           "source_count": 8,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -7183,7 +7183,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "555",
               "kind": "full"
@@ -7200,7 +7200,7 @@
           "source_count": 8,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -7251,7 +7251,7 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "555",
               "kind": "full"
@@ -7268,7 +7268,7 @@
           "source_count": 10,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -7313,25 +7313,25 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "surface"
@@ -7450,7 +7450,7 @@
           "source_count": 10,
           "source_groups": [
             "Tatoeba 日本語文（一般文コーパス）",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "full",
@@ -7495,25 +7495,25 @@
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "surface"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "full"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "surface"
@@ -7631,7 +7631,7 @@
           "ime-bench-v1-f-0108",
           "ime-bench-v1-f-0109"
         ],
-        "しんさんの既存公開データセット群": [
+        "so-5699 の既存公開データセット群": [
           "ime-bench-v1-c-0256",
           "ime-bench-v1-c-0258",
           "ime-bench-v1-c-0267",
@@ -7697,7 +7697,7 @@
           "distinct_target_ids": 0,
           "ids": []
         },
-        "しんさんの既存公開データセット群": {
+        "so-5699 の既存公開データセット群": {
           "distinct_target_ids": 13,
           "ids": [
             "ime-bench-v1-c-0256",
@@ -7762,7 +7762,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7770,7 +7770,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "reading"
@@ -7788,7 +7788,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7796,7 +7796,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "624",
               "kind": "reading"
@@ -7813,7 +7813,7 @@
           "view": "input",
           "source_count": 4,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7821,25 +7821,25 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "1090",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "621",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "558",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "560",
               "kind": "reading"
@@ -7891,7 +7891,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7899,7 +7899,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "368",
               "kind": "reading"
@@ -7949,7 +7949,7 @@
           "source_count": 3,
           "source_groups": [
             "AJIMEE-Bench (JWTD_v2)",
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7969,7 +7969,7 @@
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/doonigigo.jsonl",
               "id": "150",
               "kind": "reading"
@@ -7985,7 +7985,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -7993,7 +7993,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "624",
               "kind": "reading"
@@ -8010,7 +8010,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8018,7 +8018,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "624",
               "kind": "reading"
@@ -8035,7 +8035,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8043,7 +8043,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_kansaiben.jsonl",
               "id": "624",
               "kind": "reading"
@@ -8060,7 +8060,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8068,7 +8068,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_jmd.jsonl",
               "id": "501",
               "kind": "reading"
@@ -8084,7 +8084,7 @@
           "view": "input",
           "source_count": 1,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8092,7 +8092,7 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/doonigigo.jsonl",
               "id": "1440",
               "kind": "reading"
@@ -8108,7 +8108,7 @@
           "view": "input",
           "source_count": 7,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8116,43 +8116,43 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "325",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "366",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/hirakiwake.jsonl",
               "id": "448",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_jmd.jsonl",
               "id": "244",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "555",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "reading"
@@ -8200,7 +8200,7 @@
           "view": "clean_input",
           "source_count": 3,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8208,19 +8208,19 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_jmd.jsonl",
               "id": "217",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "reading"
@@ -8236,7 +8236,7 @@
           "view": "input",
           "source_count": 3,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8244,19 +8244,19 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kc_jmd.jsonl",
               "id": "217",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "556",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/kougo.jsonl",
               "id": "557",
               "kind": "reading"
@@ -8272,7 +8272,7 @@
           "view": "clean_input",
           "source_count": 3,
           "source_groups": [
-            "しんさんの既存公開データセット群"
+            "so-5699 の既存公開データセット群"
           ],
           "source_kinds": [
             "reading"
@@ -8280,19 +8280,19 @@
           "matched_texts": [],
           "sources": [
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/dokeiiongo.jsonl",
               "id": "811",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/josushi.jsonl",
               "id": "172",
               "kind": "reading"
             },
             {
-              "group": "しんさんの既存公開データセット群",
+              "group": "so-5699 の既存公開データセット群",
               "file": "hf-crosslink8/data/josushi.jsonl",
               "id": "36",
               "kind": "reading"

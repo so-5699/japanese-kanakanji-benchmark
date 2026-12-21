@@ -657,7 +657,7 @@
         "unique_items": 1847
       },
       {
-        "group": "しんさんの既存公開データセット群",
+        "group": "so-5699 の既存公開データセット群",
         "files": [
           {
             "path": "hf-crosslink8/data/dokeiiongo.jsonl",
@@ -747,7 +747,7 @@
       "kkc_survey/src/nya3/*.json（ime-bench-src/AJIMEE-Bench/JWTD_v2 と同一の複製）",
       "kkc_survey/src/zero/*（ime-bench-src/ZeroConvert-IME 由来の複製）",
       "hf-dokeiiongo / hf-doonigigo / hf-hirakiwake / hf-jukujikun / hf-kougo / hf-josushi / hf-ijidokun の各 *_zenz_format.jsonl（hf-crosslink8/data と同系統の複製）",
-      "clean-eval-for-athena/ood_clean_set.jsonl（しんさんの既存公開データセット群からの派生評価セット。原典データで照合済み）"
+      "clean-eval-for-athena/ood_clean_set.jsonl（so-5699 の既存公開データセット群からの派生評価セット。原典データで照合済み）"
     ],
     "unavailable_sources": [
       {
@@ -990,7 +990,7 @@
           "ime-bench-v1-f-0139"
         ],
         "by_group_ids": {
-          "しんさんの既存公開データセット群": [
+          "so-5699 の既存公開データセット群": [
             "ime-bench-v1-c-0110",
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0258",
@@ -1090,7 +1090,7 @@
             "ime-bench-v1-f-0108",
             "ime-bench-v1-f-0109"
           ],
-          "しんさんの既存公開データセット群": [
+          "so-5699 の既存公開データセット群": [
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0258",
             "ime-bench-v1-c-0267",

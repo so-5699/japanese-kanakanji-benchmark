@@ -14,6 +14,21 @@
 - 最終監査フォロー c-0502差し替え・読み違い2ペア削除（2026-12-19）: 最終監査の残り1件。`ime-bench-v1-c-0502` を `input`=`タキレンタロウノコウジョウノツキヲレンシュウスル`、`expected`=`滝廉太郎の荒城の月を練習する`、`acceptable`=[] に差し替え（`split: dev`、`stratum: proper_noun`、`category: unpredictable_name`、`context_type: left`、`left_context: 音楽の授業で、`、`tags: ["unpredictable-name", "proper-noun", "addon-dictionary"]`、`difficulty: 3`、`requires_addon_dict: true`、`license: CC BY 4.0` は維持）。あわせて仕様書 §3.3 の表記ゆれ辞書から読み違いの2ペア（`ベートーベン`／`ベートーヴェン`、`ジェネレーティブ`／`ジェネレイティブ`）を削除した。生成元 `data_proper.py`・`audit_fixes.py` を同期し、`build_partial.py --save` で3つの JSONL を再生成（変更は c-0502 のみ、`split` 600/400 不変）。全自動検証・重複検査はエラー0件・流用0件。該当1問のみ全23評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した。`acceptable` 付与は 247問（空 753問）→ **246問（空 754問）**。
 - 最終監査フォロー 3問修正（2026-12-19）: 最終監査で指摘された3問を修正した。`ime-bench-v1-c-0392` は `input` を `コベツニテストヲサイシッコウスル`→`コベツニテストヲサイジッコウスル`、`ime-bench-v1-c-0395` は `input` を `カエリチノタイプヲメイカクニスル`→`カエリチノカタヲメイカクニスル`、`ime-bench-v1-c-0475` は `input`/`expected` を `セイセイエーアイヲベンキョウスル`/`生成AIを勉強する` に差し替え（`acceptable` は空、その他属性・`split` 維持）。生成元 `data_tech.py`・`data_proper.py`・`audit_fixes.py`・`reading_check.py` を同期し、`build_partial.py --save` で3つの JSONL を再生成。`v1lib.validate_common`・`validate_strengthened`・`reading_check` の全自動検証と `overlap_check.py` はエラー0件・流用0件。該当3問のみ全23評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した（`split` 600/400 不変）。
 
+## この文書で使う用語
+
+- **通常入力850問（Clean Track）**: 誤タップのない正しい読みを変換する問題。`track: clean`。
+- **誤タップあり150問（Flick Typo Track）**: フリック入力の誤タップが混じった読みを扱う問題。`track: flick_typo`。
+  - **誤タップを直す問題（`flick_repair`）**: 112問。誤った読みを元の正しい読みに戻せるかを見る。
+  - **誤補正チェック（正しい入力を書き換えない問題、`flick_preserve`）**: 38問。正しい入力を余計に書き換えずにそのまま変換できるかを見る。
+- **dev / test（split）**: 問題の分かれ方。`dev` は開発・調整用の600問、`test` は評価用の400問。
+- **End-to-End**: タイポ補正とかな漢字変換をまとめて1回で行う方式。
+- **Converter-only**: タイポ補正をかけず、変換器だけを通す方式。
+- **strict Acc@1**: 出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えた正解率。
+- **MinCER**: 正解との文字単位の編集距離を正解の文字数で割った値（正解候補との最小値）。小さいほど良い。
+- **汚染（学習データとの重複）**: テスト問題がモデルの学習データに混ざり、実力以上に点数が高く出ること。
+- **非ブラインド（オープン公開・自己採点用）**: 正解を含めて全問公開しており、隠したテストセットによる評価ではないこと。
+- **12-gram**: 12文字続きの並び。既存データとの重複を見つけるために使う。
+
 ## 0. 公開位置づけ・ライセンス・出典境界（最終確認指摘 2-a・3 対応）
 
 - **公開位置づけ（非ブラインド・オープン公開）**: 本ベンチマーク v1.0 は、`test` 400問を含む**全1,000問を正解ラベル（`expected` / `acceptable` / `forbidden`）付きでオープン公開する自己採点用ベンチマーク**であり、隠しテストセットによる**ブラインド評価ではない**。全問が公開情報として誰でも利用できる。
@@ -21,8 +36,8 @@
 - **ライセンス**: 本データセット（本番1,000問＋サンプル100問）の公開ライセンスは **CC BY 4.0**（SPDX: `CC-BY-4.0`、https://creativecommons.org/licenses/by/4.0/ ）。出典表示とライセンス明示の下で再利用・改変・再配布できる。全レコードの `source` は `original`、全1,000問のレコード内 `license` フィールドも `CC BY 4.0` に統一済み、`counts.license_public` は全1,000問が CC BY 4.0。
 - **出典・継承境界（要旨）**:
   - **独自作成分**: 全1,000問の例文・読み（`input` / `clean_input`）・`expected`・`acceptable`・`forbidden`・各問のタグ付け・`difficulty`・`unit`・文脈・`split`・フリック誤タップ設計（位置・文字・キー・方向・修飾）・許容解策定ルール・検証スクリプト。すべて本プロジェクトの書き下ろし。
-  - **継承した部分**: `typo.error_type` のフリック誤り型分類のうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）は、しんさん公開の `so-5699/japanese-flick-typo-correction-benchmark`（データ: **CC BY 4.0** / コード: Apache-2.0。重複検査時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問）の分類を継承（分類名・枠組みのみ。問題文・読み・正解・許容解は不使用）。本ベンチ向けに `modifier_mismatch`・`prolonged`・`nasal` を追加し、`modifier_extra` は採用しない。
-  - **参照のみ（データ不使用）**: AJIMEE-Bench（JWTD_v2: JWTD 由来データ CC BY-SA 3.0、独自ドメイン項目 CC0 1.0、評価コード CC0 1.0）からタグ語彙の一部・評価観点（MinCER 等）・dev/test 構成の着想。ZeroConvert-IME（独自部分 All Rights Reserved、ベンチデータの再配布ライセンスは不明記）はカテゴリ構成・評価観点の着想と比較参考のみ。Tatoeba 日本語文（CC BY 2.0 FR）としんさんの既存公開データセット群は重複検査の照合対象のみ。
+  - **継承した部分**: `typo.error_type` のフリック誤り型分類のうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）は、so-5699 が公開する `so-5699/japanese-flick-typo-correction-benchmark`（データ: **CC BY 4.0** / コード: Apache-2.0。重複検査時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問）の分類を継承（分類名・枠組みのみ。問題文・読み・正解・許容解は不使用）。本ベンチ向けに `modifier_mismatch`・`prolonged`・`nasal` を追加し、`modifier_extra` は採用しない。
+  - **参照のみ（データ不使用）**: AJIMEE-Bench（JWTD_v2: JWTD 由来データ CC BY-SA 3.0、独自ドメイン項目 CC0 1.0、評価コード CC0 1.0）からタグ語彙の一部・評価観点（MinCER 等）・dev/test 構成の着想。ZeroConvert-IME（独自部分 All Rights Reserved、ベンチデータの再配布ライセンスは不明記）はカテゴリ構成・評価観点の着想と比較参考のみ。Tatoeba 日本語文（CC BY 2.0 FR）とso-5699 の既存公開データセット群は重複検査の照合対象のみ。
   - 詳細な対応表・出典 URL・適用ライセンスは `work/ime-bench-v1-spec.md` §7.1、manifest の `license_scope` を参照。
 - **レコード内 `license` フィールド（2026-12-19 最終公開監査指摘 A 対応）**: 凍結 JSONL（`ime-bench-v1-1000.jsonl`・`ime-bench-v1-clean-850.jsonl`・`ime-bench-v1-flick-150.jsonl`）の全1,000問のレコード内 `license` フィールドを **`CC BY 4.0`** に統一した（生成スクリプト `v1lib.py` の旧 `CC0-1.0` 出力も修正済み）。`input` / `expected` / `acceptable` / `forbidden` / `split` 等の採点対象・問題内容は変更しておらず、23評価行の再推論は不要。この変更に伴い3ファイルの bytes・SHA-256・MD5 を再発行し、本レポート§4・manifest・仕様書・評価レポートの記載を新しい値に差し替えた。
 
@@ -265,19 +280,19 @@
 | ZeroConvert-IME | `ime-bench-src/ZeroConvert-IME/data/kana_kanji_ime_realistic_testset.jsonl` | 160 |
 | ZeroConvert-IME | `ime-bench-src/ZeroConvert-IME/data/typo_benchmark_300.jsonl` | 300 |
 | so-5699/japanese-flick-typo-correction-benchmark | `flick-benchmark/benchmark/data.jsonl` | 1847 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/dokeiiongo.jsonl` | 1641 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/doonigigo.jsonl` | 1671 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/hirakiwake.jsonl` | 528 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/ijidokun.jsonl` | 1522 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/josushi.jsonl` | 3726 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/jukujikun.jsonl` | 735 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kc_ita.jsonl` | 879 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kc_jmd.jsonl` | 1298 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kc_kansaiben.jsonl` | 1290 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kc_kvj_train.jsonl` | 14055 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kc_kvj_valid.jsonl` | 1224 |
-| しんさんの既存公開データセット群 | `hf-crosslink8/data/kougo.jsonl` | 648 |
-| しんさんの既存公開データセット群 | `hf-chimei/upload/chimei_zenz_format.jsonl` | 1200 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/dokeiiongo.jsonl` | 1641 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/doonigigo.jsonl` | 1671 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/hirakiwake.jsonl` | 528 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/ijidokun.jsonl` | 1522 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/josushi.jsonl` | 3726 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/jukujikun.jsonl` | 735 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kc_ita.jsonl` | 879 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kc_jmd.jsonl` | 1298 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kc_kansaiben.jsonl` | 1290 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kc_kvj_train.jsonl` | 14055 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kc_kvj_valid.jsonl` | 1224 |
+| so-5699 の既存公開データセット群 | `hf-crosslink8/data/kougo.jsonl` | 648 |
+| so-5699 の既存公開データセット群 | `hf-chimei/upload/chimei_zenz_format.jsonl` | 1200 |
 | Tatoeba 日本語文（一般文コーパス） | `zenz_ds/jpn_sentences.tsv.bz2` | 249014 |
 | **合計（延べ）** | | **285,333** |
 
@@ -288,10 +303,10 @@
 | AJIMEE-Bench (JWTD_v2) | 5 | 1,456 | 628 | v2 evaluation_items（628問）が v1 200問＋v2-add 428問を包含。dev 298＋test 130＝v2-add 428、legacy_v1／v1 evaluation_items は v1 200問と同一内容。 |
 | ZeroConvert-IME | 13 | 2,599 | 1,259 | common の各ベンチと data/* の原型テストセットが重なるため固有項目数は延べより少ない。 |
 | so-5699/japanese-flick-typo-correction-benchmark | 1 | 1,847 | 1,847 | 1,847問（重複検査時点で参照したローカル版〔2026-12-17 凍結〕。現行公開版は仕様修正後の 1,800問。データ CC BY 4.0）。 |
-| しんさんの既存公開データセット群 | 13 | 30,417 | 30,417 | hf-crosslink8/data の12ファイル＋hf-chimei の計13ファイル（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）。 |
+| so-5699 の既存公開データセット群 | 13 | 30,417 | 30,417 | hf-crosslink8/data の12ファイル＋hf-chimei の計13ファイル（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）。 |
 | Tatoeba 日本語文（一般文コーパス） | 1 | 249,014 | 249,014 | work/zenz_ds/jpn_sentences.tsv.bz2（249,014文、一般文コーパス）。 |
 
-- 複製の扱い（重複計上を避けるため照合対象に1系統のみ使用）: `kkc_survey/src/nya3/*.json（ime-bench-src/AJIMEE-Bench/JWTD_v2 と同一の複製）`、`kkc_survey/src/zero/*（ime-bench-src/ZeroConvert-IME 由来の複製）`、`hf-dokeiiongo / hf-doonigigo / hf-hirakiwake / hf-jukujikun / hf-kougo / hf-josushi / hf-ijidokun の各 *_zenz_format.jsonl（hf-crosslink8/data と同系統の複製）`、`clean-eval-for-athena/ood_clean_set.jsonl（しんさんの既存公開データセット群からの派生評価セット。原典データで照合済み）`。
+- 複製の扱い（重複計上を避けるため照合対象に1系統のみ使用）: `kkc_survey/src/nya3/*.json（ime-bench-src/AJIMEE-Bench/JWTD_v2 と同一の複製）`、`kkc_survey/src/zero/*（ime-bench-src/ZeroConvert-IME 由来の複製）`、`hf-dokeiiongo / hf-doonigigo / hf-hirakiwake / hf-jukujikun / hf-kougo / hf-josushi / hf-ijidokun の各 *_zenz_format.jsonl（hf-crosslink8/data と同系統の複製）`、`clean-eval-for-athena/ood_clean_set.jsonl（so-5699 の既存公開データセット群からの派生評価セット。原典データで照合済み）`。
 - 未取得のため照合できなかった外部コーパス: 日本語 Wikipedia ダンプ（ローカルに実体なし（未取得））、zenz-v2.5-dataset（train_wikipedia / train_llm-jp-corpus-v3）（ローカルに実体なし（未取得））、llm-jp-corpus（ローカルに実体なし（未取得））。
 
 ### 5.2 完全一致（正規化後）
@@ -354,31 +369,31 @@
 
 - 一致したのは、いずれも短い定型句・基本表現だけ（最長は「よろしくお願いいたします」の13文字）。例: 「よろしくお願いします」「お願いします」「お疲れさまでした／お疲れ様でした」「今日は天気がいい」「ファイルを保存する」「ログインができない」「傘を持っていく」「雨が降る」「橋を渡る」「身長をはかる／身長を測る」「来週の予定を確認する」「明日の予定を確認する」「ちょっと待ってて」「風が強い」。
 - 外部側の出題文と本データの文脈付き文が同一という例はない。`full` 一致の4問（c-0104・c-0379・f-0067・f-0104）は、本データでは文脈を持たない短句（「ファイルを保存する」等）が、flick-benchmark の短い左文脈＋語（「ファイルを」＋「保存する」等）の連結と等しくなったもの。c-0776「傘を」・c-0779「風が」・c-0803「景色が」・c-0812「交差点を」は flick-benchmark の左文脈に現れる2〜4文字の断片との一致で、本データでは長い左右文脈の中の文の一部。
-- 一致元は ZeroConvert-IME と so-5699 フリック訂正ベンチのみ（内訳は上の表）。**AJIMEE-Bench (JWTD_v2)・しんさんの既存公開データセット群・Tatoeba 日本語文との完全一致は 0問**。
+- 一致元は ZeroConvert-IME と so-5699 フリック訂正ベンチのみ（内訳は上の表）。**AJIMEE-Bench (JWTD_v2)・so-5699 の既存公開データセット群・Tatoeba 日本語文との完全一致は 0問**。
 
 ### 5.3 文字 12-gram の重複
 
 | 観点 | 一致した問題（ID数） | グループ別内訳（1問が複数グループに一致する場合は重複計上） |
 |---|---:|---|
-| surface（full / target / acceptable） | **41** | ZeroConvert-IME 13問／しんさんの既存公開データセット群 11問／Tatoeba 日本語文（一般文コーパス） 38問 |
-| reading（input / clean_input） | **19** | AJIMEE-Bench (JWTD_v2) 3問／ZeroConvert-IME 4問／しんさんの既存公開データセット群 13問 |
+| surface（full / target / acceptable） | **41** | ZeroConvert-IME 13問／so-5699 の既存公開データセット群 11問／Tatoeba 日本語文（一般文コーパス） 38問 |
+| reading（input / clean_input） | **19** | AJIMEE-Bench (JWTD_v2) 3問／ZeroConvert-IME 4問／so-5699 の既存公開データセット群 13問 |
 
 **グループ別の該当ID**
 
 - **surface 12-gram**（41問）
   - ZeroConvert-IME（13問）: `ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0259`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0271`、`ime-bench-v1-c-0277`、`ime-bench-v1-c-0278`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0305`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0316`、`ime-bench-v1-c-0320`、`ime-bench-v1-f-0118`
-  - しんさんの既存公開データセット群（11問）: `ime-bench-v1-c-0110`、`ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0269`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0320`、`ime-bench-v1-c-0816`、`ime-bench-v1-c-0836`、`ime-bench-v1-f-0066`
+  - so-5699 の既存公開データセット群（11問）: `ime-bench-v1-c-0110`、`ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0269`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0320`、`ime-bench-v1-c-0816`、`ime-bench-v1-c-0836`、`ime-bench-v1-f-0066`
   - Tatoeba 日本語文（一般文コーパス）（38問）: `ime-bench-v1-c-0111`、`ime-bench-v1-c-0112`、`ime-bench-v1-c-0204`、`ime-bench-v1-c-0218`、`ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0259`、`ime-bench-v1-c-0261`、`ime-bench-v1-c-0262`、`ime-bench-v1-c-0264`、`ime-bench-v1-c-0266`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0269`、`ime-bench-v1-c-0271`、`ime-bench-v1-c-0272`、`ime-bench-v1-c-0275`、`ime-bench-v1-c-0277`、`ime-bench-v1-c-0279`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0305`、`ime-bench-v1-c-0314`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0316`、`ime-bench-v1-c-0317`、`ime-bench-v1-c-0320`、`ime-bench-v1-c-0321`、`ime-bench-v1-c-0611`、`ime-bench-v1-c-0681`、`ime-bench-v1-c-0714`、`ime-bench-v1-c-0737`、`ime-bench-v1-c-0753`、`ime-bench-v1-c-0815`、`ime-bench-v1-c-0816`、`ime-bench-v1-c-0836`、`ime-bench-v1-f-0041`、`ime-bench-v1-f-0062`、`ime-bench-v1-f-0066`、`ime-bench-v1-f-0139`
 - **reading 12-gram**（19問）
   - AJIMEE-Bench (JWTD_v2)（3問）: `ime-bench-v1-c-0268`、`ime-bench-v1-c-0271`、`ime-bench-v1-c-0290`
   - ZeroConvert-IME（4問）: `ime-bench-v1-c-0201`、`ime-bench-v1-f-0042`、`ime-bench-v1-f-0108`、`ime-bench-v1-f-0109`
-  - しんさんの既存公開データセット群（13問）: `ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0269`、`ime-bench-v1-c-0290`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0320`、`ime-bench-v1-c-0431`、`ime-bench-v1-c-0476`、`ime-bench-v1-c-0816`、`ime-bench-v1-f-0062`、`ime-bench-v1-f-0086`
+  - so-5699 の既存公開データセット群（13問）: `ime-bench-v1-c-0256`、`ime-bench-v1-c-0258`、`ime-bench-v1-c-0267`、`ime-bench-v1-c-0269`、`ime-bench-v1-c-0290`、`ime-bench-v1-c-0304`、`ime-bench-v1-c-0315`、`ime-bench-v1-c-0320`、`ime-bench-v1-c-0431`、`ime-bench-v1-c-0476`、`ime-bench-v1-c-0816`、`ime-bench-v1-f-0062`、`ime-bench-v1-f-0086`
 
 **内容確認（12-gram）**
 
 - 実際の最長共通部分文字列は surface **17文字**（例: 「すみません、もう一度ゆっくり言って」「はじめまして、どうぞよろしくお願い」「で、いつもお世話になっております。」「のほど、よろしくお願いいたします。」）、reading **16文字**（例: 「ライシュウノヨテイヲカクニンスル」）。文全体の一致ではない。
 - 一致の内容は、ビジネス定型句（「いつもお世話になっております」「よろしくお願いいたします」「お忙しいところ恐れ入りますが、」「ご確認のうえ、ご回答」「改めてご連絡いたします」等）、一般的な依頼・挨拶表現（「すみません、もう一度ゆっくり言って」「はじめまして、どうぞよろしくお願い」「お返事ありがとうございます」等）、短い語句・言い回しに限られる。
-- 先行ベンチとの関係: AJIMEE-Bench は surface 12-gram 0問（読みで3問: c-0268・c-0271・c-0290。定型句の一部で、文脈・文面は別）、so-5699 フリック訂正ベンチは surface・reading とも 0問、ZeroConvert-IME は surface 13問・reading 4問（すべて定型句・基本表現）。しんさんの既存公開データセット群・Tatoeba 日本語文との一致も一般表現の重なりに限られる。
+- 先行ベンチとの関係: AJIMEE-Bench は surface 12-gram 0問（読みで3問: c-0268・c-0271・c-0290。定型句の一部で、文脈・文面は別）、so-5699 フリック訂正ベンチは surface・reading とも 0問、ZeroConvert-IME は surface 13問・reading 4問（すべて定型句・基本表現）。so-5699 の既存公開データセット群・Tatoeba 日本語文との一致も一般表現の重なりに限られる。
 - 結論: 既存ベンチ・外部コーパスの文を写した・改変したとみなせる箇所はない。12-gram 一致は定型表現・一般表現の偶然の重なりで、本ベンチの独自作成分（全1,000問の例文・読み・正解・許容解・フリック誤タップ設計）を侵すものではない。
 
 ## 6. 注記

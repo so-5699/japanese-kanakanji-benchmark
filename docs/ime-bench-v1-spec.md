@@ -2,7 +2,7 @@
 
 - 正式名称: **日本語フリック入力 かな漢字変換ベンチマーク**（英語名・リポジトリ名: `japanese-flick-kanakanji-benchmark`、公開予定: `so-5699/japanese-flick-kanakanji-benchmark`）
 - 作成日: 2026-12-18（JST）
-- 状態: v1.0 本番仕様（2026-12-19 本番配分確定：**Clean Track 850問 ／ Flick Typo Track 150問＝計1,000問**。サンプル100問・許容表記ルール・v2 難度調整ルールは従来どおり併記）
+- 状態: v1.0 本番仕様（2026-12-19 本番配分確定：**通常入力850問（Clean Track） ／ 誤タップあり150問（Flick Typo Track）＝計1,000問**。サンプル100問・許容表記ルール・v2 難度調整ルールは従来どおり併記）
 - 改訂（2026-12-19 監査対応）: 監査レポート全指摘を反映。**`input` と Flick の `clean_input` をすべて全角カタカナに統一**（「インプットはカタカナにしてすべて」）・acceptable 表記ゆれ辞書の全1,000問への機械適用・long_context 170問の60〜150文字化と `unit`/`category` 整合・検証スクリプトの強化（文字種／Flick単一要素変化／`expected`と`forbidden`の整合／long_context整合）・split の層化再割当。
 - 改訂（2026-12-19 再監査対応）: 再監査レポートの残存指摘（Critical・Major・Minor）を反映。both群（c-0715〜c-0729）の右文脈の継ぎ目修復、c-0687/c-0681/c-0430、acceptable 辞書から「収めた／納めた」除外・「ください／下さい」「後で／あとで」追加、仕様上の許容上限（`acceptable` 配列の最大件数）を4→8件に拡張、GA4 の読みを `ジーエーフォー`（c-0353）に変更、`observed_is_common_reading` を再判定。**split は salt を変えず凍結維持**。
 - 改訂（2026-12-19 最終整理）: 最終再監査の残存 Minor 1件（f-0040 の `observed_is_common_reading` を true→false。`ハナジ` は助詞「は」をまたぐため）と任意3件（c-0726「今はもう閉まってしまった」・c-0718「ベランダに出てみたら」・c-0739「包丁を研ぐ」）を反映。ユーザー判断により c-0359 は GA4 差し替え前の元問題（QRコード・tech_web / latin_abbrev / left / d2）へ戻し、GA4 問題は c-0353 の1問のみ。`observed_is_common_reading` は **22/112問＝19.64%**。**split 凍結維持（変更0件）、全自動検証エラー0件**。
@@ -24,13 +24,29 @@
 
 ---
 
+## この文書で使う用語
+
+- **通常入力850問（Clean Track）**: 誤タップのない正しい読みを、正しく漢字かな表記に変換できるかを見る問題。`track: clean`。
+- **誤タップあり150問（Flick Typo Track）**: フリック入力の誤タップが混じった読みを扱う問題。`track: flick_typo`。内訳は次の2つ。
+  - **誤タップを直す問題（`flick_repair`）**: 112問。誤った読み（`input`）を元の正しい読み（`clean_input`）に戻し、変換できるかを見る。
+  - **誤補正チェック（正しい入力を書き換えない問題、`flick_preserve`）**: 38問。誤タップのない正しい入力を、余計に別の語へ書き換えずにそのまま変換できるかを見る。
+- **dev / test（split）**: 問題の分かれ方。`dev` は開発・調整用の600問、`test` は評価用の400問。
+- **End-to-End**: タイポ補正とかな漢字変換をまとめて1回で行う方式。
+- **Converter-only**: タイポ補正をかけず、変換器だけを通す方式。
+- **strict Acc@1**: 出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えた正解率。主指標。
+- **width Acc@1**: 全角の英数字・記号を半角に直してから数えた正解率。
+- **MinCER**: 正解との文字単位の編集距離を正解の文字数で割った値（正解候補との最小値）。小さいほど良い。
+- **汚染**: テスト問題がモデルの学習データに混ざり、実力以上に点数が高く出ること。
+- **非ブラインド（オープン公開・自己採点用）**: 正解を含めて全問公開しており、隠したテストセットによる評価ではないこと。
+- **12-gram**: 12文字続きの並び。既存データとの重複を見つけるために使う。
+
 ## 0. 目的と基本方針
 
 - **名称・公開先（2026-12-19 確定）**: 本ベンチマークの正式名称は **日本語フリック入力 かな漢字変換ベンチマーク**、英語名・リポジトリ名は `japanese-flick-kanakanji-benchmark`（公開予定: `so-5699/japanese-flick-kanakanji-benchmark`）。問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*`（`ime-bench-v1-c-0001`〜`c-0850`、`ime-bench-v1-f-0001`〜`f-0150`）を維持する。
 
 0. **主対象は「スマホに載る軽量モデル × 日本語フリック入力」**。このベンチは、スマホの12キーフリックで打った短い読みを、文脈込みで正しい日本語に変換できるかを測る。主指標の比較表・順位・相関は **xsmall / small / nano / 33M / M5 クラス**（スマホ搭載可能なモデル）で行い、`medium` 以上の PC 前提モデルは参考欄に置く。
 1. **日本語かな漢字変換を、スマホの実使用に寄せて測る**。長文ビジネス文書やWikipedia調の文章より、スマホの短文・チャット・検索・メモ、文節〜1文の変換、直前の会話文脈を評価の中心に置く。
-2. **総数 1,000問（1問 = 0.1%）**。内訳は **Clean Track 850問** ＋ **Flick Typo Track 150問**（誤タップあり `flick_repair` 112問 ＋ 正常かな維持 `flick_preserve` 38問）。Clean 850問は旧700問の8層比率（20/10/10/10/10/10/10/20%）を比例維持した配分。
+2. **総数 1,000問（1問 = 0.1%）**。内訳は **通常入力850問（Clean Track）** ＋ **誤タップあり150問（Flick Typo Track）**（誤タップを直す問題 `flick_repair` 112問 ＋ 誤補正チェック `flick_preserve` 38問）。通常入力850問は旧700問の8層比率（20/10/10/10/10/10/10/20%）を比例維持した配分。
 3. **難易度は「難しい寄り」に振り、実測で識別力のある難度帯に収める**。従来の辞書ベース IME や軽量 LLM が実際に落としやすい難所（diff 2・3）を **85%（722問）**、過剰補正を防ぐ基本・維持枠（diff 1）を **15%（128問）** にする。簡単な文ばかりで 98% が出るテストにはしない。さらに **v2 難度調整ルール（§2.2・§2.5・§10.7）**: 実測で上位モデルが全問正解してしまう d2 は、文脈依存の同音異義語・数詞/助数詞・表記規範・複合動詞/サ変動詞・固有名詞/IT語などの難所へ差し替える。目安として **上位モデル（sweet-zenz-v1.2-small / shuntelligence-M5 等）でも Clean 80〜85% 前後、zenz-v3.2 small/xsmall クラスが 70% 前後**に収まり、力の差が順位・スコアに表れる難度分布とする。
 4. **完全新規の書き下ろし（外部テキスト流用なし）**。Wikipedia・青空文庫・既存コーパス・既存ベンチからの抜き出し・改変は禁止。すべて実生活・スマホ入力に即した書き下ろし文とする。
 5. **許容表記と禁止表記を分離する**。表記ゆれで不当に減点されないよう `acceptable`（許容解の配列）を明確に定義し、同音異義語ミスや明らかな誤変換は `forbidden`（出力に含まれたら不正解）で落とせるようにする。
@@ -45,10 +61,10 @@
 
 | トラック | 問題数 | ファイル（本番） | 入力 → 出力 | 主な評価 |
 |---|---:|---|---|---|
-| Clean Track | 850 | `ime-bench-v1-clean-850.jsonl` | 正しい読み → 正解表記 | かな漢字変換の精度（acc@1 / MinCER） |
-| Flick Typo Track | 150 | `ime-bench-v1-flick-150.jsonl` | 誤タップ混じりの読み → 正解表記 | End-to-End の補正＋変換（主）／Converter-only 耐性 |
-| └ `flick_repair` | 112 | 同上 | `input`（誤りあり）→ 正解表記（`clean_input` を保持） | 補正＋変換の正解率、劣化幅 |
-| └ `flick_preserve` | 38 | 同上 | `input` = `clean_input`（正常）→ 正解表記 | 誤補正の抑止（保持率） |
+| 通常入力（Clean Track） | 850 | `ime-bench-v1-clean-850.jsonl` | 正しい読み → 正解表記 | かな漢字変換の精度（acc@1 / MinCER） |
+| 誤タップあり（Flick Typo Track） | 150 | `ime-bench-v1-flick-150.jsonl` | 誤タップ混じりの読み → 正解表記 | タイポ補正＋変換をまとめて行う方式（End-to-End、主）／変換器だけの方式（Converter-only、耐性） |
+| └ 誤タップを直す問題（`flick_repair`） | 112 | 同上 | `input`（誤りあり）→ 正解表記（`clean_input` を保持） | 補正＋変換の正解率、劣化幅 |
+| └ 誤補正チェック（`flick_preserve`） | 38 | 同上 | `input` = `clean_input`（正常）→ 正解表記 | 誤補正の抑止（保持率） |
 | **合計** | **1,000** | `ime-bench-v1-1000.jsonl` | | |
 
 - 1行1問の UTF-8 JSONL。フィールド仕様は第5章。
@@ -195,7 +211,7 @@
 - `modifier_extra`（プラス動作：清音→濁音のように、押すはずのない「゛゜小」キーを足す誤り）は **0件**。`modifier_mismatch` は濁点↔半濁点の同一文字内のズレのみ。
 - `same_key_direction` は **90度隣接方向へのズレのみ**とし、左↔右・上↔下の180度真逆は **0件**。
 - `flick_preserve` 38問は `error_type: "none"`、`is_clean: true`、`error_position: -1`、`expected_action: "preserve"`。
-- 誤り型の分類は、しんさん公開の `so-5699/japanese-flick-typo-correction-benchmark`（データ: CC BY 4.0／コード: Apache-2.0、v1 凍結 2026-12-17）の誤り型分類を参照・継承している。同ベンチの非 `none` 12コードのうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）を本ベンチでも使う。本ベンチ向けに `modifier_mismatch`・`prolonged`・`nasal` の3コードを追加し、`modifier_extra` は採用しない（0件）。
+- 誤り型の分類は、so-5699 が公開する `so-5699/japanese-flick-typo-correction-benchmark`（データ: CC BY 4.0／コード: Apache-2.0、v1 凍結 2026-12-17）の誤り型分類を参照・継承している。同ベンチの非 `none` 12コードのうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）を本ベンチでも使う。本ベンチ向けに `modifier_mismatch`・`prolonged`・`nasal` の3コードを追加し、`modifier_extra` は採用しない（0件）。
 - **1問につき誤りは1箇所**（`two_errors` は2箇所、うち1つを主イベントとして `typo` のフラットフィールドに、もう1つを `typo.second_error` に記録）。1入力あたりの誤りは最大2箇所。
 
 **`flick_preserve` 38問の内訳**
@@ -588,13 +604,13 @@ y=3    小文字       ワ        濁点
 | `so-5699/japanese-flick-typo-correction-benchmark`（Hugging Face: `so-5699/japanese-flick-typo-correction-benchmark`。重複検査時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問） | データ: **CC BY 4.0**／コード: Apache-2.0 | フリック入力の誤り型分類のうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）と誤り型の考え方（本ベンチで `modifier_mismatch`・`prolonged`・`nasal` を追加、`modifier_extra` は不採用） | **分類名・枠組みのみ継承**。問題文・例文・読み・正解・許容解は不使用（重複検査の結果は検証レポート§5） |
 | AJIMEE-Bench（`JWTD_v2` v1=200問／v2=628問、`@nya3_neko2` フォーク版） | JWTD 由来データ: CC BY-SA 3.0／独自ドメイン項目: CC0 1.0／評価コード・スクリプト: CC0 1.0 | タグ語彙の一部（`homophone` / `context-dependent` / `orthographic-variant` / `functional-word` / `proper-noun` / `unpredictable-name` / `colloquial-form` / `number-notation`）、評価観点（MinCER・accuracy@1 等）と dev/test の考え方、許容解の列挙という設計の着想 | **問題文・データは不使用**（ライセンス継承なし）。指標定義は互換。重複検査の結果は検証レポート§5 |
 | ZeroConvert-IME（`g0083/ZeroConvert-IME`、conversion 840 / typo 450 / predictive 30 ほか） | 独自部分: All Rights Reserved（個人利用のみ、再配布不許諾）／ベンチマークデータの再配布ライセンスは不明記 | ベンチのカテゴリ構成・実IME想定の評価観点の着想、比較対象の参考値 | **データは不使用・流用なし**（重複検査のみ実施）。ライセンス上の制約があるため、文章・データの取り込みは行っていない |
-| 日本語 Wikipedia ダンプ／zenz-v2.5-dataset／llm-jp-corpus 等 | 各出典のライセンス | 汚染チェックの照合対象（§7.2） | 不使用。ローカル未取得のものは照合できていない（検証レポート§5） |
+| 日本語 Wikipedia ダンプ／zenz-v2.5-dataset／llm-jp-corpus 等 | 各出典のライセンス | 重複チェックの照合対象（§7.2） | 不使用。ローカル未取得のものは照合できていない（検証レポート§5） |
 
-- **その他の参考**: Tatoeba 日本語文（CC BY 2.0 FR）と、しんさんの既存公開データセット群（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）は、重複検査の照合対象としてのみ参照し、本データセットの例文には使用していない。
+- **その他の参考**: Tatoeba 日本語文（CC BY 2.0 FR）と、so-5699 の既存公開データセット群（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）は、重複検査の照合対象としてのみ参照し、本データセットの例文には使用していない。
 - **レコード内 `license` フィールド（2026-12-19 最終公開監査指摘 A 対応）**: 凍結 JSONL（`ime-bench-v1-1000.jsonl`・`ime-bench-v1-clean-850.jsonl`・`ime-bench-v1-flick-150.jsonl`）の全1,000問の `license` フィールドは **`CC BY 4.0`** に統一済み（本節・§5.1・`manifest.json` の `license` と一致）。この統一に伴い3ファイルの bytes・SHA-256・MD5 を再発行し、manifest・本仕様書・検証レポート・評価レポートの記載を新しい値に差し替えた。`input` / `expected` / `acceptable` / `forbidden` / `split` 等の採点対象・問題内容は変更しておらず、23評価行の再推論は不要。
 - プロジェクトの README・データカード・manifest の `license` は CC BY 4.0 で統一し、出典表示文は README／`ATTRIBUTION.md` 等に記載する。外部データ（Wikipedia、青空文庫、既存ベンチ、公開コーパス等）の問題文・文章は v1 のデータには含めない。
 
-### 7.2 汚染対策
+### 7.2 学習データとの重複（汚染）対策
 
 1. **完全書き下ろし**: 作問時に既存の文章を参照・コピーしない。テンプレートや定番例文（「きしゃがしゅざいする」等、既存ベンチに載っている文）をそのまま流用しない。
 2. **オーバーラップ検査**: 完成後に全1,000問について、文字 **12-gram（または15文字窓）** の重複を以下と機械的に照合し、結果（0件または件数と該当ID）を公開する。
@@ -603,10 +619,10 @@ y=3    小文字       ワ        濁点
    - ZeroConvert-IME のベンチ（conversion 840 / typo 450 / predictive 30）
    - `so-5699/japanese-flick-typo-correction-benchmark`（重複検査時点で参照したローカル版 1,847問〔2026-12-17 凍結〕。現行公開版は仕様修正後の 1,800問）
    - zenz 系の学習コーパス（zenz-v2.5-dataset / llm-jp-corpus 等、参照可能なもの）
-   - しんさんの既存公開データセット群
+   - so-5699 の既存公開データセット群
 3. 重複が見つかった問題は書き直す。意図せず既存文に近くなった場合はフレーズを変える。
 4. 作問記録（誰が・いつ・どう作ったか、`provenance` の `created_at`）を全件に残す。LLM を補助に使う場合は、最終文が新規であることと人手レビューを受けたことを `annotation` に明記する。
-- **重複検査の実施結果（2026-12-19）**: 作業ディレクトリに入手済みの外部コーパス・先行ベンチ（AJIMEE-Bench JWTD_v2、ZeroConvert-IME、`so-5699/japanese-flick-typo-correction-benchmark`、しんさんの既存公開データセット群、Tatoeba 日本語文）に対して、全1,000問の `left_context + expected + right_context`・`expected`/`acceptable`・`input`/`clean_input` を、正規化完全一致と文字 12-gram で照合した。検査対象ファイル・件数・方法・一致件数と内容確認は `work/ime-bench-v1-validation-report.md` §5 と `work/ime-bench-v1-manifest.json` の `overlap_check`（全量: `work/ime-bench-v1-overlap-report.json`）を正本とする。日本語 Wikipedia ダンプ・zenz-v2.5-dataset・llm-jp-corpus はローカルに実体がないため未照合である旨を明記する。
+- **重複検査の実施結果（2026-12-19）**: 作業ディレクトリに入手済みの外部コーパス・先行ベンチ（AJIMEE-Bench JWTD_v2、ZeroConvert-IME、`so-5699/japanese-flick-typo-correction-benchmark`、so-5699 の既存公開データセット群、Tatoeba 日本語文）に対して、全1,000問の `left_context + expected + right_context`・`expected`/`acceptable`・`input`/`clean_input` を、正規化完全一致と文字 12-gram で照合した。検査対象ファイル・件数・方法・一致件数と内容確認は `work/ime-bench-v1-validation-report.md` §5 と `work/ime-bench-v1-manifest.json` の `overlap_check`（全量: `work/ime-bench-v1-overlap-report.json`）を正本とする。日本語 Wikipedia ダンプ・zenz-v2.5-dataset・llm-jp-corpus はローカルに実体がないため未照合である旨を明記する。
 - **照合結果の判定**: 完全一致・12-gram 一致とも、定型の挨拶・ビジネス表現や一般的な言い回しの重なりに限られ、文全体の流用・改変は認められなかった（最長共通部分文字列は surface 17文字・reading 16文字）。そのため v1.0 では問題文の書き直しは行わず、この実測結果をそのまま公開する。詳細・該当ID・内容確認は検証レポート§5。
 
 ### 7.3 凍結・台帳・再現性
