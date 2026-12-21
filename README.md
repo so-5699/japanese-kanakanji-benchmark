@@ -23,40 +23,40 @@ configs:
 
 リポジトリ: `so-5699/japanese-kanakanji-benchmark`
 
-スマートフォンや組み込み機器に載る軽量な日本語かな漢字変換モデル向けの、自己採点用ベンチマークです。全角カタカナで打った読みを、文脈込みで正しい日本語（漢字かな交じり）に変換できるかを測ります。通常入力の1,000問を収録しています。
+スマートフォン向けの軽量な日本語かな漢字変換モデルを対象とした、自己採点用のベンチマークです。全角カタカナで入力した読みを、文脈を含めて正しい日本語（漢字かな交じり）に変換できるかを評価します。通常入力の1,000問を収録しています。
 
-## 収録している問題
+## 問題セットの構成
 
-- 通常入力（`track: clean`）1,000問の単一構成です。
-- 入力（`input`）は全問、全角カタカナの読みです。文脈は左文脈（`left_context`）と右文脈（`right_context`）を持ちます。
+- 通常入力（`track: clean`）の1,000問で構成されています。
+- 入力（`input`）はすべて全角カタカナの読みで、左文脈（`left_context`）と右文脈（`right_context`）の情報を持ちます。
 - 問題IDは `ime-bench-v1-c-0001`〜`c-1000` です（既存850問 `c-0001`〜`c-0850` ＋ 新規150問 `c-0851`〜`c-1000`）。
-- 例文・読み・正解・許容表記・禁止表記・タグ・難易度・文脈は、すべてこのプロジェクトで書き下ろしたものです（出典の境目は[後述](#ライセンスと出典)）。
+- 例文・読み・正解・許容表記・禁止表記・タグ・難易度・文脈は、すべてこのプロジェクトで書き下ろしたものです（詳細は[「ライセンスと出典」](#ライセンスと出典)を参照）。
 
-### 測れること
+### 評価指標と採点ルール
 
-- かな漢字変換の正解率を測ります。主な指標は「1回の出力で正解に当たった割合（Acc@1）」と、文字単位の誤り率（MinCER。正解との文字のずれを正解の文字数で割った値で、小さいほど良い）です。
-- Acc@1 は、出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えます（この厳しめの数え方を strict Acc@1 と呼んでいます）。
-- 全角数字と半角数字の違いだけを吸収して数える width Acc@1 も併記しています。
-- 禁止表記（`forbidden`）に1つでも当てはまった出力は不正解として数えます。
+- かな漢字変換の正解率を評価します。主な指標は、1回の出力で正解に一致した割合（Acc@1）と、文字単位の誤り率（MinCER：正解との文字のずれを正解の文字数で割った値で、小さいほど良い）です。
+- Acc@1 は、出力の前後の空白と改行だけを整えたうえで、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを判定します（この厳しめの判定を strict Acc@1 と呼びます）。
+- 全角数字と半角数字の違いだけを吸収して判定する width Acc@1 も併記しています。
+- 禁止表記（`forbidden`）に1つでも当てはまった出力は不正解と判定します。
 
 ## 実測結果のまとめ（2026-12-21 時点）
 
-スマホに載るサイズの軽量モデルを中心に 23モデル（23評価行）を実測しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
+スマートフォン向けの軽量モデルを中心に、23モデル（23評価行）を実測しました。すべて同一の環境・プロンプト・推論設定（貪欲法、greedy decoding）で評価しています。詳細は [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を参照してください。
 
 ![全23評価行の比較グラフ](docs/ime-bench-v1-1000-comparison.png)
 
-- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 75.21%、範囲 70.00〜80.30%
-  - 最上位は `zenz-v3.2-small` 80.30%、ついで `ZeroCon Standard v4.2b Q8` 78.90%、`ZeroCon Standard v4.2b IQ4_emb8` 78.40%
-  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、23行中13位）で、`zenz-v3.2-small` 80.30% に 4.80pt 差、`zenz-v3.2-xsmall` 73.50% を +2.00pt 上回る
+- 通常入力1,000問の正解率（strict Acc@1）：23行の平均 75.21%、範囲 70.00〜80.30%
+  - 1位は `zenz-v3.2-small` 80.30%、続いて `ZeroCon Standard v4.2b Q8` 78.90%、`ZeroCon Standard v4.2b IQ4_emb8` 78.40% です。
+  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、23行中13位）で、`zenz-v3.2-small` 80.30% と 4.80pt の差があり、`zenz-v3.2-xsmall` 73.50% を +2.00pt 上回ります。
 - 既存850問と新規150問の比較（23行平均）
-  - 既存850問: 75.14%
-  - 新規150問: 75.65%（既存850問より 0.52pt 高い）
-  - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、難しめ（d1 7 / d2 60 / d3 83）で作問しています
-- 難易度調整: 全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）へ入れ替えました。層・カテゴリ構成と総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています
-- 難しかったところ: 表記の書き分けを扱う `orthography` の23行平均が 69.87% で最も低く、次いで `smartphone_short` 70.13%、`long_context` 75.70% でした。`long_context` の中では複数文の `multi_sentence` が 69.19% です。全23行が正解した問題は 432問（43.20%）です。
-- 数字の丸め方: パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
+  - 既存850問：75.14%
+  - 新規150問：75.65%（既存850問より 0.52pt 高い）
+  - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、やや難しめ（d1 7 / d2 60 / d3 83）で作問しています。
+- 難易度調整：全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）に入れ替えました。層とカテゴリの構成、総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています。
+- 層別の傾向：表記の書き分けを扱う `orthography` の23行平均が 69.87% で最も低く、続いて `smartphone_short` 70.13%、`long_context` 75.70% でした。`long_context` の中では複数文の `multi_sentence` が 69.19% です。全23行が正解した問題は 432問（43.20%）です。
+- 端数処理：パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
-同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/summary_v1_1000.json` と同じ内容です）。
+同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/summary_v1_1000.json` と同一内容です）。
 
 ## ファイル構成
 
@@ -90,54 +90,54 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（799,297 bytes / SHA-256 `5d5a2506f05e3e78322f2e7e770692c059e9af7d9b0169fe66a518fb241938cf`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 に通常入力1,000問一本に整理して名称を「日本語かな漢字変換ベンチマーク」に統一したのち、同日、全1,000問の表記揺れ許容 `acceptable` の見直しと文脈の自然化修正20問を行い、該当20問を全23評価行で再推論しました。同日さらに、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現を修正して、該当2問を全23評価行で再推論しました）。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（805,618 bytes / SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります。2026-12-21 に通常入力1,000問の構成へ整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました。同日、全1,000問の表記揺れ許容（`acceptable`）を見直し、文脈の自然化修正を20問に施して、該当20問を全23評価行で再推論しました。続いて、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現も修正して、該当2問を全23評価行で再推論しました。さらに、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替え、該当222問を全23評価行で再推論しました。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|
-| `data/ime-bench-v1-1000.jsonl` | 1,000 | 799,297 | `5d5a2506f05e3e78322f2e7e770692c059e9af7d9b0169fe66a518fb241938cf` |
+| `data/ime-bench-v1-1000.jsonl` | 1,000 | 805,618 | `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde` |
 
-- 問題セットは分割していません（全1,000問・分割なしの1本です）。
-- 先頭850問（c-0001〜c-0850）の先頭850行は 666,632 bytes / SHA-256 `9e9ab2a8e8d916f5846a16959f2f28a0f4dad5af600a135814b33974c9e91cf5` です（2026-12-21 の全1,000問監査と c-0717 の重複表現修正を反映）。
+- 問題セットは分割せず、全1,000問を1本にまとめています。
+- 先頭850問（c-0001〜c-0850）に当たる先頭850行は 672,699 bytes / SHA-256 `0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576` です（2026-12-21 の全1,000問監査・c-0717 の重複表現修正・222問の入れ替えを反映）。
 
-### レコードに何が入っているか
+### 各レコードの項目
 
-1行に1問を入れた JSONL です。詳しい説明は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) にあります。
+1行に1問を記録した JSONL 形式です。項目の詳細は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) を参照してください。
 
-- `id` 問題ID
-- `track` 問題の種類（全問 `clean` = 通常入力）
-- `stratum` 場面や問題の層 / `category` 細かい分類
-- `input` 入力する読み（全角カタカナ）
-- `expected` 正解 / `acceptable` 許容する表記の配列（最大8件） / `forbidden` 出てきたら不正解にする表記の配列（部分一致で判定）
-- `left_context` / `right_context` 左右の文脈 / `context_type` 文脈の種類（`none` なし / `left` 左のみ / `both` 左右）
-- `tags` 難所のタグ / `difficulty` 難易度（1〜3、1がやさしい） / `unit` 文の単位 / `requires_addon_dict` 追加辞書がないと解けない語を含むか
-- `expected_action` その問で求める動作（全問 `convert` = 変換）
+- `id`：問題ID
+- `track`：問題の種類（全問 `clean` = 通常入力）
+- `stratum`：場面や問題の層 / `category`：細かい分類
+- `input`：入力する読み（全角カタカナ）
+- `expected`：正解 / `acceptable`：許容する表記の配列（最大8件） / `forbidden`：含まれると不正解となる禁止表記の配列（部分一致で判定）
+- `left_context` / `right_context`：左右の文脈 / `context_type`：文脈の種類（`none` なし / `left` 左のみ / `both` 左右）
+- `tags`：難所のタグ / `difficulty`：難易度（1〜3、1がやさしい） / `unit`：文の単位 / `requires_addon_dict`：追加辞書がないと解けない語を含むか
+- `expected_action`：その問で求める動作（全問 `convert` = 変換）
 - `license`（全1,000問 `CC BY 4.0`） / `source`（全1,000問 `original`） / `provenance` / `annotation`
 
 ## 学習データとの重複チェック
 
-テスト問題がモデルの学習データに混ざっていると、実力以上に点数が高く出てしまいます。本ベンチマークは「学習データとの重複はゼロ」とは言い切りません。
+テスト問題がモデルの学習データに含まれていると、実力以上に高いスコアが出てしまいます。本ベンチマークは「学習データとの重複はゼロ」とまでは言い切れません。
 
-全1,000問が書き下ろしであることを確かめるため、2026-12-21 に、手元にあった外部データ 33ファイル（延べ 285,333件） と照合しました。照合したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字続きの並び（12-gram）が一致するかどうかです。
+全1,000問が書き下ろしであることを確認するため、2026-12-21 に手元の外部データ 33ファイル（延べ 285,333件）と照合しました。比較したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字の連続一致（12-gram）の有無です。
 
 - 新規150問（c-0851〜c-1000）の完全一致・12-gram 一致は 0件です。
-- 全1,000問では、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりだけで、ID範囲が既存850問（c-0001〜c-0850）のものに限られます。最長の共通部分は表記で17文字、読みで15文字でした。詳しい ID や中身の確認は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) にあります。
-- 照合した33ファイルの内訳（延べ件数）: AJIMEE-Bench (JWTD_v2) 5ファイル・1,456件／ZeroConvert-IME 13ファイル・2,599件／`so-5699/japanese-flick-typo-correction-benchmark` 1ファイル・1,847件（照合時点の1,847問版）／so-5699 の既存公開データセット群 13ファイル・30,417件／Tatoeba 日本語文 1ファイル・249,014件。
-- まだ照合できていない外部データ（重要）: 次のデータは手元になく、照合できていません。
+- 全1,000問でも、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりに限られ、ID範囲は既存850問（c-0001〜c-0850）のものだけです。最長の共通部分は表記で17文字、読みで15文字でした。該当する ID や内容は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) を参照してください。
+- 照合した33ファイルの内訳（延べ件数）：AJIMEE-Bench (JWTD_v2) 5ファイル・1,456件／ZeroConvert-IME 13ファイル・2,599件／`so-5699/japanese-flick-typo-correction-benchmark` 1ファイル・1,847件（照合時点の1,847問版）／so-5699 の既存公開データセット群 13ファイル・30,417件／Tatoeba 日本語文 1ファイル・249,014件。
+- 未照合の外部データ（重要）：以下のデータは手元になく、照合できていません。
   - 日本語 Wikipedia ダンプ
   - `zenz-v2.5-dataset`（train_wikipedia / train_llm-jp-corpus-v3）
   - `llm-jp-corpus`
-- そのため、本データセットがこれらのデータと重複しないことは保証できず、「学習データとの重複はゼロ」とは言えません。学習データとの重複を厳密に避けたい場合は、利用者側でこれらのデータとも追加で照合してください。
+- そのため、本データセットがこれらのデータと重複しないことは保証できず、「学習データとの重複はゼロ」とは言えません。学習データとの重複を厳密に避けたい場合は、利用者がこれらのデータとも追加で照合してください。
 
 ## ライセンスと出典
 
-- データセット（本番1,000問）: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（SPDX: `CC-BY-4.0`、全文は [`LICENSE`](LICENSE)）。出典とライセンスを示し、変更したかどうかを書けば、再利用・改変・再配布できます。全レコードの `license` フィールドと `manifest.json` の `license` も `CC BY 4.0` です。
-- 同梱スクリプト（`scripts/`・`tests/`）: MIT（[`LICENSE-CODE`](LICENSE-CODE)）。データ本体の CC BY 4.0 とは別です。
+- データセット（本番1,000問）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（SPDX: `CC-BY-4.0`、全文は [`LICENSE`](LICENSE)）。出典とライセンスを示し、変更の有無を明記すれば、再利用・改変・再配布できます。全レコードの `license` フィールドと `manifest.json` の `license` も `CC BY 4.0` です。
+- 同梱スクリプト（`scripts/`・`tests/`）：MIT（[`LICENSE-CODE`](LICENSE-CODE)）。データ本体の CC BY 4.0 とは別のライセンスです。
 
 ### 書き下ろした部分
 
-全1,000問の例文、読み（`input`）、`expected`、`acceptable`、`forbidden`、タグ付け、`difficulty`、`unit`、左右の文脈、許容解の決め方、検証手順は、すべてこのプロジェクトで書き下ろしたものです。第三者の文章や既存ベンチの問題文を抜き出したり、改変・翻訳したりしたものではありません。
+全1,000問の例文、読み（`input`）、`expected`、`acceptable`、`forbidden`、タグ付け、`difficulty`、`unit`、左右の文脈、許容解の決め方、検証手順は、すべてこのプロジェクトで書き下ろしたものです。第三者の文章や既存ベンチマークの問題文を抜き出したり、改変・翻訳したりしたものではありません。
 
-### 参考にした先行ベンチと、どこまで取り入れたか
+### 参考にした先行ベンチマークと取り入れ方
 
 | 参考にしたもの | ライセンス | 参考・継承したこと | 本データセットに入れたか |
 |---|---|---|---|
@@ -145,12 +145,12 @@ configs:
 | ZeroConvert-IME（`g0083/ZeroConvert-IME`） | 独自部分: All Rights Reserved（個人利用のみ、再配布不許諾）／ベンチマークデータの再配布ライセンスは不明記 | ベンチのカテゴリ構成・実 IME を想定した評価の観点、比較対象の参考値 | データは使っていない（重複チェックのみ実施） |
 | 日本語 Wikipedia ダンプ／`zenz-v2.5-dataset`／`llm-jp-corpus` など | 各出典のライセンス | 重複チェックの照合対象 | 不使用。手元にないものは照合できていない（前述） |
 
-- その他: Tatoeba 日本語文（CC BY 2.0 FR）と so-5699 の既存公開データセット群（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）は、重複チェックの照合にだけ使っており、本データセットの例文には使っていません。
-- 詳しい対応表・出典 URL・適用ライセンスは [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §7 と `data/ime-bench-v1-manifest.json` の `license_scope` を見てください。
+- その他：Tatoeba 日本語文（CC BY 2.0 FR）と so-5699 の既存公開データセット群（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）は、重複チェックの照合にだけ使っており、本データセットの例文には使っていません。
+- 詳しい対応表・出典 URL・適用ライセンスは [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §7 と `data/ime-bench-v1-manifest.json` の `license_scope` を参照してください。
 
 ## 採点スクリプトの使い方
 
-必要なもの: Python 3.10 以上。`scripts/build_results_v1_1000.py` だけ `numpy` を使います（`pip install numpy`）。単体テストと `scripts/validate_dataset.py` は標準ライブラリだけで動きます。
+必要な環境：Python 3.10 以上。`scripts/build_results_v1_1000.py` だけ `numpy` を使います（`pip install numpy`）。単体テストと `scripts/validate_dataset.py` は標準ライブラリだけで動作します。
 
 リポジトリのルートで実行します。
 
@@ -165,24 +165,24 @@ python3 -m unittest discover -s tests -v
 python3 scripts/build_results_v1_1000.py
 ```
 
-`scripts/build_results_v1_1000.py` は既定で `data/ime-bench-v1-1000.jsonl` と `predictions/*.json` を読み、`results/` に次を書き出します。
+`scripts/build_results_v1_1000.py` は既定で `data/ime-bench-v1-1000.jsonl` と `predictions/*.json` を読み込み、`results/` に次のファイルを書き出します。
 
 - `results/ime-bench-v1-eval-results.csv`（同梱の `docs/ime-bench-v1-eval-results.csv` と同じ内容）
 - `results/ime-bench-v1-eval-breakdowns.csv`（同梱の `docs/ime-bench-v1-eval-breakdowns.csv` と同じ内容）
 - `results/summary_v1_1000.json`（同梱の `docs/ime-bench-v1-eval-summary.json` と同じ内容）
 
-入出力のパスは環境変数 `IME_BENCH_DATA` / `IME_BENCH_PRED_DIR` / `IME_BENCH_OUT_DIR` で変えられます。
+入出力のパスは環境変数 `IME_BENCH_DATA` / `IME_BENCH_PRED_DIR` / `IME_BENCH_OUT_DIR` で変更できます。
 
 ### 採点の決まりごと（`scripts/score.py`）
 
-仕様書の第6章に合わせています。
+仕様書の第6章に準拠しています。
 
-- clean 正規化: `\r`・`\n` を消し、前後の空白（全角スペースも含む）を取る
-- width 正規化: clean 正規化のあと、全角の英数字・記号（U+FF01〜U+FF5E）を半角に直す（NFKC は使わない）
-- 判定の順番: `forbidden` の部分一致を最優先（当てはまったら不正解）→ `expected` と完全一致 → `acceptable` と完全一致 → どれにも当てはまらなければ不正解
-- 主な指標: strict Acc@1（clean 正規化）。width 正規化の Acc@1、MinCER、corpus CER、forbidden に当てはまった割合も付けています
+- clean 正規化：`\r`・`\n` を除き、前後の空白（全角スペースを含む）を取り除く
+- width 正規化：clean 正規化のあと、全角の英数字・記号（U+FF01〜U+FF5E）を半角に変換する（NFKC は使わない）
+- 判定順：`forbidden` の部分一致を最優先（一致した場合は不正解）→ `expected` と完全一致 → `acceptable` と完全一致 → いずれにも一致しなければ不正解
+- 主な指標：strict Acc@1（clean 正規化）。width 正規化の Acc@1、MinCER、corpus CER、forbidden に該当した割合も算出する
 
-自分で用意した予測（`{問題ID: 変換結果}` の辞書）を採点する最小の例:
+自分で用意した予測（`{問題ID: 変換結果}` の辞書）を採点する最小の例：
 
 ```python
 import json, sys
@@ -195,7 +195,7 @@ results = [judge(it, hyps[it["id"]], mode="clean") for it in items]
 print(aggregate(results))  # {"n": 1000, "acc@1": ..., "mincer": ..., ...}
 ```
 
-層別・カテゴリ別の集計方法は `scripts/build_results_v1_1000.py` と `docs/ime-bench-v1-eval-report.md` を見てください。
+層別・カテゴリ別の集計方法は `scripts/build_results_v1_1000.py` と `docs/ime-bench-v1-eval-report.md` を参照してください。
 
 ## ドキュメント
 
@@ -207,7 +207,7 @@ print(aggregate(results))  # {"n": 1000, "acc@1": ..., "mincer": ..., ...}
 - [`docs/ime-bench-v1-eval-summary.json`](docs/ime-bench-v1-eval-summary.json) — 実測結果の集計 JSON
 - [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) — 重複チェックの全量
 
-> ドキュメント本文中の `work/...` は執筆時の作業ディレクトリからの相対パス表記です。このリポジトリでは `work/` を外した `docs/...`・`data/...`・`scripts/...` の構成にしています。
+> ドキュメント本文中の `work/...` は、執筆時の作業ディレクトリからの相対パス表記です。本リポジトリでは `work/` を除いた `docs/...`・`data/...`・`scripts/...` の構成としています。
 
 ## 公開先
 
