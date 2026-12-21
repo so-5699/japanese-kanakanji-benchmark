@@ -43,6 +43,8 @@ configs:
 
 スマホに載るサイズの軽量モデルを中心に 23モデル（23評価行）を実測しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
+![全23評価行の比較グラフ](docs/ime-bench-v1-1000-comparison.png)
+
 - 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 75.21%、範囲 70.00〜80.30%
   - 最上位は `zenz-v3.2-small` 80.30%、ついで `ZeroCon Standard v4.2b Q8` 78.90%、`ZeroCon Standard v4.2b IQ4_emb8` 78.40%
   - `zenz-v3.5-xsmall` は 75.50%（755/1,000、23行中13位）で、`zenz-v3.2-small` 80.30% に 4.80pt 差、`zenz-v3.2-xsmall` 73.50% を +2.00pt 上回る
@@ -70,6 +72,7 @@ configs:
 │   ├── ime-bench-v1-spec.md               仕様書（項目の意味・作問ルール・採点ルール・ライセンス）
 │   ├── ime-bench-v1-validation-report.md  検証レポート（自動検証・重複チェックの詳細）
 │   ├── ime-bench-v1-eval-report.md        23評価行の実測レポート
+│   ├── ime-bench-v1-1000-comparison.png   23評価行の比較グラフ
 │   ├── ime-bench-v1-eval-results.csv      23評価行の主な指標
 │   ├── ime-bench-v1-eval-breakdowns.csv   23評価行の層別の内訳（1,196行）
 │   ├── ime-bench-v1-eval-summary.json     評価結果の集計 JSON
@@ -199,6 +202,7 @@ print(aggregate(results))  # {"n": 1000, "acc@1": ..., "mincer": ..., ...}
 - [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) — 仕様書（目的・カテゴリ配分・作問ルール・JSONL の項目・採点ルール・ライセンス・acceptable の決め方）
 - [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) — 検証レポート（件数・自動検証・読み対応・重複チェック）
 - [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 23評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
+- [`docs/ime-bench-v1-1000-comparison.png`](docs/ime-bench-v1-1000-comparison.png) — 全23評価行の正解率（strict Acc@1）の比較グラフ
 - [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) / [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) — 実測結果の CSV
 - [`docs/ime-bench-v1-eval-summary.json`](docs/ime-bench-v1-eval-summary.json) — 実測結果の集計 JSON
 - [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) — 重複チェックの全量
