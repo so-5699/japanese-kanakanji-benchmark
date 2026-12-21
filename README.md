@@ -140,8 +140,8 @@ configs:
 
 ## ライセンス・出典・継承境界
 
-- **データセット（本番1,000問）: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**（SPDX: `CC-BY-4.0`、全文は [`LICENSE`](LICENSE)）。全レコードの `license` フィールドおよび `manifest.json` の `license` も `CC BY 4.0` で統一しています。出典（クレジット）とライセンスの明示、変更の有無の表示を行えば、再利用・改変・再配布できます。
-- **同梱スクリプト（`scripts/`・`tests/`）: MIT**（[`LICENSE-CODE`](LICENSE-CODE)）。データ本体の CC BY 4.0 とは別に扱います。
+- **データセット（本番1,000問）**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（SPDX: `CC-BY-4.0`、全文は [`LICENSE`](LICENSE)）。全レコードの `license` フィールドおよび `manifest.json` の `license` も `CC BY 4.0` で統一しています。出典（クレジット）とライセンスの明示、変更の有無の表示を行えば、再利用・改変・再配布できます。
+- **同梱スクリプト（`scripts/`・`tests/`）**: MIT（[`LICENSE-CODE`](LICENSE-CODE)）。データ本体の CC BY 4.0 とは別に扱います。
 
 ### 独自作成分
 
