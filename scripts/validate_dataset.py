@@ -12,6 +12,9 @@
 5. Flick Typo の 12 キー物理整合（v1lib.validate_flick_physical）
 6. 入力文字種・参照整合・long_context 長さ・単一要素変化（v1lib.validate_strengthened）
 
+Flick Typo Track は 2026-12-21 に旧・正常入力保持区分 38問（f-0113〜f-0150）を flick_repair 38問へ差し替え、
+150問すべて flick_repair になっている（旧区分は廃止）。
+
 使い方:
     python3 scripts/validate_dataset.py
     python3 scripts/validate_dataset.py --data-dir data
@@ -29,13 +32,13 @@ ROOT = os.path.dirname(BASE)
 sys.path.insert(0, BASE)
 import v1lib as V  # noqa: E402
 
-# 凍結データの期待ハッシュ（v1.0・2026-12-19 最終監査フォロー後）
+# 凍結データの期待ハッシュ（v1.0・2026-12-21 Flick 38問差し替え後）
 EXPECTED_SHA256 = {
-    "ime-bench-v1-1000.jsonl": "28e4e4d6ff1ddde580af08ed8e1eac71d35c8386f1f2ae805c61dc965ab23f41",
+    "ime-bench-v1-1000.jsonl": "3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7",
     "ime-bench-v1-clean-850.jsonl": "527080b9a60e543b39eb586e29dc5f7725b875a12e0b6124ae4a66327481e9bc",
-    "ime-bench-v1-flick-150.jsonl": "28aee828ed149f90b673b9a1cc40fccb7b430e35a22358313d728945bcd0618a",
-    "ime-bench-v1-dev.jsonl": "d30a8b36d64bdbf32763f1ed82db9df914f56ac762a05ba94310b0212d3bab75",
-    "ime-bench-v1-test.jsonl": "d749df8c8df4add5ca8a04db7e58e578520b5274ebabfb2632b928b4c8874dd8",
+    "ime-bench-v1-flick-150.jsonl": "063bde76a0c3fbf18951c3ff40859cd4e3fb8c69f24a48e2831c07712f407590",
+    "ime-bench-v1-dev.jsonl": "0fb50c020c8432dfa187f783227fd1a87b60de9957c43a00451d1b8ba942b223",
+    "ime-bench-v1-test.jsonl": "4805d449bc1120e804c0aedd85eb97cf65a0cd9138f35bbca4a1fddf374e02e2",
 }
 
 
@@ -95,6 +98,8 @@ def check_split_files(data_dir: str, errors: list[str], notes: list[str]) -> Non
     # 件数・内訳
     from collections import Counter
 
+    _CLEAN_STRATA_SET = {"smartphone_short", "spoken", "business", "tech_web", "proper_noun", "numeric_units", "orthography", "long_context"}
+
     track = Counter(r["track"] for r in rows)
     split = Counter(r["split"] for r in rows)
     stratum = Counter(r["stratum"] for r in rows)
@@ -102,8 +107,9 @@ def check_split_files(data_dir: str, errors: list[str], notes: list[str]) -> Non
         errors.append(f"track 件数が想定と不一致: {dict(track)}")
     if split.get("dev") != 600 or split.get("test") != 400:
         errors.append(f"split 件数が想定と不一致: {dict(split)}")
-    if stratum.get("flick_repair") != 112 or stratum.get("flick_preserve") != 38:
-        errors.append(f"Flick 層の件数が想定と不一致: repair={stratum.get('flick_repair')}, preserve={stratum.get('flick_preserve')}")
+    other_flick = sorted(s for s in stratum if s not in _CLEAN_STRATA_SET and s != "flick_repair")
+    if stratum.get("flick_repair") != 150 or other_flick:
+        errors.append(f"Flick 層の件数が想定と不一致: repair={stratum.get('flick_repair')}, other_flick_strata={other_flick}")
 
     # ライセンス・出典
     bad_license = [r["id"] for r in rows if r.get("license") != "CC BY 4.0"]

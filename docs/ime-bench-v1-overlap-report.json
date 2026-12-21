@@ -817,8 +817,8 @@
       ]
     },
     "target": {
-      "match_entries": 19,
-      "distinct_target_ids": 19,
+      "match_entries": 16,
+      "distinct_target_ids": 16,
       "ids": [
         "ime-bench-v1-c-0104",
         "ime-bench-v1-c-0258",
@@ -835,10 +835,7 @@
         "ime-bench-v1-f-0104",
         "ime-bench-v1-f-0107",
         "ime-bench-v1-f-0108",
-        "ime-bench-v1-f-0109",
-        "ime-bench-v1-f-0123",
-        "ime-bench-v1-f-0124",
-        "ime-bench-v1-f-0126"
+        "ime-bench-v1-f-0109"
       ],
       "by_group_ids": {
         "ZeroConvert-IME": [
@@ -849,9 +846,7 @@
           "ime-bench-v1-f-0082",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124"
+          "ime-bench-v1-f-0109"
         ],
         "so-5699/japanese-flick-typo-correction-benchmark": [
           "ime-bench-v1-c-0104",
@@ -863,8 +858,7 @@
           "ime-bench-v1-c-0803",
           "ime-bench-v1-c-0812",
           "ime-bench-v1-f-0067",
-          "ime-bench-v1-f-0104",
-          "ime-bench-v1-f-0126"
+          "ime-bench-v1-f-0104"
         ]
       },
       "by_kind_ids": {
@@ -873,8 +867,7 @@
           "ime-bench-v1-c-0379",
           "ime-bench-v1-c-0606",
           "ime-bench-v1-f-0067",
-          "ime-bench-v1-f-0104",
-          "ime-bench-v1-f-0126"
+          "ime-bench-v1-f-0104"
         ],
         "surface": [
           "ime-bench-v1-c-0104",
@@ -885,9 +878,7 @@
           "ime-bench-v1-f-0082",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124"
+          "ime-bench-v1-f-0109"
         ],
         "left": [
           "ime-bench-v1-c-0776",
@@ -902,7 +893,7 @@
           "ids": []
         },
         "ZeroConvert-IME": {
-          "distinct_target_ids": 10,
+          "distinct_target_ids": 8,
           "ids": [
             "ime-bench-v1-c-0104",
             "ime-bench-v1-c-0258",
@@ -911,13 +902,11 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ]
         },
         "so-5699/japanese-flick-typo-correction-benchmark": {
-          "distinct_target_ids": 11,
+          "distinct_target_ids": 10,
           "ids": [
             "ime-bench-v1-c-0104",
             "ime-bench-v1-c-0307",
@@ -928,8 +917,7 @@
             "ime-bench-v1-c-0803",
             "ime-bench-v1-c-0812",
             "ime-bench-v1-f-0067",
-            "ime-bench-v1-f-0104",
-            "ime-bench-v1-f-0126"
+            "ime-bench-v1-f-0104"
           ]
         },
         "so-5699 の既存公開データセット群": {
@@ -1643,90 +1631,6 @@
           ]
         },
         {
-          "id": "ime-bench-v1-f-0123",
-          "view": "target",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "surface"
-          ],
-          "matched_texts": [
-            "雨が降る"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "9",
-              "kind": "surface"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "9",
-              "kind": "surface"
-            }
-          ]
-        },
-        {
-          "id": "ime-bench-v1-f-0124",
-          "view": "target",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "surface"
-          ],
-          "matched_texts": [
-            "橋を渡る"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "5",
-              "kind": "surface"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "5",
-              "kind": "surface"
-            }
-          ]
-        },
-        {
-          "id": "ime-bench-v1-f-0126",
-          "view": "target",
-          "source_count": 2,
-          "source_groups": [
-            "so-5699/japanese-flick-typo-correction-benchmark"
-          ],
-          "source_kinds": [
-            "full"
-          ],
-          "matched_texts": [
-            "風が強い"
-          ],
-          "sources": [
-            {
-              "group": "so-5699/japanese-flick-typo-correction-benchmark",
-              "file": "flick-benchmark/benchmark/data.jsonl",
-              "id": "flick-01006",
-              "kind": "full"
-            },
-            {
-              "group": "so-5699/japanese-flick-typo-correction-benchmark",
-              "file": "flick-benchmark/benchmark/data.jsonl",
-              "id": "flick-01490",
-              "kind": "full"
-            }
-          ]
-        },
-        {
           "id": "ime-bench-v1-c-0606",
           "view": "acceptable",
           "source_count": 7,
@@ -1817,8 +1721,8 @@
       ]
     },
     "input": {
-      "match_entries": 12,
-      "distinct_target_ids": 10,
+      "match_entries": 8,
+      "distinct_target_ids": 8,
       "ids": [
         "ime-bench-v1-c-0104",
         "ime-bench-v1-c-0307",
@@ -1827,9 +1731,7 @@
         "ime-bench-v1-f-0082",
         "ime-bench-v1-f-0107",
         "ime-bench-v1-f-0108",
-        "ime-bench-v1-f-0109",
-        "ime-bench-v1-f-0123",
-        "ime-bench-v1-f-0124"
+        "ime-bench-v1-f-0109"
       ],
       "by_group_ids": {
         "ZeroConvert-IME": [
@@ -1839,9 +1741,7 @@
           "ime-bench-v1-f-0082",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124"
+          "ime-bench-v1-f-0109"
         ],
         "so-5699/japanese-flick-typo-correction-benchmark": [
           "ime-bench-v1-c-0307"
@@ -1856,9 +1756,7 @@
           "ime-bench-v1-f-0082",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124"
+          "ime-bench-v1-f-0109"
         ]
       },
       "per_group": {
@@ -1867,7 +1765,7 @@
           "ids": []
         },
         "ZeroConvert-IME": {
-          "distinct_target_ids": 9,
+          "distinct_target_ids": 7,
           "ids": [
             "ime-bench-v1-c-0104",
             "ime-bench-v1-c-0606",
@@ -1875,9 +1773,7 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ]
         },
         "so-5699/japanese-flick-typo-correction-benchmark": {
@@ -2051,62 +1947,6 @@
           ]
         },
         {
-          "id": "ime-bench-v1-f-0123",
-          "view": "input",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "reading"
-          ],
-          "matched_texts": [
-            "アメガフル"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "9",
-              "kind": "reading"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "9",
-              "kind": "reading"
-            }
-          ]
-        },
-        {
-          "id": "ime-bench-v1-f-0124",
-          "view": "input",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "reading"
-          ],
-          "matched_texts": [
-            "ハシヲワタル"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "5",
-              "kind": "reading"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "5",
-              "kind": "reading"
-            }
-          ]
-        },
-        {
           "id": "ime-bench-v1-f-0082",
           "view": "clean_input",
           "source_count": 3,
@@ -2229,70 +2069,14 @@
               "kind": "reading"
             }
           ]
-        },
-        {
-          "id": "ime-bench-v1-f-0123",
-          "view": "clean_input",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "reading"
-          ],
-          "matched_texts": [
-            "アメガフル"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "9",
-              "kind": "reading"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "9",
-              "kind": "reading"
-            }
-          ]
-        },
-        {
-          "id": "ime-bench-v1-f-0124",
-          "view": "clean_input",
-          "source_count": 2,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "reading"
-          ],
-          "matched_texts": [
-            "ハシヲワタル"
-          ],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
-              "id": "5",
-              "kind": "reading"
-            },
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_llm_testset_5x.jsonl",
-              "id": "5",
-              "kind": "reading"
-            }
-          ]
         }
       ]
     }
   },
   "ngram_12": {
     "surface": {
-      "match_entries": 79,
-      "distinct_target_ids": 41,
+      "match_entries": 76,
+      "distinct_target_ids": 39,
       "ids": [
         "ime-bench-v1-c-0110",
         "ime-bench-v1-c-0111",
@@ -2332,9 +2116,7 @@
         "ime-bench-v1-c-0836",
         "ime-bench-v1-f-0041",
         "ime-bench-v1-f-0062",
-        "ime-bench-v1-f-0066",
-        "ime-bench-v1-f-0118",
-        "ime-bench-v1-f-0139"
+        "ime-bench-v1-f-0066"
       ],
       "by_group_ids": {
         "so-5699 の既存公開データセット群": [
@@ -2387,8 +2169,7 @@
           "ime-bench-v1-c-0836",
           "ime-bench-v1-f-0041",
           "ime-bench-v1-f-0062",
-          "ime-bench-v1-f-0066",
-          "ime-bench-v1-f-0139"
+          "ime-bench-v1-f-0066"
         ],
         "ZeroConvert-IME": [
           "ime-bench-v1-c-0256",
@@ -2402,8 +2183,7 @@
           "ime-bench-v1-c-0305",
           "ime-bench-v1-c-0315",
           "ime-bench-v1-c-0316",
-          "ime-bench-v1-c-0320",
-          "ime-bench-v1-f-0118"
+          "ime-bench-v1-c-0320"
         ]
       },
       "by_kind_ids": {
@@ -2422,8 +2202,7 @@
           "ime-bench-v1-c-0320",
           "ime-bench-v1-c-0816",
           "ime-bench-v1-c-0836",
-          "ime-bench-v1-f-0066",
-          "ime-bench-v1-f-0118"
+          "ime-bench-v1-f-0066"
         ],
         "surface": [
           "ime-bench-v1-c-0111",
@@ -2463,8 +2242,7 @@
           "ime-bench-v1-c-0836",
           "ime-bench-v1-f-0041",
           "ime-bench-v1-f-0062",
-          "ime-bench-v1-f-0066",
-          "ime-bench-v1-f-0139"
+          "ime-bench-v1-f-0066"
         ],
         "left": [
           "ime-bench-v1-c-0258",
@@ -2480,7 +2258,7 @@
           "ids": []
         },
         "ZeroConvert-IME": {
-          "distinct_target_ids": 13,
+          "distinct_target_ids": 12,
           "ids": [
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0258",
@@ -2493,8 +2271,7 @@
             "ime-bench-v1-c-0305",
             "ime-bench-v1-c-0315",
             "ime-bench-v1-c-0316",
-            "ime-bench-v1-c-0320",
-            "ime-bench-v1-f-0118"
+            "ime-bench-v1-c-0320"
           ]
         },
         "so-5699/japanese-flick-typo-correction-benchmark": {
@@ -2518,7 +2295,7 @@
           ]
         },
         "Tatoeba 日本語文（一般文コーパス）": {
-          "distinct_target_ids": 38,
+          "distinct_target_ids": 37,
           "ids": [
             "ime-bench-v1-c-0111",
             "ime-bench-v1-c-0112",
@@ -2556,8 +2333,7 @@
             "ime-bench-v1-c-0836",
             "ime-bench-v1-f-0041",
             "ime-bench-v1-f-0062",
-            "ime-bench-v1-f-0066",
-            "ime-bench-v1-f-0139"
+            "ime-bench-v1-f-0066"
           ]
         }
       },
@@ -7523,86 +7299,12 @@
             "、よろしくお願いします。"
           ],
           "gram_count": 1
-        },
-        {
-          "id": "ime-bench-v1-f-0118",
-          "view": "full",
-          "source_count": 1,
-          "source_groups": [
-            "ZeroConvert-IME"
-          ],
-          "source_kinds": [
-            "full"
-          ],
-          "matched_texts": [],
-          "sources": [
-            {
-              "group": "ZeroConvert-IME",
-              "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/typo_testset.jsonl",
-              "id": "31",
-              "kind": "full"
-            }
-          ],
-          "matched_grams": [
-            "雨が降ってきたので、傘を"
-          ],
-          "gram_count": 1
-        },
-        {
-          "id": "ime-bench-v1-f-0139",
-          "view": "full",
-          "source_count": 1,
-          "source_groups": [
-            "Tatoeba 日本語文（一般文コーパス）"
-          ],
-          "source_kinds": [
-            "surface"
-          ],
-          "matched_texts": [],
-          "sources": [
-            {
-              "group": "Tatoeba 日本語文（一般文コーパス）",
-              "file": "zenz_ds/jpn_sentences.tsv.bz2",
-              "id": "111941",
-              "kind": "surface"
-            }
-          ],
-          "matched_grams": [
-            "ちょっとしたことですぐ怒",
-            "ょっとしたことですぐ怒る"
-          ],
-          "gram_count": 2
-        },
-        {
-          "id": "ime-bench-v1-f-0139",
-          "view": "target",
-          "source_count": 1,
-          "source_groups": [
-            "Tatoeba 日本語文（一般文コーパス）"
-          ],
-          "source_kinds": [
-            "surface"
-          ],
-          "matched_texts": [],
-          "sources": [
-            {
-              "group": "Tatoeba 日本語文（一般文コーパス）",
-              "file": "zenz_ds/jpn_sentences.tsv.bz2",
-              "id": "111941",
-              "kind": "surface"
-            }
-          ],
-          "matched_grams": [
-            "ちょっとしたことですぐ怒",
-            "ょっとしたことですぐ怒る"
-          ],
-          "gram_count": 2
         }
       ]
     },
     "reading": {
-      "match_entries": 21,
-      "distinct_target_ids": 19,
+      "match_entries": 22,
+      "distinct_target_ids": 20,
       "ids": [
         "ime-bench-v1-c-0201",
         "ime-bench-v1-c-0256",
@@ -7622,7 +7324,8 @@
         "ime-bench-v1-f-0062",
         "ime-bench-v1-f-0086",
         "ime-bench-v1-f-0108",
-        "ime-bench-v1-f-0109"
+        "ime-bench-v1-f-0109",
+        "ime-bench-v1-f-0150"
       ],
       "by_group_ids": {
         "ZeroConvert-IME": [
@@ -7644,7 +7347,8 @@
           "ime-bench-v1-c-0476",
           "ime-bench-v1-c-0816",
           "ime-bench-v1-f-0062",
-          "ime-bench-v1-f-0086"
+          "ime-bench-v1-f-0086",
+          "ime-bench-v1-f-0150"
         ],
         "AJIMEE-Bench (JWTD_v2)": [
           "ime-bench-v1-c-0268",
@@ -7672,7 +7376,8 @@
           "ime-bench-v1-f-0062",
           "ime-bench-v1-f-0086",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109"
+          "ime-bench-v1-f-0109",
+          "ime-bench-v1-f-0150"
         ]
       },
       "per_group": {
@@ -7698,7 +7403,7 @@
           "ids": []
         },
         "so-5699 の既存公開データセット群": {
-          "distinct_target_ids": 13,
+          "distinct_target_ids": 14,
           "ids": [
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0258",
@@ -7712,7 +7417,8 @@
             "ime-bench-v1-c-0476",
             "ime-bench-v1-c-0816",
             "ime-bench-v1-f-0062",
-            "ime-bench-v1-f-0086"
+            "ime-bench-v1-f-0086",
+            "ime-bench-v1-f-0150"
           ]
         },
         "Tatoeba 日本語文（一般文コーパス）": {
@@ -8404,16 +8110,44 @@
             "タノヨテイヲカクニンスル"
           ],
           "gram_count": 3
+        },
+        {
+          "id": "ime-bench-v1-f-0150",
+          "view": "clean_input",
+          "source_count": 1,
+          "source_groups": [
+            "so-5699 の既存公開データセット群"
+          ],
+          "source_kinds": [
+            "reading"
+          ],
+          "matched_texts": [],
+          "sources": [
+            {
+              "group": "so-5699 の既存公開データセット群",
+              "file": "hf-crosslink8/data/doonigigo.jsonl",
+              "id": "411",
+              "kind": "reading"
+            }
+          ],
+          "matched_grams": [
+            "イギノニッテイヲチョウセ",
+            "カイギノニッテイヲチョウ",
+            "ギノニッテイヲチョウセイ",
+            "ニッテイヲチョウセイスル",
+            "ノニッテイヲチョウセイス"
+          ],
+          "gram_count": 5
         }
       ]
     }
   },
   "summary": {
     "exact_full_distinct_ids": 9,
-    "exact_target_distinct_ids": 19,
-    "exact_input_distinct_ids": 10,
-    "ngram_surface_distinct_ids": 41,
-    "ngram_reading_distinct_ids": 19
+    "exact_target_distinct_ids": 16,
+    "exact_input_distinct_ids": 8,
+    "ngram_surface_distinct_ids": 39,
+    "ngram_reading_distinct_ids": 20
   },
   "content_check": {
     "note": "完全一致・12-gram 一致の内容を確認。文全体の盗用はなく、定型句・一般表現の重なりに限られる。",
@@ -8426,7 +8160,8 @@
     ],
     "reading_max_common_substring_len": 16,
     "reading_max_common_substring_examples": [
-      "ライシュウノヨテイヲカクニンスル"
+      "ライシュウノヨテイヲカクニンスル",
+      "カイギノニッテイヲチョウセイスル"
     ]
   }
 }

@@ -169,7 +169,6 @@ def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any
     """items と {id: hypothesis} から全指標を計算して返す。"""
     clean_items = [it for it in items if it["track"] == "clean"]
     flick_repair = [it for it in items if it["stratum"] == "flick_repair"]
-    flick_preserve = [it for it in items if it["stratum"] == "flick_preserve"]
 
     def run(subset):
         return [judge(it, hyps.get(it["id"], ""), "clean") for it in subset]
@@ -178,8 +177,7 @@ def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any
         return [judge(it, hyps.get(it["id"], ""), "width") for it in subset]
 
     out: dict[str, Any] = {}
-    for name, subset in [("clean", clean_items), ("flick_repair", flick_repair),
-                         ("flick_preserve", flick_preserve), ("all", items)]:
+    for name, subset in [("clean", clean_items), ("flick_repair", flick_repair), ("all", items)]:
         res = run(subset)
         resw = run_width(subset)
         agg = aggregate(res)
@@ -210,7 +208,6 @@ def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any
     out["clean_by_addon"] = breakdown(clean_items, lambda it: it.get("requires_addon_dict", False))
     out["flick_repair_by_error_type"] = breakdown(flick_repair, lambda it: (it.get("typo") or {}).get("error_type"))
     out["flick_repair_by_category"] = breakdown(flick_repair, lambda it: it["category"])
-    out["flick_preserve_by_category"] = breakdown(flick_preserve, lambda it: it["category"])
     out["flick_by_context"] = breakdown([it for it in items if it["track"] == "flick_typo"],
                                        lambda it: it["context_type"])
     return out

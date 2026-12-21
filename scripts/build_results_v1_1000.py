@@ -150,18 +150,8 @@ def ci_dict(results):
     return {"acc_ci95": [a[0], a[1]], "mincer_ci95": [m[0], m[1]]}
 
 
-def side_effects(items, preds_cache, base_cache, base_preds):
-    pres = [it for it in items if it["stratum"] == "flick_preserve"]
+def side_effects(items, preds_cache, base_cache):
     flick_all = [it for it in items if it["track"] == "flick_typo"]
-    changed = 0
-    false_corr = 0
-    for it in pres:
-        c, _ = preds_cache[it["id"]]
-        b, _ = base_cache[it["id"]]
-        if c["hyp"] != b["hyp"]:
-            changed += 1
-            if not c["correct"]:
-                false_corr += 1
     harmful = 0
     for it in flick_all:
         c, _ = preds_cache[it["id"]]
@@ -169,13 +159,8 @@ def side_effects(items, preds_cache, base_cache, base_preds):
             b, _ = base_cache[it["id"]]
             if c["dist"] > b["dist"]:
                 harmful += 1
-    n_p, n_all = len(pres), len(flick_all)
+    n_all = len(flick_all)
     return {
-        "preserve_n": n_p,
-        "preserve_changed": changed,
-        "preserve_changed_rate": changed / n_p if n_p else 0.0,
-        "preserve_false_correction": false_corr,
-        "preserve_false_correction_rate": false_corr / n_p if n_p else 0.0,
         "harmful_n": n_all,
         "harmful_count": harmful,
         "harmful_rate": harmful / n_all if n_all else 0.0,
@@ -197,7 +182,6 @@ def main():
     items = [json.loads(l) for l in open(DATA, encoding="utf-8")]
     clean_items = [it for it in items if it["track"] == "clean"]
     repair_items = [it for it in items if it["stratum"] == "flick_repair"]
-    preserve_items = [it for it in items if it["stratum"] == "flick_preserve"]
     flick_items = [it for it in items if it["track"] == "flick_typo"]
 
     shunt_conv = json.load(open(os.path.join(PRED_DIR, "shuntelligence-M5.json"), encoding="utf-8"))["predictions"]
@@ -205,7 +189,7 @@ def main():
 
     summary = {
         "dataset": {"path": os.path.relpath(DATA, ROOT), "items": len(items), "clean": len(clean_items),
-                    "flick_repair": len(repair_items), "flick_preserve": len(preserve_items)},
+                    "flick_repair": len(repair_items)},
         "models": {},
     }
     rows = []
@@ -213,7 +197,6 @@ def main():
 
     clean_ids = [it["id"] for it in clean_items]
     repair_ids = [it["id"] for it in repair_items]
-    preserve_ids = [it["id"] for it in preserve_items]
     flick_ids = [it["id"] for it in flick_items]
     all_ids = [it["id"] for it in items]
 
@@ -246,14 +229,11 @@ def main():
         repair_by_common = breakdown(repair_items, cache, lambda it: it["typo"].get("observed_is_common_reading"))
         repair_ci_by_common = breakdown(repair_items, ci_cache, lambda it: it["typo"].get("observed_is_common_reading"))
 
-        preserve = agg_ids(preserve_ids, cache)
-        preserve_by_cat = breakdown(preserve_items, cache, lambda it: it["category"])
-        preserve_by_split = breakdown(preserve_items, cache, lambda it: it["split"])
         flick_by_ctx = breakdown(flick_items, cache, lambda it: it["context_type"])
         flick_by_split = breakdown(flick_items, cache, lambda it: it["split"])
 
         base_cache = shunt_conv_cache if stem == "shuntelligence-M5-e2e" else cache
-        se = side_effects(items, cache, base_cache, shunt_conv)
+        se = side_effects(items, cache, base_cache)
 
         m = {
             "family": family, "params": params, "quant": quant, "backend": backend,
@@ -294,12 +274,6 @@ def main():
             "flick_repair_clean_input_by_split": repair_ci_by_split,
             "flick_repair_by_common_reading": repair_by_common,
             "flick_repair_clean_input_by_common_reading": repair_ci_by_common,
-            "flick_preserve": {
-                "n": preserve["n"], "acc@1": preserve["acc@1"],
-                "mincer": preserve["mincer"], "forbidden_rate": preserve["forbidden_rate"],
-            },
-            "flick_preserve_by_category": preserve_by_cat,
-            "flick_preserve_by_split": preserve_by_split,
             "flick_by_context": flick_by_ctx,
             "flick_by_split": flick_by_split,
             "side_effects": se,
@@ -340,13 +314,6 @@ def main():
             "flick_repair_test_acc": fmt(repair_by_split.get("test", {}).get("acc@1")),
             "flick_repair_clean_input_dev_acc": fmt(repair_ci_by_split.get("dev", {}).get("acc@1")),
             "flick_repair_clean_input_test_acc": fmt(repair_ci_by_split.get("test", {}).get("acc@1")),
-            "flick_preserve_n": preserve["n"],
-            "flick_preserve_acc": fmt(preserve["acc@1"]),
-            "flick_preserve_mincer": fmt(preserve["mincer"]),
-            "preserve_changed_n": se["preserve_changed"],
-            "preserve_changed_rate": fmt(se["preserve_changed_rate"]),
-            "preserve_false_correction_n": se["preserve_false_correction"],
-            "preserve_false_correction_rate": fmt(se["preserve_false_correction_rate"]),
             "harmful_n": se["harmful_count"], "harmful_rate": fmt(se["harmful_rate"]),
         })
 
@@ -374,9 +341,6 @@ def main():
         for k, a in repair_ci_by_split.items(): add_bd("flick_repair_split_clean_input", k, a)
         for k, a in repair_ci_by_et.items(): add_bd("flick_repair_error_type_clean_input", k, a)
         for k, a in repair_ci_by_common.items(): add_bd("flick_repair_common_reading_clean_input", k, a)
-        add_bd("flick_preserve_overall", "all", preserve)
-        for k, a in preserve_by_cat.items(): add_bd("flick_preserve_category", k, a)
-        for k, a in preserve_by_split.items(): add_bd("flick_preserve_split", k, a)
         for k, a in flick_by_ctx.items(): add_bd("flick_context", k, a)
         for k, a in flick_by_split.items(): add_bd("flick_split", k, a)
 
@@ -433,9 +397,7 @@ def main():
               "flick_repair_mincer_input", "flick_repair_mincer_clean_input", "robustness_drop",
               "flick_repair_dev_acc", "flick_repair_test_acc",
               "flick_repair_clean_input_dev_acc", "flick_repair_clean_input_test_acc",
-              "flick_preserve_n", "flick_preserve_acc", "flick_preserve_mincer",
-              "preserve_changed_n", "preserve_changed_rate", "preserve_false_correction_n",
-              "preserve_false_correction_rate", "harmful_n", "harmful_rate"]
+              "harmful_n", "harmful_rate"]
     with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -452,13 +414,12 @@ def main():
     print("WROTE", OUT_SUM)
     print("WROTE", OUT_CSV, len(rows), "rows")
     print("WROTE", OUT_BD, len(bd_rows), "rows")
-    print("\nmodel | clean acc | MinCER | dev | test | rep input | rep clean_in | preserve | changed | false_corr | harmful")
+    print("\nmodel | clean acc | MinCER | dev | test | rep input | rep clean_in | harmful")
     for r in sorted(rows, key=lambda x: x["clean_rank"]):
         print(f"{r['model'][:34]:34s} {float(r['clean_acc_strict'])*100:5.1f}% {float(r['clean_mincer'])*100:5.2f}% "
               f"{float(r['clean_dev_acc'])*100:5.1f} {float(r['clean_test_acc'])*100:5.1f} "
               f"{float(r['flick_repair_input_acc'])*100:5.1f} {float(r['flick_repair_clean_input_acc'])*100:5.1f} "
-              f"{float(r['flick_preserve_acc'])*100:5.1f} "
-              f"{int(r['preserve_changed_n']):2d} {int(r['preserve_false_correction_n']):2d} {int(r['harmful_n']):2d}")
+              f"{int(r['harmful_n']):2d}")
     print("AJIMEE corr n=", ajimee_corr["n_models"], "pearson", round(ajimee_corr["pearson"], 3), "spearman", round(ajimee_corr["spearman"], 3))
 
 

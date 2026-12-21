@@ -8,12 +8,57 @@
   "id_scheme": {
     "prefix": "ime-bench-v1-",
     "dataset": "ime-bench-v1",
-    "note": "問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・split・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数・split は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `c-0502` のみ）。"
+    "note": "問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・split・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数・split は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `c-0502` のみ）。さらに 2026-12-21 に旧・正常入力保持区分の38問（`ime-bench-v1-f-0113`〜`f-0150`）を `flick_repair` 38問へ差し替え、5ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `f-0113`〜`f-0150` の38問のみ）。"
   },
   "bench_version": "1.0",
   "dataset": "ime-bench-v1",
   "created_at": "2026-12-19",
   "revisions": [
+    {
+      "date": "2026-12-21",
+      "kind": "旧・正常入力保持区分の38問→flick_repair 38問差し替え",
+      "changed_ids": [
+        "ime-bench-v1-f-0113",
+        "ime-bench-v1-f-0114",
+        "ime-bench-v1-f-0115",
+        "ime-bench-v1-f-0116",
+        "ime-bench-v1-f-0117",
+        "ime-bench-v1-f-0118",
+        "ime-bench-v1-f-0119",
+        "ime-bench-v1-f-0120",
+        "ime-bench-v1-f-0121",
+        "ime-bench-v1-f-0122",
+        "ime-bench-v1-f-0123",
+        "ime-bench-v1-f-0124",
+        "ime-bench-v1-f-0125",
+        "ime-bench-v1-f-0126",
+        "ime-bench-v1-f-0127",
+        "ime-bench-v1-f-0128",
+        "ime-bench-v1-f-0129",
+        "ime-bench-v1-f-0130",
+        "ime-bench-v1-f-0131",
+        "ime-bench-v1-f-0132",
+        "ime-bench-v1-f-0133",
+        "ime-bench-v1-f-0134",
+        "ime-bench-v1-f-0135",
+        "ime-bench-v1-f-0136",
+        "ime-bench-v1-f-0137",
+        "ime-bench-v1-f-0138",
+        "ime-bench-v1-f-0139",
+        "ime-bench-v1-f-0140",
+        "ime-bench-v1-f-0141",
+        "ime-bench-v1-f-0142",
+        "ime-bench-v1-f-0143",
+        "ime-bench-v1-f-0144",
+        "ime-bench-v1-f-0145",
+        "ime-bench-v1-f-0146",
+        "ime-bench-v1-f-0147",
+        "ime-bench-v1-f-0148",
+        "ime-bench-v1-f-0149",
+        "ime-bench-v1-f-0150"
+      ],
+      "summary": "フリック入力の正しい入力を書き換えない問題（旧・正常入力保持区分）38問（f-0113〜f-0150）を、12キーフリックの物理ルールを満たす実際の誤タップ問題（flick_repair）38問に差し替え、Flick Typo Track 150問をすべて flick_repair にした（通常入力850問＋フリック誤り150問＝1,000問）。旧・正常入力保持区分は廃止。Clean 850問・flick_repair 112問・全問の split（dev 600 / test 400）は不変。差し替えた38問のみ全24評価行で再推論し、全1,000問を再採点して評価レポート・CSV・summary_v1_1000.json を更新。5つのデータファイルの SHA-256 を再発行。"
+    },
     {
       "date": "2026-12-19",
       "kind": "最終監査フォロー c-0502差し替え・読み違い2ペア削除",
@@ -48,8 +93,7 @@
       "numeric_units": 85,
       "orthography": 85,
       "long_context": 170,
-      "flick_repair": 112,
-      "flick_preserve": 38
+      "flick_repair": 150
     },
     "clean_category": {
       "smartphone_short": {
@@ -100,24 +144,19 @@
       }
     },
     "flick_repair_category": {
-      "daily_chat": 31,
-      "business": 31,
-      "tech_web": 15,
-      "travel": 10,
-      "food": 10,
-      "health": 10,
-      "school": 5
-    },
-    "flick_preserve_category": {
-      "homophone_neighbor": 15,
-      "kana_pattern": 13,
-      "slang_colloquial": 10
+      "daily_chat": 41,
+      "business": 40,
+      "tech_web": 20,
+      "travel": 14,
+      "food": 14,
+      "health": 14,
+      "school": 7
     },
     "difficulty": {
       "all": {
-        "1": 141,
+        "1": 128,
         "2": 637,
-        "3": 222
+        "3": 235
       },
       "clean": {
         "1": 128,
@@ -125,18 +164,14 @@
         "3": 190
       },
       "flick_repair": {
-        "2": 80,
-        "3": 32
-      },
-      "flick_preserve": {
-        "2": 25,
-        "1": 13
+        "2": 105,
+        "3": 45
       }
     },
     "context_type": {
       "all": {
-        "none": 400,
-        "left": 415,
+        "none": 404,
+        "left": 411,
         "both": 185
       },
       "clean": {
@@ -145,14 +180,9 @@
         "both": 170
       },
       "flick_repair": {
-        "left": 56,
-        "both": 11,
-        "none": 45
-      },
-      "flick_preserve": {
-        "left": 19,
-        "none": 15,
-        "both": 4
+        "left": 71,
+        "both": 15,
+        "none": 64
       }
     },
     "split": {
@@ -170,42 +200,40 @@
       }
     },
     "flick_error_type": {
-      "same_key_direction": 23,
-      "adjacent_key_same_direction": 15,
-      "adjacent_key_tap": 13,
-      "direction_to_center": 5,
-      "modifier_omission_dakuten": 17,
-      "modifier_mismatch": 8,
-      "modifier_omission_small": 9,
-      "prolonged": 7,
-      "deletion_sokuon": 3,
-      "nasal": 3,
-      "transposition": 4,
-      "insertion_double": 1,
-      "deletion": 1,
-      "two_errors": 3,
-      "none (preserve)": 38
+      "same_key_direction": 29,
+      "adjacent_key_same_direction": 19,
+      "adjacent_key_tap": 17,
+      "direction_to_center": 8,
+      "modifier_omission_dakuten": 21,
+      "modifier_mismatch": 11,
+      "modifier_omission_small": 12,
+      "prolonged": 9,
+      "deletion_sokuon": 5,
+      "nasal": 4,
+      "transposition": 6,
+      "insertion_double": 2,
+      "deletion": 2,
+      "two_errors": 5
     },
     "tags": {
-      "homophone": 355,
+      "homophone": 342,
       "right-context-dependent": 163,
-      "number-notation": 135,
+      "typo-flick": 150,
+      "number-notation": 133,
       "basic-maintenance": 128,
-      "typo-flick": 112,
       "long-unit": 107,
       "context-dependent": 91,
       "addon-dictionary": 90,
       "proper-noun": 88,
       "functional-word": 76,
       "orthographic-variant": 61,
-      "over-kanji": 55,
+      "over-kanji": 54,
       "latin-alnum": 52,
       "colloquial-form": 42,
-      "clean-preserve": 38,
       "unit-symbol": 31,
       "double-homophone": 20,
       "unpredictable-name": 19,
-      "slang-abbreviation": 11
+      "slang-abbreviation": 1
     },
     "requires_addon_dict": {
       "true": 90,
@@ -220,8 +248,8 @@
       "bunsetsu": 84,
       "paragraph": 95
     },
-    "observed_is_common_reading_true": 22,
-    "flick_repair_conversion_hard_tagged": 54,
+    "observed_is_common_reading_true": 27,
+    "flick_repair_conversion_hard_tagged": 57,
     "double_homophone": 20,
     "long_context": {
       "total_questions": 170,
@@ -251,8 +279,8 @@
       "all_inputs_katakana_only": true,
       "hiragana_chars_in_input": 0
     },
-    "acceptable_nonempty": 246,
-    "acceptable_empty": 754
+    "acceptable_nonempty": 243,
+    "acceptable_empty": 757
   },
   "clean_stratum_table": {
     "smartphone_short": {
@@ -400,15 +428,15 @@
       "lines": 850
     },
     "ime-bench-v1-flick-150.jsonl": {
-      "bytes": 168722,
-      "sha256": "28aee828ed149f90b673b9a1cc40fccb7b430e35a22358313d728945bcd0618a",
-      "md5": "42a8e8dda93ed94732cb7f734133592e",
+      "bytes": 170520,
+      "sha256": "063bde76a0c3fbf18951c3ff40859cd4e3fb8c69f24a48e2831c07712f407590",
+      "md5": "76e6096fabdf3748ba961218a98dc14a",
       "lines": 150
     },
     "ime-bench-v1-1000.jsonl": {
-      "bytes": 829258,
-      "sha256": "28e4e4d6ff1ddde580af08ed8e1eac71d35c8386f1f2ae805c61dc965ab23f41",
-      "md5": "52be9c1eb674247f5d81a2cb37c80b0e",
+      "bytes": 831056,
+      "sha256": "3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7",
+      "md5": "54a2795d7daa95bf60efe419a68fd964",
       "lines": 1000
     }
   },
@@ -765,10 +793,10 @@
     ],
     "summary": {
       "exact_full_distinct_ids": 9,
-      "exact_target_distinct_ids": 19,
-      "exact_input_distinct_ids": 10,
-      "ngram_surface_distinct_ids": 41,
-      "ngram_reading_distinct_ids": 19
+      "exact_target_distinct_ids": 16,
+      "exact_input_distinct_ids": 8,
+      "ngram_surface_distinct_ids": 39,
+      "ngram_reading_distinct_ids": 20
     },
     "exact_match": {
       "full": {
@@ -818,7 +846,7 @@
         }
       },
       "target": {
-        "distinct_target_ids": 19,
+        "distinct_target_ids": 16,
         "ids": [
           "ime-bench-v1-c-0104",
           "ime-bench-v1-c-0258",
@@ -835,10 +863,7 @@
           "ime-bench-v1-f-0104",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124",
-          "ime-bench-v1-f-0126"
+          "ime-bench-v1-f-0109"
         ],
         "by_group_ids": {
           "ZeroConvert-IME": [
@@ -849,9 +874,7 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ],
           "so-5699/japanese-flick-typo-correction-benchmark": [
             "ime-bench-v1-c-0104",
@@ -863,8 +886,7 @@
             "ime-bench-v1-c-0803",
             "ime-bench-v1-c-0812",
             "ime-bench-v1-f-0067",
-            "ime-bench-v1-f-0104",
-            "ime-bench-v1-f-0126"
+            "ime-bench-v1-f-0104"
           ]
         },
         "by_kind_ids": {
@@ -873,8 +895,7 @@
             "ime-bench-v1-c-0379",
             "ime-bench-v1-c-0606",
             "ime-bench-v1-f-0067",
-            "ime-bench-v1-f-0104",
-            "ime-bench-v1-f-0126"
+            "ime-bench-v1-f-0104"
           ],
           "surface": [
             "ime-bench-v1-c-0104",
@@ -885,9 +906,7 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ],
           "left": [
             "ime-bench-v1-c-0776",
@@ -898,7 +917,7 @@
         }
       },
       "input": {
-        "distinct_target_ids": 10,
+        "distinct_target_ids": 8,
         "ids": [
           "ime-bench-v1-c-0104",
           "ime-bench-v1-c-0307",
@@ -907,9 +926,7 @@
           "ime-bench-v1-f-0082",
           "ime-bench-v1-f-0107",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109",
-          "ime-bench-v1-f-0123",
-          "ime-bench-v1-f-0124"
+          "ime-bench-v1-f-0109"
         ],
         "by_group_ids": {
           "ZeroConvert-IME": [
@@ -919,9 +936,7 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ],
           "so-5699/japanese-flick-typo-correction-benchmark": [
             "ime-bench-v1-c-0307"
@@ -936,16 +951,14 @@
             "ime-bench-v1-f-0082",
             "ime-bench-v1-f-0107",
             "ime-bench-v1-f-0108",
-            "ime-bench-v1-f-0109",
-            "ime-bench-v1-f-0123",
-            "ime-bench-v1-f-0124"
+            "ime-bench-v1-f-0109"
           ]
         }
       }
     },
     "ngram_12": {
       "surface": {
-        "distinct_target_ids": 41,
+        "distinct_target_ids": 39,
         "ids": [
           "ime-bench-v1-c-0110",
           "ime-bench-v1-c-0111",
@@ -985,9 +998,7 @@
           "ime-bench-v1-c-0836",
           "ime-bench-v1-f-0041",
           "ime-bench-v1-f-0062",
-          "ime-bench-v1-f-0066",
-          "ime-bench-v1-f-0118",
-          "ime-bench-v1-f-0139"
+          "ime-bench-v1-f-0066"
         ],
         "by_group_ids": {
           "so-5699 の既存公開データセット群": [
@@ -1040,8 +1051,7 @@
             "ime-bench-v1-c-0836",
             "ime-bench-v1-f-0041",
             "ime-bench-v1-f-0062",
-            "ime-bench-v1-f-0066",
-            "ime-bench-v1-f-0139"
+            "ime-bench-v1-f-0066"
           ],
           "ZeroConvert-IME": [
             "ime-bench-v1-c-0256",
@@ -1055,13 +1065,12 @@
             "ime-bench-v1-c-0305",
             "ime-bench-v1-c-0315",
             "ime-bench-v1-c-0316",
-            "ime-bench-v1-c-0320",
-            "ime-bench-v1-f-0118"
+            "ime-bench-v1-c-0320"
           ]
         }
       },
       "reading": {
-        "distinct_target_ids": 19,
+        "distinct_target_ids": 20,
         "ids": [
           "ime-bench-v1-c-0201",
           "ime-bench-v1-c-0256",
@@ -1081,7 +1090,8 @@
           "ime-bench-v1-f-0062",
           "ime-bench-v1-f-0086",
           "ime-bench-v1-f-0108",
-          "ime-bench-v1-f-0109"
+          "ime-bench-v1-f-0109",
+          "ime-bench-v1-f-0150"
         ],
         "by_group_ids": {
           "ZeroConvert-IME": [
@@ -1103,7 +1113,8 @@
             "ime-bench-v1-c-0476",
             "ime-bench-v1-c-0816",
             "ime-bench-v1-f-0062",
-            "ime-bench-v1-f-0086"
+            "ime-bench-v1-f-0086",
+            "ime-bench-v1-f-0150"
           ],
           "AJIMEE-Bench (JWTD_v2)": [
             "ime-bench-v1-c-0268",
@@ -1124,7 +1135,8 @@
       ],
       "reading_max_common_substring_len": 16,
       "reading_max_common_substring_examples": [
-        "ライシュウノヨテイヲカクニンスル"
+        "ライシュウノヨテイヲカクニンスル",
+        "カイギノニッテイヲチョウセイスル"
       ]
     }
   },

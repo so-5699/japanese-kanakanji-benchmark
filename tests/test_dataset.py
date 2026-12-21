@@ -44,6 +44,9 @@ class TestDataset(unittest.TestCase):
         self.assertEqual(sum(r["split"] == "test" for r in rows), 400)
         self.assertEqual(sum(r["track"] == "clean" for r in rows), 850)
         self.assertEqual(sum(r["track"] == "flick_typo" for r in rows), 150)
+        self.assertEqual(sum(r["stratum"] == "flick_repair" for r in rows), 150)
+        self.assertEqual({r["stratum"] for r in rows if r["track"] == "flick_typo"}, {"flick_repair"})
+        self.assertTrue(all(r["expected_action"] == "repair" for r in rows if r["track"] == "flick_typo"))
         dev = load_jsonl("ime-bench-v1-dev.jsonl")
         test = load_jsonl("ime-bench-v1-test.jsonl")
         self.assertEqual(len(dev), 600)
@@ -57,9 +60,9 @@ class TestDataset(unittest.TestCase):
 
         path = os.path.join(DATA_DIR, "ime-bench-v1-1000.jsonl")
         data = open(path, "rb").read()
-        self.assertEqual(len(data), 829258)
+        self.assertEqual(len(data), 831056)
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "28e4e4d6ff1ddde580af08ed8e1eac71d35c8386f1f2ae805c61dc965ab23f41")
+                         "3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7")
 
 
 class TestPredictions(unittest.TestCase):
@@ -72,7 +75,7 @@ class TestPredictions(unittest.TestCase):
             with open(os.path.join(PRED_DIR, f), encoding="utf-8") as fh:
                 d = json.load(fh)
             self.assertEqual(set(d["predictions"]), ids, f)
-            self.assertEqual(len(d["clean_input_predictions"]), 112, f)
+            self.assertEqual(len(d["clean_input_predictions"]), 150, f)
 
     def test_rescore_matches_eval_csv(self):
         rows = load_jsonl("ime-bench-v1-1000.jsonl")

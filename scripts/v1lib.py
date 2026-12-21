@@ -74,7 +74,6 @@ ERROR_TYPES = ["same_key_direction", "adjacent_key_same_direction", "adjacent_ke
                "modifier_omission_dakuten", "modifier_mismatch", "modifier_omission_small", "prolonged",
                "deletion_sokuon", "nasal", "transposition", "insertion_double", "deletion", "two_errors"]
 REPAIR_CATS = ["daily_chat", "business", "tech_web", "travel", "food", "health", "school"]
-PRESERVE_CATS = ["homophone_neighbor", "kana_pattern", "slang_colloquial"]
 
 CLEAN_STRATA = {
     "smartphone_short": ["daily_chat", "sns_memo", "over_kanji_hiragana_open", "cold_start_short"],
@@ -88,7 +87,7 @@ CLEAN_STRATA = {
 }
 TAG_VOCAB = {"homophone", "context-dependent", "right-context-dependent", "number-notation", "orthographic-variant",
              "functional-word", "proper-noun", "unpredictable-name", "colloquial-form", "slang-abbreviation",
-             "over-kanji", "latin-alnum", "unit-symbol", "typo-flick", "clean-preserve", "long-unit",
+             "over-kanji", "latin-alnum", "unit-symbol", "typo-flick", "long-unit",
              "addon-dictionary", "basic-maintenance", "double-homophone"}
 
 # ---------- データ定義ヘルパ ----------
@@ -111,11 +110,6 @@ def FR(cat, ctx, d, clean, exp, etype, at, obs="", acc=(), forb=(), tags=(), uni
                 at=at, obs=obs, acc=list(acc), forb=list(forb), tags=list(tags), unit=unit,
                 left=left, right=right, common=common, second=second, rd=rd, hard=hard)
 
-def FP(cat, ctx, d, clean, exp, acc=(), forb=(), tags=(), unit="sentence", left="", right="", rd=None):
-    return dict(kind="preserve", cat=cat, ctx=ctx, d=d, clean=clean, exp=exp,
-                acc=list(acc), forb=list(forb), tags=list(tags), unit=unit,
-                left=left, right=right, rd=rd)
-
 # ---------- Flick イベント生成 ----------
 def _meta(ii, oi, ic, oc):
     return {
@@ -126,30 +120,25 @@ def _meta(ii, oi, ic, oc):
     }
 
 def build_flick(item, rid, created="2026-12-19"):
+    if item["kind"] != "repair":
+        raise ValueError(f"{rid}: flick_typo track accepts flick_repair items only")
     clean = to_katakana(item["clean"])
     ctx = item["ctx"]
     left = item["left"] if ctx in ("left", "both") else ""
     right = item["right"] if ctx == "both" else ""
     base = {
         "bench_version": "1.0", "id": rid, "split": "test", "track": "flick_typo",
-        "stratum": "flick_repair" if item["kind"] == "repair" else "flick_preserve",
+        "stratum": "flick_repair",
         "category": item["cat"], "input_mode": "flick_kana", "context_type": ctx,
         "left_context": left, "right_context": right,
-        "clean_input": clean, "input": clean if item["kind"] == "preserve" else None,
+        "clean_input": clean, "input": None,
         "expected": item["exp"], "acceptable": item["acc"], "forbidden": item["forb"],
-        "tags": item["tags"], "expected_action": "repair" if item["kind"] == "repair" else "preserve",
+        "tags": item["tags"], "expected_action": "repair",
         "unit": item["unit"], "difficulty": item["d"], "requires_addon_dict": False,
         "source": "original", "license": "CC BY 4.0",
         "provenance": {"method": "human_written", "created_at": created},
         "annotation": {"reading_check": "human+script", "review_count": 1, "physical_check": "script"},
     }
-    if item["kind"] == "preserve":
-        base["typo"] = {"error_type": "none", "is_clean": True, "error_position": -1,
-                        "intended_char": "", "observed_char": "", "intended_key": None, "observed_key": None,
-                        "intended_direction": None, "observed_direction": None,
-                        "intended_modifier": None, "observed_modifier": None,
-                        "observed_is_common_reading": False}
-        return base
     at = to_katakana(item["at"])
     if clean.count(at) != 1:
         raise ValueError(f"{rid}: at '{at}' occurs {clean.count(at)} times in {clean}")
@@ -266,7 +255,7 @@ def assign_splits(records):
         if r["track"] == "clean":
             key = ("clean", r["stratum"], r["difficulty"])
         else:
-            key = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"] if r["stratum"] == "flick_repair" else r["category"])
+            key = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"])
         groups[key].append(r)
     target = {"clean": 510, "flick": 90}
     by_track = defaultdict(list)
@@ -280,7 +269,7 @@ def assign_splits(records):
             if r["track"] == "clean":
                 k = ("clean", r["stratum"], r["difficulty"])
             else:
-                k = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"] if r["stratum"] == "flick_repair" else r["category"])
+                k = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"])
             items_by_group[k].append(r)  # hash order
         base_sum = 0
         rema = []
@@ -445,11 +434,6 @@ def validate_common(records):
                     errs.append((rid, "bad repair category", r["category"]))
                 if r["expected_action"] != "repair" or r["input_mode"] != "flick_kana":
                     errs.append((rid, "repair action/mode"))
-            elif st == "flick_preserve":
-                if r["category"] not in PRESERVE_CATS:
-                    errs.append((rid, "bad preserve category", r["category"]))
-                if r["expected_action"] != "preserve" or r["input_mode"] != "flick_kana":
-                    errs.append((rid, "preserve action/mode"))
             else:
                 errs.append((rid, "bad flick stratum", st))
             if r["requires_addon_dict"]:
@@ -469,10 +453,6 @@ def validate_flick_physical(records):
             if bad:
                 errs.append((rid, f"{name} non-katakana char", "".join(sorted(set(bad)))))
         et = t["error_type"]
-        if r["stratum"] == "flick_preserve":
-            if not (et == "none" and inp == clean and t.get("is_clean") is True and t.get("error_position") == -1 and r["expected_action"] == "preserve"):
-                errs.append((rid, "preserve consistency"))
-            continue
         if et not in ERROR_TYPES:
             errs.append((rid, "bad error_type", et)); continue
         if t.get("is_clean") is not False:
