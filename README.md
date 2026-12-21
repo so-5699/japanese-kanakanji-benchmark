@@ -43,14 +43,14 @@ configs:
 
 スマホに載るサイズの軽量モデルを中心に 23モデル（23評価行）を実測しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
-- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 78.21%、範囲 72.40〜81.60%
-  - 最上位は `sweet-zenz-v1.2-small` 81.60%、ついで `ZeroCon Standard v4.5 Q8` 81.40%、`zenz-v3.2-small` 81.20%
-  - `zenz-v3.5-xsmall` は 78.70%（787/1,000、23行中13位）で、`zenz-v3.2-small` 81.20% に 2.50pt 差、`zenz-v3.2-xsmall` 77.50% を +1.20pt 上回る
+- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 88.73%、範囲 82.60〜91.80%
+  - 最上位は `zenz-v3.2-small` 91.80%、ついで `mitsume-v1-small` 91.40%、`ZeroCon Standard v4.2b Q8` 91.40%
+  - `zenz-v3.5-xsmall` は 89.20%（892/1,000、23行中13位）で、`zenz-v3.2-small` 91.80% に 2.60pt 差、`zenz-v3.2-xsmall` 88.30% を +0.90pt 上回る
 - 既存850問と新規150問の比較（23行平均）
-  - 既存850問: 79.69%
-  - 新規150問: 69.86%（既存850問より 9.83pt 低い）
+  - 既存850問: 89.64%
+  - 新規150問: 83.59%（既存850問より 6.05pt 低い）
   - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、難しめ（d1 7 / d2 58 / d3 85）で作問しています
-- 難しかったところ: 長めの文脈を扱う `long_context` の23行平均が 69.65% で最も低く、中でも複数文の `multi_sentence` は 45.80% でした。全23行が正解した問題は 472問（47.20%）です。
+- 難しかったところ: 表記の書き分けを扱う `orthography` の23行平均が 82.96% で最も低く、次いで `smartphone_short` 84.50%、`long_context` 85.72% でした。`long_context` の中では複数文の `multi_sentence` が 79.01% です。全23行が正解した問題は 627問（62.70%）です。
 - 数字の丸め方: パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
 同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/summary_v1_1000.json` と同じ内容です）。
@@ -86,14 +86,14 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（771,105 bytes / SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 に既存850問を維持したまま新規150問を追加して通常入力1,000問一本に整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました）。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（799,242 bytes / SHA-256 `2cc24123b20db06703004369c843ed28e6fed81d8248d34037313cb37ea59142`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 に通常入力1,000問一本に整理して名称を「日本語かな漢字変換ベンチマーク」に統一したのち、同日、全1,000問の表記揺れ許容 `acceptable` の見直しと文脈の自然化修正20問を行い、該当20問を全23評価行で再推論しました）。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|
-| `data/ime-bench-v1-1000.jsonl` | 1,000 | 771,105 | `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc` |
+| `data/ime-bench-v1-1000.jsonl` | 1,000 | 799,242 | `2cc24123b20db06703004369c843ed28e6fed81d8248d34037313cb37ea59142` |
 
 - 問題セットは分割していません（全1,000問・分割なしの1本です）。
-- 既存850問（先頭850行、c-0001〜c-0850）は改訂前とバイト単位で同一です（646,596 bytes / SHA-256 `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6`）。
+- 先頭850問（c-0001〜c-0850）の先頭850行は 666,641 bytes / SHA-256 `6f9eeb2a2c7f99a8dcb6ba23a713909c6582ca52439f1819bf7c915e02b2e309` です（2026-12-21 の全1,000問監査で `acceptable` の追加と一部文脈の自然化修正を反映）。
 
 ### レコードに何が入っているか
 
