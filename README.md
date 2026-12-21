@@ -36,7 +36,7 @@ configs:
 
 - **答え付きで全問公開しています。** 開発用の `dev` 600問も評価用の `test` 400問も、正解ラベル付きで公開しています。隠したテストセットで実力を測るものではなく、手元でモデルを採点するための自己採点用ベンチマークです。
 - `dev` 600問は開発・調整用、`test` 400問は最終比較用です。`test` 400問でパラメータやプロンプトを調整せず、最後の比較に使ってください。隠した評価が必要な場合は、v2 用に別途非公開のセットを用意する想定です。
-- 学習データとの重複（汚染）がゼロだとは言い切れません。手元にある外部データとの照合では文全体の流用は0件でしたが、Wikipedia ダンプなど一部の大きなコーパスとはまだ照合できていません（[後述](#学習データとの重複チェック)）。
+- 学習データとの重複がゼロだとは言い切れません。手元にある外部データとの照合では文全体の流用は0件でしたが、Wikipedia ダンプなど一部の大きなコーパスとはまだ照合できていません（[後述](#学習データとの重複チェック)）。
 
 ## 収録している問題
 
@@ -67,22 +67,23 @@ configs:
   - タイポ補正をかけず、変換器だけを通す方式（Converter-only）の正解率
   - 誤タップを直した正しい読み（`clean_input`）から変換した正解率（補正そのものは別に評価するときの基準）
 
-## 実測結果のまとめ（2026-12-19）
+## 実測結果のまとめ（2026-12-19／2026-12-21 追記）
 
-スマホに載るサイズの軽量モデルを中心に **23評価行**を実測しました。23評価行は、8ファミリー・20モデルに、参考2行と、同じモデル `shuntelligence-M5` の End-to-End 構成1行を加えたものです（23個の別々のモデルがあるわけではありません）。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
+スマホに載るサイズの軽量モデルを中心に **24評価行**を実測しました。24評価行は、8ファミリー・21モデルに、参考2行と、同じモデル `shuntelligence-M5` の End-to-End 構成1行を加えたものです（24個の別々のモデルがあるわけではありません）。2026-12-21 に `Miwa-Keita/zenz-v3.5-xsmall`（31.2M パラメータ）を24行目として追加しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
-- **通常入力850問の正解率（strict Acc@1）**: 23行の平均 **79.50%**、範囲 **73.76〜83.06%**
-  - 80%を超えたのは12行。最上位は参考行の `ZeroCon Standard v4.5 Q8 (参考)` 83.06%、参考行を除く主対象では `sweet-zenz-v1.2-small` 82.71%
+- **通常入力850問の正解率（strict Acc@1）**: 24行の平均 **79.53%**、範囲 **73.76〜83.06%**
+  - 80%以上は13行。最上位は参考行の `ZeroCon Standard v4.5 Q8 (参考)` 83.06%、参考行を除く主対象（22行）では `sweet-zenz-v1.2-small` 82.71%
+  - 新しく加えた `zenz-v3.5-xsmall` は **80.24%**（682/850、24行中13位）で、`zenz-v3.2-xsmall` 78.82% を +1.41pt 上回り、`zenz-v3.2-small` 82.24% に 2.00pt 差まで迫りました
   - `zenz-v3.2-small` 82.24% / `zenz-v3.2-xsmall` 78.82%
-  - `dev` の23行平均 79.74% / `test` の23行平均 79.14%
+  - `dev` の24行平均 79.75% / `test` の24行平均 79.20%
 - **誤タップあり150問**
-  - 誤タップを直す問題（112問）に、直したあとの正しい読み（`clean_input`）を渡した場合: 23行平均 **92.20%**（範囲 85.71〜94.64%）
-  - 同じ112問に、誤った読み（`input`）をそのまま渡した場合（End-to-End）: 補正レイヤーを持たない22行は 0.89〜4.46%、補正レイヤーを入れた `shuntelligence-M5 (End-to-End)` だけ **48.21%**
-  - 正しい入力を書き換えない問題（38問）: 23行平均 **80.89%**
-- **難しかったところ**: 長めの文脈を扱う `long_context` の23行平均が **70.61%** で最も低く、中でも複数文の `multi_sentence` は 47.91% でした。通常入力850問のうち、23行すべてが正解した問題は 422問（49.65%）です。
+  - 誤タップを直す問題（112問）に、直したあとの正しい読み（`clean_input`）を渡した場合: 24行平均 **92.22%**（範囲 85.71〜94.64%）
+  - 同じ112問に、誤った読み（`input`）をそのまま渡した場合（End-to-End）: 補正レイヤーを持たない23行は 0.89〜4.46%、補正レイヤーを入れた `shuntelligence-M5 (End-to-End)` だけ **48.21%**
+  - 正しい入力を書き換えない問題（38問）: 24行平均 **81.03%**
+- **難しかったところ**: 長めの文脈を扱う `long_context` の24行平均が **70.61%** で最も低く、中でも複数文の `multi_sentence` は 47.87% でした。通常入力850問のうち、24行すべてが正解した問題は 418問（49.18%）です。
 - **数字の丸め方**: パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
-同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同じ内容です）。
+同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の24ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同じ内容です）。
 
 ## ファイル構成
 
@@ -101,12 +102,12 @@ configs:
 ├── docs/
 │   ├── ime-bench-v1-spec.md               仕様書（項目の意味・作問ルール・採点ルール・ライセンス）
 │   ├── ime-bench-v1-validation-report.md  検証レポート（自動検証・重複チェックの詳細）
-│   ├── ime-bench-v1-eval-report.md        23評価行の実測レポート
-│   ├── ime-bench-v1-eval-results.csv      23評価行の主な指標
-│   ├── ime-bench-v1-eval-breakdowns.csv   23評価行の層別の内訳（2,530行）
+│   ├── ime-bench-v1-eval-report.md        24評価行の実測レポート
+│   ├── ime-bench-v1-eval-results.csv      24評価行の主な指標
+│   ├── ime-bench-v1-eval-breakdowns.csv   24評価行の層別の内訳（2,640行）
 │   ├── ime-bench-v1-eval-summary.json     評価結果の集計 JSON
 │   └── ime-bench-v1-overlap-report.json   外部データとの重複チェックの全量
-├── predictions/                           23評価行ぶんの予測ログ（JSON 23ファイル）
+├── predictions/                           24評価行ぶんの予測ログ（JSON 24ファイル）
 ├── scripts/
 │   ├── score.py                           採点スクリプト
 │   ├── build_results_v1_1000.py           予測ログの再採点 → CSV・集計 JSON の出力
@@ -149,7 +150,7 @@ configs:
 
 ## 学習データとの重複チェック
 
-テスト問題がモデルの学習データに混ざっていると、実力以上に点数が高く出てしまいます。このことを「汚染」と呼びます。本ベンチマークは「汚染ゼロ」とは言いません。
+テスト問題がモデルの学習データに混ざっていると、実力以上に点数が高く出てしまいます。本ベンチマークは「学習データとの重複はゼロ」とは言い切りません。
 
 全1,000問が書き下ろしであることを確かめるため、2026-12-19 に、手元にあった外部データ **33ファイル（延べ 285,333件）** と照合しました。照合したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字続きの並び（12-gram）が一致するかどうかです。
 
@@ -159,7 +160,7 @@ configs:
   - 日本語 Wikipedia ダンプ
   - `zenz-v2.5-dataset`（train_wikipedia / train_llm-jp-corpus-v3）
   - `llm-jp-corpus`
-- そのため、本データセットがこれらのデータと重複しないことは保証できず、「汚染ゼロ」とは言えません。学習データとの重複を厳密に避けたい場合は、利用者側でこれらのデータとも追加で照合してください。
+- そのため、本データセットがこれらのデータと重複しないことは保証できず、「学習データとの重複はゼロ」とは言えません。学習データとの重複を厳密に避けたい場合は、利用者側でこれらのデータとも追加で照合してください。
 
 ## ライセンスと出典
 
@@ -195,7 +196,7 @@ python3 scripts/validate_dataset.py
 # 2. 単体テスト（採点ロジックの境界値、データ検証、再採点と評価 CSV の一致）
 python3 -m unittest discover -s tests -v
 
-# 3. 予測ログ23ファイルの再採点（results/ に CSV と集計 JSON を出力）
+# 3. 予測ログ24ファイルの再採点（results/ に CSV と集計 JSON を出力）
 python3 scripts/build_results_v1_1000.py
 ```
 
@@ -236,7 +237,7 @@ print(aggregate(results))  # {"n": 850, "acc@1": ..., "mincer": ..., ...}
 
 - [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) — 仕様書（目的・カテゴリ配分・作問ルール・12キーフリック誤タップ仕様・JSONL の項目・採点ルール・ライセンス・acceptable の決め方）
 - [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) — 検証レポート（件数・自動検証・読み対応・重複チェック）
-- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 23評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
+- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 24評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
 - [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) / [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) — 実測結果の CSV
 - [`docs/ime-bench-v1-eval-summary.json`](docs/ime-bench-v1-eval-summary.json) — 実測結果の集計 JSON
 - [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) — 重複チェックの全量

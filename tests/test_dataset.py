@@ -2,7 +2,7 @@
 """データセットと予測ログの検証テスト。
 
 - データファイルのハッシュ・件数・split 分割・自動検証（validate_dataset）
-- 予測ログ 23 行ぶんの件数
+- 予測ログ 24 行ぶんの件数
 - score.judge による再採点結果が同梱の評価 CSV と一致すること
 
 実行:
@@ -63,9 +63,9 @@ class TestDataset(unittest.TestCase):
 
 
 class TestPredictions(unittest.TestCase):
-    def test_23_prediction_files(self):
+    def test_24_prediction_files(self):
         files = sorted(f for f in os.listdir(PRED_DIR) if f.endswith(".json"))
-        self.assertEqual(len(files), 23)
+        self.assertEqual(len(files), 24)
         rows = load_jsonl("ime-bench-v1-1000.jsonl")
         ids = {r["id"] for r in rows}
         for f in files:
@@ -85,7 +85,7 @@ class TestPredictions(unittest.TestCase):
         with open(csv_path, encoding="utf-8-sig") as f:
             rows_csv = list(csv.DictReader(f))
         target = next(r for r in rows_csv if r["model"] == "mitsume-v1-small")
-        self.assertEqual(len(rows_csv), 23)
+        self.assertEqual(len(rows_csv), 24)
         self.assertAlmostEqual(acc, float(target["clean_acc_strict"]), places=4)
         self.assertEqual(int(target["clean_n"]), 850)
         self.assertEqual(int(target["clean_dev_n"]), 510)

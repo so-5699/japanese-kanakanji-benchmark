@@ -7,9 +7,9 @@
 
 既定の入出力（リポジトリのルートからの相対構成）:
   入力データ: data/ime-bench-v1-1000.jsonl
-  予測ログ  : predictions/*.json（23評価行ぶん）
+  予測ログ  : predictions/*.json（24評価行ぶん）
   出力先    : results/summary_v1_1000.json
-              results/ime-bench-v1-eval-results.csv     （23モデル×主要指標の横長表）
+              results/ime-bench-v1-eval-results.csv     （24モデル×主要指標の横長表）
               results/ime-bench-v1-eval-breakdowns.csv  （モデル×群×カテゴリの縦長表）
 
 環境変数 IME_BENCH_DATA / IME_BENCH_PRED_DIR / IME_BENCH_OUT_DIR で各パスを上書きできる。
@@ -44,6 +44,7 @@ MODEL_META = [
     ("sweet-zenz-v1.2-small", "sweet-zenz-v1.2-small", "sweet-zenz", "90.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
     ("zenz-v3.2-xsmall", "zenz-v3.2-xsmall", "zenz", "22.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
     ("zenz-v3.2-small", "zenz-v3.2-small", "zenz", "90.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
+    ("zenz-v3.5-xsmall", "zenz-v3.5-xsmall", "zenz", "31.2M", "BF16 safetensors (FP32でCPU推論)", "transformers 5.27 (PyTorch CPU)"),
     ("zenz-v3.1-xsmall", "zenz-v3.1-xsmall", "zenz", "22.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
     ("zenz-v3.1-small", "zenz-v3.1-small", "zenz", "90.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
     ("zenz-v2.5-xsmall", "zenz-v2.5-xsmall", "zenz", "22.5M", "FP32 safetensors", "transformers 5.27 (PyTorch CPU)"),
@@ -75,6 +76,7 @@ PROMPT_DESC = {
     "mitsume-v1": "AJIMEE形式: input(ひらがな) + context_text(左文脈)。右文脈なし",
     "sweet-zenz": "zenz-v3: \\uEE02左(40) \\uEE00カタカナ入力 \\uEE01",
     "zenz-v3.2": "zenz-v3.2: \\uEE02左(40) \\uEE07右(40) \\uEE00カタカナ入力 \\uEE01",
+    "zenz-v3.5": "zenz-v3.5: \\uEE02左(40) \\uEE00カタカナ入力 \\uEE01（右文脈なし）",
     "zenz-v3.1": "zenz-v3: \\uEE02左(40) \\uEE00カタカナ入力 \\uEE01",
     "zenz-v2.5": "zenz-v2: \\uEE00カタカナ入力 \\uEE02左(40) \\uEE01",
     "nagamochi-v1": "zenz-v3: \\uEE02左(40) \\uEE00カタカナ入力 \\uEE01",
