@@ -831,110 +831,110 @@ ZeroCon Standard v4.2b Q8,zerocon(ZeroConvert-IME),clean_context_length,40-59,90
 ZeroCon Standard v4.2b Q8,zerocon(ZeroConvert-IME),clean_context_length,60+,23,0.8696,0.8696,0.1087,0.1250,0.0435
 ZeroCon Standard v4.2b Q8,zerocon(ZeroConvert-IME),clean_addon,False,894,0.8132,0.8132,0.0297,0.0290,0.0257
 ZeroCon Standard v4.2b Q8,zerocon(ZeroConvert-IME),clean_addon,True,106,0.7925,0.7925,0.0515,0.0571,0.0189
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_overall,all,1000,0.7580,0.7580,0.0390,0.0399,0.0300
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,business,100,0.8500,0.8500,0.0190,0.0209,0.0100
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,long_context,200,0.6750,0.6750,0.0397,0.0422,0.0200
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,numeric_units,100,0.8000,0.8000,0.0401,0.0427,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,orthography,100,0.7400,0.7400,0.0488,0.0452,0.1400
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,proper_noun,100,0.6900,0.6900,0.0586,0.0589,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,smartphone_short,200,0.7500,0.7500,0.0422,0.0474,0.0400
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,spoken,100,0.7800,0.7800,0.0245,0.0284,0.0200
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,tech_web,100,0.8700,0.8700,0.0349,0.0326,0.0100
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,cold_start_short,49,0.9184,0.9184,0.0120,0.0168,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,compound_kana,23,0.4348,0.4348,0.1025,0.1009,0.4783
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,contraction,30,0.8000,0.8000,0.0197,0.0244,0.0667
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,conversational,35,0.7714,0.7714,0.0277,0.0294,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,counters,28,0.8571,0.8571,0.0370,0.0355,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,daily_chat,58,0.7759,0.7759,0.0375,0.0401,0.0690
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,dev_terms,35,0.8571,0.8571,0.0353,0.0322,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,document_style,42,0.7857,0.7857,0.0234,0.0243,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,email_greeting,28,0.7857,0.7857,0.0288,0.0336,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,hiragana_open,28,0.8929,0.8929,0.0191,0.0183,0.0357
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,honorific_auxiliary,22,0.9091,0.9091,0.0111,0.0220,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,ijidokun,28,0.7143,0.7143,0.0618,0.0557,0.0357
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,internal_chat,28,0.8929,0.8929,0.0207,0.0134,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,kanji_vs_arabic,21,0.6667,0.6667,0.0329,0.0435,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,latest_terms,22,0.9091,0.9091,0.0181,0.0169,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,latin_abbrev,35,0.8286,0.8286,0.0534,0.0532,0.0286
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,meeting_schedule,22,0.8182,0.8182,0.0122,0.0127,0.0455
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,multi_sentence,58,0.4138,0.4138,0.0510,0.0528,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,okurigana,21,0.9048,0.9048,0.0123,0.0126,0.0476
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,over_kanji_hiragana_open,42,0.6429,0.6429,0.0748,0.0758,0.0476
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,paragraph_bullets,42,0.6190,0.6190,0.0360,0.0376,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,person_work_brand,28,0.6429,0.6429,0.0747,0.0703,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,place_station_facility,28,0.7500,0.7500,0.0568,0.0674,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,right_context_boundary,58,0.8966,0.8966,0.0428,0.0427,0.0690
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,sns_memo,51,0.6471,0.6471,0.0497,0.0521,0.0392
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,time_date_price,28,0.8929,0.8929,0.0135,0.0145,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,unit_symbol,23,0.7391,0.7391,0.0830,0.0833,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,unpredictable_name,22,0.4545,0.4545,0.0809,0.0769,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,voice_transcription,35,0.7714,0.7714,0.0254,0.0306,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,web_ui_terms,30,0.9333,0.9333,0.0127,0.0115,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,1,135,0.8444,0.8444,0.0267,0.0269,0.0000
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,2,590,0.7780,0.7780,0.0391,0.0386,0.0288
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,3,275,0.6727,0.6727,0.0447,0.0465,0.0473
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,both,200,0.8100,0.8100,0.0346,0.0354,0.0350
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,left,401,0.7531,0.7531,0.0388,0.0388,0.0200
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,none,399,0.7368,0.7368,0.0413,0.0426,0.0376
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,0 (none),399,0.7368,0.7368,0.0413,0.0426,0.0376
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,1-19,423,0.7730,0.7730,0.0380,0.0389,0.0236
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,20-39,65,0.6308,0.6308,0.0360,0.0348,0.0154
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,40-59,90,0.8333,0.8333,0.0341,0.0357,0.0222
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,60+,23,0.9130,0.9130,0.0435,0.0375,0.0870
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_addon,False,894,0.7718,0.7718,0.0341,0.0351,0.0324
-ZeroCon Nano v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_addon,True,106,0.6415,0.6415,0.0797,0.0857,0.0094
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_overall,all,1000,0.8140,0.8140,0.0296,0.0317,0.0260
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,business,100,0.8800,0.8800,0.0183,0.0198,0.0100
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,long_context,200,0.7100,0.7100,0.0327,0.0357,0.0050
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,numeric_units,100,0.8400,0.8400,0.0372,0.0393,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,orthography,100,0.8200,0.8200,0.0287,0.0291,0.1300
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,proper_noun,100,0.8200,0.8200,0.0403,0.0430,0.0100
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,smartphone_short,200,0.7850,0.7850,0.0368,0.0424,0.0350
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,spoken,100,0.8500,0.8500,0.0156,0.0181,0.0200
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_stratum,tech_web,100,0.9400,0.9400,0.0167,0.0181,0.0100
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,cold_start_short,49,0.9388,0.9388,0.0064,0.0105,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,compound_kana,23,0.5652,0.5652,0.0649,0.0726,0.3913
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,contraction,30,0.8333,0.8333,0.0175,0.0204,0.0667
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,conversational,35,0.9143,0.9143,0.0071,0.0074,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,counters,28,0.8929,0.8929,0.0352,0.0355,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,daily_chat,58,0.7931,0.7931,0.0319,0.0349,0.0690
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,dev_terms,35,0.9143,0.9143,0.0244,0.0220,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,document_style,42,0.8095,0.8095,0.0129,0.0121,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,email_greeting,28,0.8214,0.8214,0.0252,0.0299,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,hiragana_open,28,0.8929,0.8929,0.0191,0.0183,0.0357
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,honorific_auxiliary,22,0.9091,0.9091,0.0111,0.0220,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,ijidokun,28,0.8214,0.8214,0.0300,0.0279,0.1071
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,internal_chat,28,0.8929,0.8929,0.0244,0.0156,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,kanji_vs_arabic,21,0.7619,0.7619,0.0306,0.0356,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,latest_terms,22,0.9545,0.9545,0.0041,0.0034,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,latin_abbrev,35,0.9429,0.9429,0.0177,0.0239,0.0286
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,meeting_schedule,22,0.9091,0.9091,0.0090,0.0106,0.0455
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,multi_sentence,58,0.5000,0.5000,0.0410,0.0452,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,okurigana,21,1.0000,1.0000,0.0000,0.0000,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,over_kanji_hiragana_open,42,0.6905,0.6905,0.0704,0.0741,0.0238
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,paragraph_bullets,42,0.6190,0.6190,0.0298,0.0352,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,person_work_brand,28,0.7143,0.7143,0.0745,0.0784,0.0357
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,place_station_facility,28,0.8571,0.8571,0.0347,0.0415,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,right_context_boundary,58,0.9138,0.9138,0.0408,0.0463,0.0172
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,sns_memo,51,0.7059,0.7059,0.0439,0.0452,0.0392
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,time_date_price,28,0.9286,0.9286,0.0077,0.0087,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,unit_symbol,23,0.7391,0.7391,0.0815,0.0833,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,unpredictable_name,22,0.7727,0.7727,0.0402,0.0403,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,voice_transcription,35,0.8000,0.8000,0.0225,0.0258,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_category,web_ui_terms,30,0.9667,0.9667,0.0067,0.0076,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,1,135,0.8741,0.8741,0.0203,0.0231,0.0074
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,2,590,0.8288,0.8288,0.0285,0.0286,0.0203
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_difficulty,3,275,0.7527,0.7527,0.0365,0.0400,0.0473
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,both,200,0.8500,0.8500,0.0282,0.0285,0.0200
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,left,401,0.7980,0.7980,0.0344,0.0350,0.0224
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context,none,399,0.8120,0.8120,0.0254,0.0299,0.0326
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,0 (none),399,0.8120,0.8120,0.0254,0.0299,0.0326
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,1-19,423,0.8132,0.8132,0.0340,0.0356,0.0260
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,20-39,65,0.7077,0.7077,0.0241,0.0263,0.0154
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,40-59,90,0.8778,0.8778,0.0256,0.0261,0.0000
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_context_length,60+,23,0.9130,0.9130,0.0507,0.0750,0.0435
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_addon,False,894,0.8166,0.8166,0.0272,0.0289,0.0268
-ZeroCon Standard v4.5 Q8 (参考),zerocon(ZeroConvert-IME),clean_addon,True,106,0.7925,0.7925,0.0498,0.0584,0.0189
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_overall,all,1000,0.7580,0.7580,0.0390,0.0399,0.0300
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,business,100,0.8500,0.8500,0.0190,0.0209,0.0100
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,long_context,200,0.6750,0.6750,0.0397,0.0422,0.0200
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,numeric_units,100,0.8000,0.8000,0.0401,0.0427,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,orthography,100,0.7400,0.7400,0.0488,0.0452,0.1400
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,proper_noun,100,0.6900,0.6900,0.0586,0.0589,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,smartphone_short,200,0.7500,0.7500,0.0422,0.0474,0.0400
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,spoken,100,0.7800,0.7800,0.0245,0.0284,0.0200
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,tech_web,100,0.8700,0.8700,0.0349,0.0326,0.0100
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,cold_start_short,49,0.9184,0.9184,0.0120,0.0168,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,compound_kana,23,0.4348,0.4348,0.1025,0.1009,0.4783
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,contraction,30,0.8000,0.8000,0.0197,0.0244,0.0667
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,conversational,35,0.7714,0.7714,0.0277,0.0294,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,counters,28,0.8571,0.8571,0.0370,0.0355,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,daily_chat,58,0.7759,0.7759,0.0375,0.0401,0.0690
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,dev_terms,35,0.8571,0.8571,0.0353,0.0322,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,document_style,42,0.7857,0.7857,0.0234,0.0243,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,email_greeting,28,0.7857,0.7857,0.0288,0.0336,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,hiragana_open,28,0.8929,0.8929,0.0191,0.0183,0.0357
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,honorific_auxiliary,22,0.9091,0.9091,0.0111,0.0220,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,ijidokun,28,0.7143,0.7143,0.0618,0.0557,0.0357
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,internal_chat,28,0.8929,0.8929,0.0207,0.0134,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,kanji_vs_arabic,21,0.6667,0.6667,0.0329,0.0435,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,latest_terms,22,0.9091,0.9091,0.0181,0.0169,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,latin_abbrev,35,0.8286,0.8286,0.0534,0.0532,0.0286
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,meeting_schedule,22,0.8182,0.8182,0.0122,0.0127,0.0455
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,multi_sentence,58,0.4138,0.4138,0.0510,0.0528,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,okurigana,21,0.9048,0.9048,0.0123,0.0126,0.0476
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,over_kanji_hiragana_open,42,0.6429,0.6429,0.0748,0.0758,0.0476
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,paragraph_bullets,42,0.6190,0.6190,0.0360,0.0376,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,person_work_brand,28,0.6429,0.6429,0.0747,0.0703,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,place_station_facility,28,0.7500,0.7500,0.0568,0.0674,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,right_context_boundary,58,0.8966,0.8966,0.0428,0.0427,0.0690
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,sns_memo,51,0.6471,0.6471,0.0497,0.0521,0.0392
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,time_date_price,28,0.8929,0.8929,0.0135,0.0145,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,unit_symbol,23,0.7391,0.7391,0.0830,0.0833,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,unpredictable_name,22,0.4545,0.4545,0.0809,0.0769,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,voice_transcription,35,0.7714,0.7714,0.0254,0.0306,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,web_ui_terms,30,0.9333,0.9333,0.0127,0.0115,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,1,135,0.8444,0.8444,0.0267,0.0269,0.0000
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,2,590,0.7780,0.7780,0.0391,0.0386,0.0288
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,3,275,0.6727,0.6727,0.0447,0.0465,0.0473
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,both,200,0.8100,0.8100,0.0346,0.0354,0.0350
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,left,401,0.7531,0.7531,0.0388,0.0388,0.0200
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,none,399,0.7368,0.7368,0.0413,0.0426,0.0376
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,0 (none),399,0.7368,0.7368,0.0413,0.0426,0.0376
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,1-19,423,0.7730,0.7730,0.0380,0.0389,0.0236
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,20-39,65,0.6308,0.6308,0.0360,0.0348,0.0154
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,40-59,90,0.8333,0.8333,0.0341,0.0357,0.0222
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,60+,23,0.9130,0.9130,0.0435,0.0375,0.0870
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_addon,False,894,0.7718,0.7718,0.0341,0.0351,0.0324
+ZeroCon Nano v4.5 Q8,zerocon(ZeroConvert-IME),clean_addon,True,106,0.6415,0.6415,0.0797,0.0857,0.0094
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_overall,all,1000,0.8140,0.8140,0.0296,0.0317,0.0260
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,business,100,0.8800,0.8800,0.0183,0.0198,0.0100
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,long_context,200,0.7100,0.7100,0.0327,0.0357,0.0050
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,numeric_units,100,0.8400,0.8400,0.0372,0.0393,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,orthography,100,0.8200,0.8200,0.0287,0.0291,0.1300
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,proper_noun,100,0.8200,0.8200,0.0403,0.0430,0.0100
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,smartphone_short,200,0.7850,0.7850,0.0368,0.0424,0.0350
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,spoken,100,0.8500,0.8500,0.0156,0.0181,0.0200
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_stratum,tech_web,100,0.9400,0.9400,0.0167,0.0181,0.0100
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,cold_start_short,49,0.9388,0.9388,0.0064,0.0105,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,compound_kana,23,0.5652,0.5652,0.0649,0.0726,0.3913
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,contraction,30,0.8333,0.8333,0.0175,0.0204,0.0667
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,conversational,35,0.9143,0.9143,0.0071,0.0074,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,counters,28,0.8929,0.8929,0.0352,0.0355,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,daily_chat,58,0.7931,0.7931,0.0319,0.0349,0.0690
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,dev_terms,35,0.9143,0.9143,0.0244,0.0220,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,document_style,42,0.8095,0.8095,0.0129,0.0121,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,email_greeting,28,0.8214,0.8214,0.0252,0.0299,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,hiragana_open,28,0.8929,0.8929,0.0191,0.0183,0.0357
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,honorific_auxiliary,22,0.9091,0.9091,0.0111,0.0220,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,ijidokun,28,0.8214,0.8214,0.0300,0.0279,0.1071
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,internal_chat,28,0.8929,0.8929,0.0244,0.0156,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,kanji_vs_arabic,21,0.7619,0.7619,0.0306,0.0356,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,latest_terms,22,0.9545,0.9545,0.0041,0.0034,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,latin_abbrev,35,0.9429,0.9429,0.0177,0.0239,0.0286
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,meeting_schedule,22,0.9091,0.9091,0.0090,0.0106,0.0455
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,multi_sentence,58,0.5000,0.5000,0.0410,0.0452,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,okurigana,21,1.0000,1.0000,0.0000,0.0000,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,over_kanji_hiragana_open,42,0.6905,0.6905,0.0704,0.0741,0.0238
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,paragraph_bullets,42,0.6190,0.6190,0.0298,0.0352,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,person_work_brand,28,0.7143,0.7143,0.0745,0.0784,0.0357
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,place_station_facility,28,0.8571,0.8571,0.0347,0.0415,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,right_context_boundary,58,0.9138,0.9138,0.0408,0.0463,0.0172
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,sns_memo,51,0.7059,0.7059,0.0439,0.0452,0.0392
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,time_date_price,28,0.9286,0.9286,0.0077,0.0087,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,unit_symbol,23,0.7391,0.7391,0.0815,0.0833,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,unpredictable_name,22,0.7727,0.7727,0.0402,0.0403,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,voice_transcription,35,0.8000,0.8000,0.0225,0.0258,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_category,web_ui_terms,30,0.9667,0.9667,0.0067,0.0076,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,1,135,0.8741,0.8741,0.0203,0.0231,0.0074
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,2,590,0.8288,0.8288,0.0285,0.0286,0.0203
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_difficulty,3,275,0.7527,0.7527,0.0365,0.0400,0.0473
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,both,200,0.8500,0.8500,0.0282,0.0285,0.0200
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,left,401,0.7980,0.7980,0.0344,0.0350,0.0224
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context,none,399,0.8120,0.8120,0.0254,0.0299,0.0326
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,0 (none),399,0.8120,0.8120,0.0254,0.0299,0.0326
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,1-19,423,0.8132,0.8132,0.0340,0.0356,0.0260
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,20-39,65,0.7077,0.7077,0.0241,0.0263,0.0154
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,40-59,90,0.8778,0.8778,0.0256,0.0261,0.0000
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_context_length,60+,23,0.9130,0.9130,0.0507,0.0750,0.0435
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_addon,False,894,0.8166,0.8166,0.0272,0.0289,0.0268
+ZeroCon Standard v4.5 Q8,zerocon(ZeroConvert-IME),clean_addon,True,106,0.7925,0.7925,0.0498,0.0584,0.0189
 nagamochi-v1 (stage2),nagamochi-v1,clean_overall,all,1000,0.7980,0.8020,0.0313,0.0321,0.0240
 nagamochi-v1 (stage2),nagamochi-v1,clean_stratum,business,100,0.8600,0.8600,0.0194,0.0209,0.0100
 nagamochi-v1 (stage2),nagamochi-v1,clean_stratum,long_context,200,0.7100,0.7100,0.0342,0.0342,0.0050

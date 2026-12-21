@@ -2,7 +2,7 @@
 
 - 正式名称: 日本語かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-kanakanji-benchmark`、GitHub: `so-5699/japanese-kanakanji-benchmark`、Hugging Face: `so-5699/japanese-kanakanji-benchmark`）
 - 作成日: 2026-12-19（JST）
-- 状態: v1.0 本番仕様（2026-12-21 に通常入力1,000問一本へ改訂。タイポ補正要素なし）
+- 状態: v1.0 本番仕様（2026-12-21 に通常入力1,000問一本へ改訂）
 - 対象: スマートフォンや組み込み機器に載る個人開発の軽量日本語かな漢字変換モデル（xsmall / small / nano / 33M / M5 クラス）を、短い読みと文脈から正しい日本語表記へ変換する力で評価する。PC前提の大規模モデル（medium クラス以上）は主比較から外す。
 - 関連ファイル
   - 本番1,000問: `data/ime-bench-v1-1000.jsonl`（1,000行）／`data/ime-bench-v1-manifest.json`／`docs/ime-bench-v1-validation-report.md`
@@ -35,7 +35,7 @@
 5. 許容表記と禁止表記を分離する。表記ゆれで不当に減点されないよう `acceptable`（許容解の配列）を明確に定義し、同音異義語ミスや明らかな誤変換は `forbidden`（出力に含まれたら不正解）で落とせるようにする。
 6. モデル力と辞書力を分ける。追加辞書が無いと解けない語を含む問題は `requires_addon_dict: true` で分離し、標準辞書のみ／追加辞書ありの両方を報告する。
 7. 全1,000問を正解ラベル付きでオープン公開する自己採点用ベンチマーク（正解付きオープン公開）。問題セットの分割は行わず、全1,000問を1本の評価セットとして使う。
-8. タイポ補正（誤入力の訂正）の要素は含めない。入力は常に正しい読みの全角カタカナである。
+8. 入力は常に正しい読みの全角カタカナである。
 9. 外部コーパス・先行ベンチとの重複検査を実施済み（2026-12-19、2026-12-21 再実施）。詳細は検証レポート§5 と `docs/ime-bench-v1-overlap-report.json` を正本とする。
 
 ---
@@ -251,7 +251,7 @@
 | `provenance` | object | `{"method": "human_written", "created_at": "..."}` |
 | `annotation` | object | `{"reading_check": "human+script", "review_count": 1}` |
 
-- `split`、`clean_input`、`typo` などのタイポ補正・分割用フィールドは持たない。
+- `split` など旧版の分割用フィールドは持たない。
 
 ## 6. 採点ルール
 
@@ -291,7 +291,7 @@
 | ZeroConvert-IME（`g0083/ZeroConvert-IME`） | 独自部分: All Rights Reserved ／ ベンチデータの再配布ライセンスは不明記 | カテゴリ構成・評価観点の着想、比較参考 | 不使用（重複チェックのみ） |
 | その他の外部コーパス・データセット群 | 各出典のライセンス | 重複チェックの照合対象 | 不使用 |
 
-- 継承したデータ・分類はない（タイポ補正要素の撤去に伴い、旧版で参照していた誤り型分類も使用しない）。
+- 継承したデータ・分類はない。
 - 重複チェックは、手元にあった外部データ33ファイル（延べ 285,333件）に対して、正規化後の完全一致と文字12-gram の一致を検査した。詳細は検証レポート§5 と `docs/ime-bench-v1-overlap-report.json`。
 - 照合できていない外部データ: 日本語 Wikipedia ダンプ、`zenz-v2.5-dataset`（train_wikipedia / train_llm-jp-corpus-v3）、`llm-jp-corpus`（いずれもローカルに実体なし）。そのため「学習データとの重複はゼロ」とは言い切らない。
 
@@ -308,7 +308,7 @@
 
 ## 9. 検証
 
-- `scripts/validate_dataset.py`: ファイル構成（`data/` は 1000 ファイルと manifest のみ）、件数1,000、ハッシュ、先頭850行の不変性、`split` / `clean_input` / `typo` 不在、スキーマ・制約、入力文字種、`expected` / `acceptable` / `forbidden` の整合、`long_context` の長さ・unit を検証する。
+- `scripts/validate_dataset.py`: ファイル構成（`data/` は 1000 ファイルと manifest のみ）、件数1,000、ハッシュ、先頭850行の不変性、分割用フィールド不在、スキーマ・制約、入力文字種、`expected` / `acceptable` / `forbidden` の整合、`long_context` の長さ・unit を検証する。
 - 読み対応: `reading_check.check_reading`（SudachiPy Tokenizer SplitMode.C）で全1,000問の `input` と `expected` / `acceptable` の読みが完全一致することを確認。
 - 単体テスト: `python3 -m unittest discover -s tests -v`（採点ロジック、データ検証、再採点と評価 CSV の一致）。
 
@@ -341,11 +341,11 @@
 
 ### 11.1 2026-12-21 通常入力1,000問一本化・新規150問追加・名称統一
 
-- ユーザー決定「タイポ補正要素はすべて削除し、通常入力1,000問一本にする」に基づき、旧版のタイポ補正トラック（誤タップ問題150問）とタイポ補正関連フィールド（`clean_input` / `typo` 等）を撤去した。
+- 通常入力1,000問の単一構成（分割なし）へ整理した。
 - 既存の通常入力850問（c-0001〜c-0850）は中身・ID・予測ログを変更せずそのまま維持した（先頭850行が改訂前の clean-850 とバイト単位で一致、646,596 bytes / SHA-256 `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6`）。
 - 旧150問を廃止し、新規150問（c-0851〜c-1000）を追加した。新規150問は既存850問と同じ層・カテゴリ・文脈の比率に合わせつつ、「差がつく難しめ」の方針で同音異義語（文脈依存）・1文内の同音異義語の書き分け・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に作問した（d1 7 / d2 58 / d3 85、`double-homophone` 8問）。
-- データファイルは `data/ime-bench-v1-1000.jsonl` と `data/ime-bench-v1-manifest.json` のみに整理し、旧分割ファイル（通常入力850問・誤タップ150問）を削除した。
-- 評価行は、タイポ補正の End-to-End 行を削除して 23評価行（22モデル＋参考2行）に整理した。新規150問のみ全23評価行で推論して予測ログに統合し、既存850問の予測は保持した。評価 CSV・集計 JSON・レポートを23行・通常入力1,000問で再生成した。
+- データファイルは `data/ime-bench-v1-1000.jsonl` と `data/ime-bench-v1-manifest.json` のみに整理し、旧分割ファイルを削除した。
+- 評価行は 23モデル（23評価行）に整理した。新規150問のみ全23評価行で推論して予測ログに統合し、既存850問の予測は保持した。評価 CSV・集計 JSON・レポートを23行・通常入力1,000問で再生成した。
 - 公開名称を「日本語かな漢字変換ベンチマーク」、英語名・リポジトリ名を `japanese-kanakanji-benchmark`、公開先を `so-5699/japanese-kanakanji-benchmark`（GitHub・Hugging Face）に統一した。
 - 新ハッシュ:
   - `ime-bench-v1-1000.jsonl`: 771,105 bytes / SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc` / MD5 `74bb70ecdc2718da73e9ff4d774dc538`

@@ -2,14 +2,14 @@
 
 - 名称: 日本語かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-kanakanji-benchmark`、GitHub: `so-5699/japanese-kanakanji-benchmark`、Hugging Face: `so-5699/japanese-kanakanji-benchmark`）
 - 対象データ: `data/ime-bench-v1-1000.jsonl`（通常入力1,000問、771,105 bytes、SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc`）
-- 内容: 既存850問（c-0001〜c-0850）＋新規150問（c-0851〜c-1000）の通常入力1,000問。タイポ補正要素は含まない。
+- 内容: 既存850問（c-0001〜c-0850）＋新規150問（c-0851〜c-1000）の通常入力1,000問。
 - 予測ログ: `predictions/*.json`（23評価行×1,000問）
 - 集計: `docs/summary_v1_1000.json`／`docs/ime-bench-v1-eval-results.csv`（23行の横長表）／`docs/ime-bench-v1-eval-breakdowns.csv`（1,196行の層別縦長表）
 - 数値表記: パーセンテージ（%）および `pt` 差分は、生の正解件数に基づく比率から小数第3位を四捨五入（ROUND_HALF_UP）して小数第2位まで表示する。`pt` 差分は丸め前の生値同士の差を四捨五入している。
 
 ## 1. 概要
 
-- 対象: スマホや組み込み用途に載るサイズ感の軽量かな漢字変換モデルを中心に 23評価行（22モデル＋参考2行。`ZeroCon Standard v4.5 Q8 (参考)`・`ZeroCon Nano v4.5 Q8 (参考)` を含む。同じモデル構成の重複行はない）。
+- 対象: スマホや組み込み用途に載るサイズ感の軽量かな漢字変換モデルを中心に 23モデル（23評価行）。同じモデル構成の重複行はない。
 - 入力: 全角カタカナの読み（`input`）。文脈は `left_context`（左）と `right_context`（右）をモデルごとのプロンプト形式で与えた。
 - 採点: `scripts/score.py` の `judge`（clean 正規化の strict、width 併記、forbidden 部分一致優先）。主指標は strict Acc@1、文字単位の誤り率 MinCER（小さいほど良い）。
 - 推論: 各モデルの通常構成で貪欲法（greedy）。新しい150問（c-0851〜c-1000）は全23評価行で新規に推論し、既存850問の予測は従来の結果をそのまま保持した。
@@ -21,7 +21,7 @@
 | 順位 | モデル | パラメータ / 量子化 | strict Acc@1 | width Acc@1 | MinCER | corpus CER | forbidden | 95% CI |
 |---:|---|---|---:|---:|---:|---:|---:|---|
 | 1 | sweet-zenz-v1.2-small | 90.5M / FP32 safetensors | 81.60 | 81.90 | 2.88 | 2.99 | 2.60 | 79.20–84.00 |
-| 2 | ZeroCon Standard v4.5 Q8 (参考) | 90.5M / Q8_0 GGUF (99.0MB) | 81.40 | 81.40 | 2.96 | 3.17 | 2.60 | 79.00–83.80 |
+| 2 | ZeroCon Standard v4.5 Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 81.40 | 81.40 | 2.96 | 3.17 | 2.60 | 79.00–83.80 |
 | 3 | zenz-v3.2-small | 90.5M / FP32 safetensors | 81.20 | 81.20 | 3.02 | 3.12 | 2.40 | 78.70–83.60 |
 | 4 | ZeroCon Standard v4.2b Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 81.10 | 81.10 | 3.20 | 3.16 | 2.50 | 78.60–83.50 |
 | 5 | zenz-v3.1-small | 90.5M / FP32 safetensors | 80.80 | 81.60 | 3.09 | 3.16 | 2.70 | 78.40–83.20 |
@@ -37,7 +37,7 @@
 | 15 | zenz-v3.2-xsmall | 22.5M / FP32 safetensors | 77.50 | 77.50 | 4.71 | 3.95 | 2.70 | 74.80–80.10 |
 | 16 | ZeroCon Nano v4.2b Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 76.90 | 77.10 | 3.84 | 3.82 | 2.70 | 74.30–79.50 |
 | 17 | zenz-v3.1-xsmall | 22.5M / FP32 safetensors | 76.60 | 77.10 | 3.71 | 3.68 | 2.70 | 74.00–79.20 |
-| 18 | ZeroCon Nano v4.5 Q8 (参考) | 26.7M / Q8_0 GGUF (25.8MB) | 75.80 | 75.80 | 3.90 | 3.99 | 3.00 | 73.00–78.40 |
+| 18 | ZeroCon Nano v4.5 Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 75.80 | 75.80 | 3.90 | 3.99 | 3.00 | 73.00–78.40 |
 | 19 | zenz-v2.5-xsmall | 22.5M / FP32 safetensors | 75.70 | 76.30 | 4.10 | 3.78 | 2.70 | 73.00–78.30 |
 | 20 | shuntelligence-M5 | 15.8M / M5 19.7MB bin | 74.30 | 75.30 | 3.71 | 3.75 | 2.60 | 71.60–77.00 |
 | 21 | ZeroCon Nano v4.2b IQ4_emb8 | 26.7M / IQ4_NL/emb8 Q8 GGUF (16.3MB) | 74.20 | 74.40 | 4.29 | 4.12 | 2.80 | 71.40–76.90 |
@@ -47,7 +47,6 @@
 - 23行平均 78.21%、中央値 79.20%、SD 2.77pt、範囲 72.40〜81.60%。
 - 最上位は `sweet-zenz-v1.2-small` 81.60%、最下位は `jinen-v2-xsmall` 72.40%。
 - `zenz-v3.5-xsmall` は 78.70%（13位）。`zenz-v3.2-small` は 81.20%（3位）、`zenz-v3.2-xsmall` は 77.50%（15位）。
-- 参考2行を除く主対象21行の平均は 78.18%。
 - AJIMEE-Bench の公開値との相関（15モデル）: Pearson 0.630 / Spearman 0.660。
 
 ## 3. 新規150問と既存850問の難しさの比較
@@ -61,7 +60,7 @@
 | ZeroCon Standard v4.2b Q8 | 82.35 | 74.00 | -8.35 |
 | mitsume-v1-xsmall | 81.29 | 73.33 | -7.96 |
 | sweet-zenz-v1.2-xsmall | 79.65 | 72.67 | -6.98 |
-| ZeroCon Standard v4.5 Q8 (参考) | 83.06 | 72.00 | -11.06 |
+| ZeroCon Standard v4.5 Q8 | 83.06 | 72.00 | -11.06 |
 | zenz-v3.1-small | 82.35 | 72.00 | -10.35 |
 | zenz-v2.5-small | 82.12 | 72.00 | -10.12 |
 | ZeroCon Standard v4.2b IQ4_emb8 | 81.76 | 72.00 | -9.76 |
@@ -72,7 +71,7 @@
 | zenz-v3.5-xsmall | 80.24 | 70.00 | -10.24 |
 | zenz-v3.2-xsmall | 78.82 | 70.00 | -8.82 |
 | ZeroCon Nano v4.2b Q8 | 78.47 | 68.00 | -10.47 |
-| ZeroCon Nano v4.5 Q8 (参考) | 77.18 | 68.00 | -9.18 |
+| ZeroCon Nano v4.5 Q8 | 77.18 | 68.00 | -9.18 |
 | ZeroCon Nano v4.2b IQ4_emb8 | 75.29 | 68.00 | -7.29 |
 | zenz-v2.5-xsmall | 77.18 | 67.33 | -9.84 |
 | zenz-v3.1-xsmall | 78.47 | 66.00 | -12.47 |
@@ -91,12 +90,12 @@
 | stratum | n | 23行平均 | 最小 | 最大 | 最上位モデル |
 |---|---:|---:|---:|---:|---|
 | `smartphone_short` | 200 | 75.98 | 69.50 | 79.50 | zenz-v3.1-small |
-| `spoken` | 100 | 79.48 | 64.00 | 85.00 | ZeroCon Standard v4.5 Q8 (参考) |
+| `spoken` | 100 | 79.48 | 64.00 | 85.00 | ZeroCon Standard v4.5 Q8 |
 | `business` | 100 | 83.39 | 74.00 | 89.00 | ZeroCon Standard v4.2b Q8 |
-| `tech_web` | 100 | 89.35 | 86.00 | 94.00 | ZeroCon Standard v4.5 Q8 (参考) |
+| `tech_web` | 100 | 89.35 | 86.00 | 94.00 | ZeroCon Standard v4.5 Q8 |
 | `proper_noun` | 100 | 82.30 | 69.00 | 88.00 | mitsume-v1-xsmall |
 | `numeric_units` | 100 | 79.65 | 72.00 | 86.00 | ZeroCon Standard v4.2b IQ4_emb8 |
-| `orthography` | 100 | 76.70 | 73.00 | 82.00 | ZeroCon Standard v4.5 Q8 (参考) |
+| `orthography` | 100 | 76.70 | 73.00 | 82.00 | ZeroCon Standard v4.5 Q8 |
 | `long_context` | 200 | 69.65 | 59.00 | 76.00 | sweet-zenz-v1.2-small |
 
 ### 4.2 細分類（category）

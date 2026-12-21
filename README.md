@@ -27,7 +27,7 @@ configs:
 
 ## 収録している問題
 
-- 通常入力（`track: clean`）1,000問の単一構成です。タイポ補正（誤入力の訂正）の要素は含みません。
+- 通常入力（`track: clean`）1,000問の単一構成です。
 - 入力（`input`）は全問、全角カタカナの読みです。文脈は左文脈（`left_context`）と右文脈（`right_context`）を持ちます。
 - 問題IDは `ime-bench-v1-c-0001`〜`c-1000` です（既存850問 `c-0001`〜`c-0850` ＋ 新規150問 `c-0851`〜`c-1000`）。
 - 例文・読み・正解・許容表記・禁止表記・タグ・難易度・文脈は、すべてこのプロジェクトで書き下ろしたものです（出典の境目は[後述](#ライセンスと出典)）。
@@ -41,12 +41,11 @@ configs:
 
 ## 実測結果のまとめ（2026-12-21 時点）
 
-スマホに載るサイズの軽量モデルを中心に 23評価行を実測しました。23評価行は、21モデルに参考2行（`ZeroCon Standard v4.5 Q8 (参考)`・`ZeroCon Nano v4.5 Q8 (参考)`）を加えたものです。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
+スマホに載るサイズの軽量モデルを中心に 23モデル（23評価行）を実測しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
 - 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 78.21%、範囲 72.40〜81.60%
-  - 最上位は `sweet-zenz-v1.2-small` 81.60%、ついで参考行の `ZeroCon Standard v4.5 Q8 (参考)` 81.40%、`zenz-v3.2-small` 81.20%
+  - 最上位は `sweet-zenz-v1.2-small` 81.60%、ついで `ZeroCon Standard v4.5 Q8` 81.40%、`zenz-v3.2-small` 81.20%
   - `zenz-v3.5-xsmall` は 78.70%（787/1,000、23行中13位）で、`zenz-v3.2-small` 81.20% に 2.50pt 差、`zenz-v3.2-xsmall` 77.50% を +1.20pt 上回る
-  - 参考2行を除く主対象21行の平均は 78.18%
 - 既存850問と新規150問の比較（23行平均）
   - 既存850問: 79.69%
   - 新規150問: 69.86%（既存850問より 9.83pt 低い）
@@ -87,7 +86,7 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（771,105 bytes / SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 にタイポ補正要素を撤去し、既存850問を維持したまま新規150問を追加して通常入力1,000問一本に整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました）。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（771,105 bytes / SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 に既存850問を維持したまま新規150問を追加して通常入力1,000問一本に整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました）。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|

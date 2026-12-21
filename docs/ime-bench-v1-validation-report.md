@@ -1,13 +1,13 @@
 # 日本語かな漢字変換ベンチマーク v1 本番1,000問 検証レポート
 
 - 名称: 日本語かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-kanakanji-benchmark`、GitHub: `so-5699/japanese-kanakanji-benchmark`、Hugging Face: `so-5699/japanese-kanakanji-benchmark`）
-- 構成: 通常入力（clean）1,000問の単一構成（タイポ補正要素なし）。全問に正解ラベルを付けたオープン公開の自己採点用ベンチマーク。
+- 構成: 通常入力（clean）1,000問の単一構成。全問に正解ラベルを付けたオープン公開の自己採点用ベンチマーク。
 - ID 体系: `ime-bench-v1-c-0001`〜`c-1000`（既存850問 c-0001〜c-0850 ＋ 新規150問 c-0851〜c-1000）。
 - 作成日: 2026-12-19（JST）、2026-12-21 に通常入力1,000問一本へ改訂。
 - 対象: `data/ime-bench-v1-1000.jsonl`（1,000行）
 - 仕様: `docs/ime-bench-v1-spec.md`
 
-改訂（2026-12-21）: ユーザー決定に基づきタイポ補正要素（旧トラック・clean_input / typo 等）を撤去し、旧150問を廃止して新規150問（c-0851〜c-1000）を追加した。既存850問（c-0001〜c-0850）は中身・ID・予測ログを変更せず、先頭850行が改訂前の clean-850 とバイト単位で一致することを確認している（646,596 bytes / SHA-256 `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6`）。新規150問は既存850問と同じ層・カテゴリ・文脈の比率に合わせつつ、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス/口語/固有表現を中心に難しめ（d1 7 / d2 58 / d3 85）で作問した。あわせて名称を「日本語かな漢字変換ベンチマーク」／`japanese-kanakanji-benchmark` に統一した。
+改訂（2026-12-21）: 旧150問を廃止して新規150問（c-0851〜c-1000）を追加した。既存850問（c-0001〜c-0850）は中身・ID・予測ログを変更せず、先頭850行が改訂前の clean-850 とバイト単位で一致することを確認している（646,596 bytes / SHA-256 `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6`）。新規150問は既存850問と同じ層・カテゴリ・文脈の比率に合わせつつ、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス/口語/固有表現を中心に難しめ（d1 7 / d2 58 / d3 85）で作問した。あわせて名称を「日本語かな漢字変換ベンチマーク」／`japanese-kanakanji-benchmark` に統一した。
 
 ## 0. 公開位置づけ・ライセンス・出典境界
 
@@ -21,7 +21,7 @@
 |---|---|
 | 総数・行数 | 1,000問（通常入力のみ）— 一致（分割なしの1本） |
 | 既存850問（先頭850行）の不変性 | 改訂前の clean-850 とバイト単位で一致（646,596 bytes） |
-| レコード内 `split` / `clean_input` / `typo` フィールド | 0件 |
+| レコード内 `split` フィールド | 0件 |
 | スキーマ・必須フィールド・enum・文脈長・禁止語・許容解の自動検証 | エラー 0件 |
 | 読み対応（`input` ↔ `expected`・`acceptable`、SudachiPy 全1,000問） | 不一致 0件 |
 | 入力文字種（全1,000問の `input` が全角カタカナのみ） | 違反 0件 |
@@ -132,7 +132,7 @@
 
 ## 4. 検証方法と根拠
 
-1. スキーマ・制約検証（`v1lib.validate_common`）: 必須フィールド・enum（track / stratum / category / context_type / unit / difficulty / tags）、ID 一意性、入力・正解の重複、文脈条件と左右文脈の整合、左右文脈長（64 / 32文字）、`acceptable` 最大8件、`forbidden` 2文字以上・正解/許容解の部分文字列でないこと、`addon-dictionary` タグと `requires_addon_dict` の一致、d1 と `basic-maintenance` タグの一致。`split`・`clean_input`・`typo` を持たないことも検査。
+1. スキーマ・制約検証（`v1lib.validate_common`）: 必須フィールド・enum（track / stratum / category / context_type / unit / difficulty / tags）、ID 一意性、入力・正解の重複、文脈条件と左右文脈の整合、左右文脈長（64 / 32文字）、`acceptable` 最大8件、`forbidden` 2文字以上・正解/許容解の部分文字列でないこと、`addon-dictionary` タグと `requires_addon_dict` の一致、d1 と `basic-maintenance` タグの一致。`split` を持たないことも検査。
 2. 読み対応検証（`reading_check.check_reading`、SudachiPy Tokenizer SplitMode.C）: 全角カタカナ入力（`input`）をひらがなへ写してから、`expected`（および `acceptable` 各要素）を SudachiPy で形態素解析した読みと完全一致することを全1,000問で確認。
 3. 強化検証（`v1lib.validate_strengthened`）: 入力文字種（全角カタカナ・長音符・許諾記号のみ）、`expected`/`acceptable`/`forbidden` の整合、`long_context` 200問の文字数（60〜150文字）と `unit`/`category` の整合。
 4. 重複チェック: 1,000問内の入力・正解・入力＋文脈の完全重複0件。外部コーパス・先行ベンチとの照合（§5）。

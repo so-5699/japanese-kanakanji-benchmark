@@ -8772,7 +8772,7 @@
     }
    }
   },
-  "ZeroCon Nano v4.5 Q8 (参考)": {
+  "ZeroCon Nano v4.5 Q8": {
    "family": "zerocon(ZeroConvert-IME)",
    "params": "26.7M",
    "quant": "Q8_0 GGUF (25.8MB)",
@@ -9320,7 +9320,7 @@
     }
    }
   },
-  "ZeroCon Standard v4.5 Q8 (参考)": {
+  "ZeroCon Standard v4.5 Q8": {
    "family": "zerocon(ZeroConvert-IME)",
    "params": "90.5M",
    "quant": "Q8_0 GGUF (99.0MB)",
@@ -12699,7 +12699,7 @@
   },
   {
    "rank": 2,
-   "model": "ZeroCon Standard v4.5 Q8 (参考)",
+   "model": "ZeroCon Standard v4.5 Q8",
    "clean_acc_strict": "0.8140"
   },
   {
@@ -12779,7 +12779,7 @@
   },
   {
    "rank": 18,
-   "model": "ZeroCon Nano v4.5 Q8 (参考)",
+   "model": "ZeroCon Nano v4.5 Q8",
    "clean_acc_strict": "0.7580"
   },
   {
@@ -12889,12 +12889,12 @@
    "new_150_acc@1": 0.74,
    "diff": -0.08352941176470585
   },
-  "ZeroCon Nano v4.5 Q8 (参考)": {
+  "ZeroCon Nano v4.5 Q8": {
    "old_850_acc@1": 0.7717647058823529,
    "new_150_acc@1": 0.68,
    "diff": -0.09176470588235286
   },
-  "ZeroCon Standard v4.5 Q8 (参考)": {
+  "ZeroCon Standard v4.5 Q8": {
    "old_850_acc@1": 0.8305882352941176,
    "new_150_acc@1": 0.72,
    "diff": -0.11058823529411765
