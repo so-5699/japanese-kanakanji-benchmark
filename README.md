@@ -2,11 +2,10 @@
 language:
   - ja
 license: cc-by-4.0
-pretty_name: 日本語フリック入力 かな漢字変換ベンチマーク v1.0
+pretty_name: 日本語かな漢字変換ベンチマーク v1.0
 tags:
   - japanese
   - ime
-  - flick-input
   - kana-kanji-conversion
   - benchmark
   - nlp
@@ -20,49 +19,42 @@ configs:
         path: data/ime-bench-v1-1000.jsonl
 ---
 
-# 日本語フリック入力 かな漢字変換ベンチマーク v1.0
+# 日本語かな漢字変換ベンチマーク v1.0
 
-リポジトリ: `so-5699/japanese-flick-kanakanji-benchmark`
+リポジトリ: `so-5699/japanese-kanakanji-benchmark`
 
-スマートフォンの日本語12キーフリック入力で打った読みを、文脈込みで正しい日本語（漢字かな交じり）に変換できるかを測る、個人開発のIME向けベンチマークです。全1,000問を収録しています。
+スマートフォンや組み込み機器に載る軽量な日本語かな漢字変換モデル向けの、自己採点用ベンチマークです。全角カタカナで打った読みを、文脈込みで正しい日本語（漢字かな交じり）に変換できるかを測ります。通常入力の1,000問を収録しています。
 
 ## 収録している問題
 
-1,000問は、次の2種類に分かれています。
-
-| 種類 | 問数 | 見ていること |
-|---|---:|---|
-| 通常入力の850問（`track: clean`、Clean Track） | 850 | 誤タップのない正しい読みを、正しい漢字かな表記に変換できるか |
-| 誤タップありの150問（`track: flick_typo`、Flick Typo Track） | 150 | フリック入力の誤タップが混じった読みを扱う。150問すべてが誤タップを直す問題（`flick_repair`） |
-
-- 誤タップありの150問（`flick_repair`）は、誤って入力された読み（`input`）から元の正しい読み（`clean_input`）に戻し、正しく変換できるかを見ます。
-- 入力（`input`）は全問、全角カタカナの読みです。誤タップありの `clean_input` も全角カタカナです。
-- 問題IDは、通常入力が `ime-bench-v1-c-0001`〜`c-0850`、誤タップありが `ime-bench-v1-f-0001`〜`f-0150` です。
-- 例文・読み・正解・許容表記・タグ・誤タップの設計は、すべてこのプロジェクトで書き下ろしたものです（出典の境目は[後述](#ライセンスと出典)）。
+- 通常入力（`track: clean`）1,000問の単一構成です。タイポ補正（誤入力の訂正）の要素は含みません。
+- 入力（`input`）は全問、全角カタカナの読みです。文脈は左文脈（`left_context`）と右文脈（`right_context`）を持ちます。
+- 問題IDは `ime-bench-v1-c-0001`〜`c-1000` です（既存850問 `c-0001`〜`c-0850` ＋ 新規150問 `c-0851`〜`c-1000`）。
+- 例文・読み・正解・許容表記・禁止表記・タグ・難易度・文脈は、すべてこのプロジェクトで書き下ろしたものです（出典の境目は[後述](#ライセンスと出典)）。
 
 ### 測れること
 
-- 通常入力850問: かな漢字変換の正解率を測ります。主な指標は「1回の出力で正解に当たった割合（Acc@1）」と、文字単位の誤り率（MinCER。正解との文字のずれを正解の文字数で割った値で、小さいほど良い）です。Acc@1 は、出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えます（この厳しめの数え方を strict Acc@1 と呼んでいます）。全角数字と半角数字の違いだけを吸収して数える width Acc@1 も併記しています。
-- 誤タップあり150問: 次の3つを測れます。
-  - タイポ補正とかな漢字変換をまとめて1回で行う方式（End-to-End）の正解率
-  - タイポ補正をかけず、変換器だけを通す方式（Converter-only）の正解率
-  - 誤タップを直した正しい読み（`clean_input`）から変換した正解率（補正そのものは別に評価するときの基準）
+- かな漢字変換の正解率を測ります。主な指標は「1回の出力で正解に当たった割合（Acc@1）」と、文字単位の誤り率（MinCER。正解との文字のずれを正解の文字数で割った値で、小さいほど良い）です。
+- Acc@1 は、出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えます（この厳しめの数え方を strict Acc@1 と呼んでいます）。
+- 全角数字と半角数字の違いだけを吸収して数える width Acc@1 も併記しています。
+- 禁止表記（`forbidden`）に1つでも当てはまった出力は不正解として数えます。
 
-## 実測結果のまとめ（2026-12-19／2026-12-21 追記）
+## 実測結果のまとめ（2026-12-21 時点）
 
-スマホに載るサイズの軽量モデルを中心に 24評価行を実測しました。24評価行は、8ファミリー・21モデルに、参考2行と、同じモデル `shuntelligence-M5` の End-to-End 構成1行を加えたものです（24個の別々のモデルがあるわけではありません）。2026-12-21 に `Miwa-Keita/zenz-v3.5-xsmall`（31.2M パラメータ）を24行目として追加しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
+スマホに載るサイズの軽量モデルを中心に 23評価行を実測しました。23評価行は、21モデルに参考2行（`ZeroCon Standard v4.5 Q8 (参考)`・`ZeroCon Nano v4.5 Q8 (参考)`）を加えたものです。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
-- 通常入力850問の正解率（strict Acc@1）: 24行の平均 79.53%、範囲 73.76〜83.06%
-  - 80%以上は13行。最上位は参考行の `ZeroCon Standard v4.5 Q8 (参考)` 83.06%、参考行を除く主対象（22行）では `sweet-zenz-v1.2-small` 82.71%
-  - 新しく加えた `zenz-v3.5-xsmall` は 80.24%（682/850、24行中13位）で、`zenz-v3.2-xsmall` 78.82% を +1.41pt 上回り、`zenz-v3.2-small` 82.24% に 2.00pt 差まで迫りました
-  - `zenz-v3.2-small` 82.24% / `zenz-v3.2-xsmall` 78.82%
-- 誤タップあり150問
-  - 誤タップを直す問題（150問）に、直したあとの正しい読み（`clean_input`）を渡した場合: 24行平均 91.89%（範囲 86.67〜94.67%）
-  - 同じ150問に、誤った読み（`input`）をそのまま渡した場合（End-to-End）: 補正レイヤーを持たない23行は 0.67〜4.00%、補正レイヤーを入れた `shuntelligence-M5 (End-to-End)` だけ 48.67%
-- 難しかったところ: 長めの文脈を扱う `long_context` の24行平均が 70.61% で最も低く、中でも複数文の `multi_sentence` は 47.87% でした。通常入力850問のうち、24行すべてが正解した問題は 418問（49.18%）です。
+- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 78.21%、範囲 72.40〜81.60%
+  - 最上位は `sweet-zenz-v1.2-small` 81.60%、ついで参考行の `ZeroCon Standard v4.5 Q8 (参考)` 81.40%、`zenz-v3.2-small` 81.20%
+  - `zenz-v3.5-xsmall` は 78.70%（787/1,000、23行中13位）で、`zenz-v3.2-small` 81.20% に 2.50pt 差、`zenz-v3.2-xsmall` 77.50% を +1.20pt 上回る
+  - 参考2行を除く主対象21行の平均は 78.18%
+- 既存850問と新規150問の比較（23行平均）
+  - 既存850問: 79.69%
+  - 新規150問: 69.86%（既存850問より 9.83pt 低い）
+  - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、難しめ（d1 7 / d2 58 / d3 85）で作問しています
+- 難しかったところ: 長めの文脈を扱う `long_context` の23行平均が 69.65% で最も低く、中でも複数文の `multi_sentence` は 45.80% でした。全23行が正解した問題は 472問（47.20%）です。
 - 数字の丸め方: パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
-同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の24ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同じ内容です）。
+同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/summary_v1_1000.json` と同じ内容です）。
 
 ## ファイル構成
 
@@ -73,18 +65,16 @@ configs:
 ├── LICENSE-CODE                           スクリプトのライセンス（MIT）
 ├── data/
 │   ├── ime-bench-v1-1000.jsonl            全1,000問（本体・凍結）
-│   ├── ime-bench-v1-clean-850.jsonl       通常入力の850問
-│   ├── ime-bench-v1-flick-150.jsonl       誤タップありの150問
 │   └── ime-bench-v1-manifest.json         件数・ハッシュ・検査結果のまとめ
 ├── docs/
 │   ├── ime-bench-v1-spec.md               仕様書（項目の意味・作問ルール・採点ルール・ライセンス）
 │   ├── ime-bench-v1-validation-report.md  検証レポート（自動検証・重複チェックの詳細）
-│   ├── ime-bench-v1-eval-report.md        24評価行の実測レポート
-│   ├── ime-bench-v1-eval-results.csv      24評価行の主な指標
-│   ├── ime-bench-v1-eval-breakdowns.csv   24評価行の層別の内訳（2,304行）
+│   ├── ime-bench-v1-eval-report.md        23評価行の実測レポート
+│   ├── ime-bench-v1-eval-results.csv      23評価行の主な指標
+│   ├── ime-bench-v1-eval-breakdowns.csv   23評価行の層別の内訳（1,196行）
 │   ├── ime-bench-v1-eval-summary.json     評価結果の集計 JSON
 │   └── ime-bench-v1-overlap-report.json   外部データとの重複チェックの全量
-├── predictions/                           24評価行ぶんの予測ログ（JSON 24ファイル）
+├── predictions/                           23評価行ぶんの予測ログ（JSON 23ファイル）
 ├── scripts/
 │   ├── score.py                           採点スクリプト
 │   ├── build_results_v1_1000.py           予測ログの再採点 → CSV・集計 JSON の出力
@@ -97,39 +87,37 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（814,656 bytes / SHA-256 `aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11.9 にあります（2026-12-21 に Flick の旧・正常入力保持区分 `f-0113`〜`f-0150` を実際のフリック誤り問題へ差し替え、Flick Typo Track 150問をすべて `flick_repair` にしたあと、同日 dev / test の分割を廃止して全レコードから `split` フィールドを削除し、分割なしの計1,000問（通常入力850問＋フリック誤り150問）に整理しました）。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（771,105 bytes / SHA-256 `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります（2026-12-21 にタイポ補正要素を撤去し、既存850問を維持したまま新規150問を追加して通常入力1,000問一本に整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました）。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|
-| `data/ime-bench-v1-1000.jsonl` | 1,000 | 814,656 | `aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4` |
-| `data/ime-bench-v1-clean-850.jsonl` | 850 | 646,596 | `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6` |
-| `data/ime-bench-v1-flick-150.jsonl` | 150 | 168,060 | `45695f3d18324445d984e569e7e760502d9caaf2468c4b16c9917eda9b30feef` |
+| `data/ime-bench-v1-1000.jsonl` | 1,000 | 771,105 | `24c9fb7567ef77831cd4496f9cc3035c4606dacbf5619e41198f8abcec2fdcbc` |
 
 - 問題セットは分割していません（全1,000問・分割なしの1本です）。
-- `ime-bench-v1-clean-850.jsonl` と `ime-bench-v1-flick-150.jsonl` は、本体を `track` で分けたものです。サイズと SHA-256 は `data/ime-bench-v1-manifest.json` の `files` と一致します。
+- 既存850問（先頭850行、c-0001〜c-0850）は改訂前とバイト単位で同一です（646,596 bytes / SHA-256 `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6`）。
 
 ### レコードに何が入っているか
 
 1行に1問を入れた JSONL です。詳しい説明は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) にあります。
 
 - `id` 問題ID
-- `track` 問題の種類（`clean` = 通常入力 / `flick_typo` = 誤タップあり）
+- `track` 問題の種類（全問 `clean` = 通常入力）
 - `stratum` 場面や問題の層 / `category` 細かい分類
-- `input` 入力する読み（全角カタカナ） / `clean_input` 誤タップを直したあとの正しい読み（誤タップありの `flick_repair` のみ）
+- `input` 入力する読み（全角カタカナ）
 - `expected` 正解 / `acceptable` 許容する表記の配列（最大8件） / `forbidden` 出てきたら不正解にする表記の配列（部分一致で判定）
 - `left_context` / `right_context` 左右の文脈 / `context_type` 文脈の種類（`none` なし / `left` 左のみ / `both` 左右）
 - `tags` 難所のタグ / `difficulty` 難易度（1〜3、1がやさしい） / `unit` 文の単位 / `requires_addon_dict` 追加辞書がないと解けない語を含むか
-- `expected_action` その問で求める動作（`convert` 変換 / `repair` 誤タップを直す）
-- `typo` 誤タップの詳細（誤り型・位置・キー・向き・修飾など。誤タップありのみ）
+- `expected_action` その問で求める動作（全問 `convert` = 変換）
 - `license`（全1,000問 `CC BY 4.0`） / `source`（全1,000問 `original`） / `provenance` / `annotation`
 
 ## 学習データとの重複チェック
 
 テスト問題がモデルの学習データに混ざっていると、実力以上に点数が高く出てしまいます。本ベンチマークは「学習データとの重複はゼロ」とは言い切りません。
 
-全1,000問が書き下ろしであることを確かめるため、2026-12-19 に、手元にあった外部データ 33ファイル（延べ 285,333件） と照合しました。照合したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字続きの並び（12-gram）が一致するかどうかです。
+全1,000問が書き下ろしであることを確かめるため、2026-12-21 に、手元にあった外部データ 33ファイル（延べ 285,333件） と照合しました。照合したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字続きの並び（12-gram）が一致するかどうかです。
 
-- 文全体の流用は 0件です。 完全一致も12-gram 一致も、定型の挨拶やビジネス表現、よくある言い回しの重なりだけで、いちばん長い共通部分は表記で17文字、読みで16文字でした。詳しい ID や中身の確認は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) にあります。
+- 新規150問（c-0851〜c-1000）の完全一致・12-gram 一致は 0件です。
+- 全1,000問では、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりだけで、既存850問に由来します。最長の共通部分は表記で18文字、読みで15文字でした。詳しい ID や中身の確認は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) にあります。
 - 照合した33ファイルの内訳（延べ件数）: AJIMEE-Bench (JWTD_v2) 5ファイル・1,456件／ZeroConvert-IME 13ファイル・2,599件／`so-5699/japanese-flick-typo-correction-benchmark` 1ファイル・1,847件（照合時点の1,847問版）／so-5699 の既存公開データセット群 13ファイル・30,417件／Tatoeba 日本語文 1ファイル・249,014件。
 - まだ照合できていない外部データ（重要）: 次のデータは手元になく、照合できていません。
   - 日本語 Wikipedia ダンプ
@@ -144,19 +132,18 @@ configs:
 
 ### 書き下ろした部分
 
-全1,000問の例文、読み（`input` / `clean_input`）、`expected`、`acceptable`、`forbidden`、タグ付け、`difficulty`、`unit`、左右の文脈、誤タップの設計（位置・文字・キー・向き・修飾）、許容解の決め方、検証手順は、すべてこのプロジェクトで書き下ろしたものです。第三者の文章や既存ベンチの問題文を抜き出したり、改変・翻訳したりしたものではありません。
+全1,000問の例文、読み（`input`）、`expected`、`acceptable`、`forbidden`、タグ付け、`difficulty`、`unit`、左右の文脈、許容解の決め方、検証手順は、すべてこのプロジェクトで書き下ろしたものです。第三者の文章や既存ベンチの問題文を抜き出したり、改変・翻訳したりしたものではありません。
 
 ### 参考にした先行ベンチと、どこまで取り入れたか
 
 | 参考にしたもの | ライセンス | 参考・継承したこと | 本データセットに入れたか |
 |---|---|---|---|
-| `so-5699/japanese-flick-typo-correction-benchmark`（Hugging Face: `so-5699/japanese-flick-typo-correction-benchmark`、照合時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問） | データ: CC BY 4.0 ／ コード: Apache-2.0 | フリック入力の誤り型の分類 11種類（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）と誤り型の考え方。本ベンチで `modifier_mismatch`・`prolonged`・`nasal` を追加し、`modifier_extra` は使っていない | 分類の名前と枠組みだけを継承。問題文・例文・読み・正解・許容解は使っていない |
 | AJIMEE-Bench（`JWTD_v2` v1=200問／v2=628問） | JWTD 由来データ: CC BY-SA 3.0 ／ 独自ドメイン項目: CC0 1.0 ／ 評価コード・スクリプト: CC0 1.0 | タグ語彙の一部（`homophone` / `context-dependent` / `orthographic-variant` / `functional-word` / `proper-noun` / `unpredictable-name` / `colloquial-form` / `number-notation`）、評価の観点（MinCER・accuracy@1 など）、許容解を並べるという設計 | 問題文・データは使っていない（ライセンス継承なし）。指標の定義は互換 |
 | ZeroConvert-IME（`g0083/ZeroConvert-IME`） | 独自部分: All Rights Reserved（個人利用のみ、再配布不許諾）／ベンチマークデータの再配布ライセンスは不明記 | ベンチのカテゴリ構成・実 IME を想定した評価の観点、比較対象の参考値 | データは使っていない（重複チェックのみ実施） |
 | 日本語 Wikipedia ダンプ／`zenz-v2.5-dataset`／`llm-jp-corpus` など | 各出典のライセンス | 重複チェックの照合対象 | 不使用。手元にないものは照合できていない（前述） |
 
 - その他: Tatoeba 日本語文（CC BY 2.0 FR）と so-5699 の既存公開データセット群（異字同訓・同音異義語・同形異音語・熟字訓・助数詞・話し言葉・関西弁・地名など）は、重複チェックの照合にだけ使っており、本データセットの例文には使っていません。
-- 詳しい対応表・出典 URL・適用ライセンスは [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §7.1 と `data/ime-bench-v1-manifest.json` の `license_scope` を見てください。
+- 詳しい対応表・出典 URL・適用ライセンスは [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §7 と `data/ime-bench-v1-manifest.json` の `license_scope` を見てください。
 
 ## 採点スクリプトの使い方
 
@@ -165,13 +152,13 @@ configs:
 リポジトリのルートで実行します。
 
 ```bash
-# 1. データの検証（ハッシュ・件数・分割なし・項目の整合・キー操作の物理的な整合・文字種など）
+# 1. データの検証（ハッシュ・件数・項目の整合・文字種・読みの整合など）
 python3 scripts/validate_dataset.py
 
 # 2. 単体テスト（採点ロジックの境界値、データ検証、再採点と評価 CSV の一致）
 python3 -m unittest discover -s tests -v
 
-# 3. 予測ログ24ファイルの再採点（results/ に CSV と集計 JSON を出力）
+# 3. 予測ログ23ファイルの再採点（results/ に CSV と集計 JSON を出力）
 python3 scripts/build_results_v1_1000.py
 ```
 
@@ -200,19 +187,18 @@ sys.path.insert(0, "scripts")
 from score import judge, aggregate
 
 items = [json.loads(line) for line in open("data/ime-bench-v1-1000.jsonl", encoding="utf-8")]
-clean = [it for it in items if it["track"] == "clean"]
-hyps = {it["id"]: "テスト用の予測文字列" for it in clean}  # 自分の予測に差し替え
-results = [judge(it, hyps[it["id"]], mode="clean") for it in clean]
-print(aggregate(results))  # {"n": 850, "acc@1": ..., "mincer": ..., ...}
+hyps = {it["id"]: "テスト用の予測文字列" for it in items}  # 自分の予測に差し替え
+results = [judge(it, hyps[it["id"]], mode="clean") for it in items]
+print(aggregate(results))  # {"n": 1000, "acc@1": ..., "mincer": ..., ...}
 ```
 
-誤タップありの `flick_repair`（誤タップを直す問題）は、`input` にそのまま変換した結果（End-to-End／Converter-only）と、`clean_input` から変換した結果（補正レイヤーの評価）を分けて採点します。層別・カテゴリ別の集計方法は `scripts/build_results_v1_1000.py` と `docs/ime-bench-v1-eval-report.md` §2 を見てください。
+層別・カテゴリ別の集計方法は `scripts/build_results_v1_1000.py` と `docs/ime-bench-v1-eval-report.md` を見てください。
 
 ## ドキュメント
 
-- [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) — 仕様書（目的・カテゴリ配分・作問ルール・12キーフリック誤タップ仕様・JSONL の項目・採点ルール・ライセンス・acceptable の決め方）
+- [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) — 仕様書（目的・カテゴリ配分・作問ルール・JSONL の項目・採点ルール・ライセンス・acceptable の決め方）
 - [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) — 検証レポート（件数・自動検証・読み対応・重複チェック）
-- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 24評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
+- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 23評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
 - [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) / [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) — 実測結果の CSV
 - [`docs/ime-bench-v1-eval-summary.json`](docs/ime-bench-v1-eval-summary.json) — 実測結果の集計 JSON
 - [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) — 重複チェックの全量
@@ -221,5 +207,5 @@ print(aggregate(results))  # {"n": 850, "acc@1": ..., "mincer": ..., ...}
 
 ## 公開先
 
-- GitHub: https://github.com/so-5699/japanese-flick-kanakanji-benchmark
-- Hugging Face Dataset: https://huggingface.co/datasets/so-5699/japanese-flick-kanakanji-benchmark
+- GitHub: https://github.com/so-5699/japanese-kanakanji-benchmark
+- Hugging Face Dataset: https://huggingface.co/datasets/so-5699/japanese-kanakanji-benchmark

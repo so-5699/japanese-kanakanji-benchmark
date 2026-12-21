@@ -107,7 +107,6 @@ def judge(item: dict[str, Any], hyp: str, mode: str = "clean") -> dict[str, Any]
         "mincer": best_cer,
         "dist": best_dist,
         "ref_len": best_ref_len,
-        "error_type": (item.get("typo") or {}).get("error_type"),
         "requires_addon_dict": item.get("requires_addon_dict", False),
     }
 
@@ -166,9 +165,8 @@ def ci_summary(results: list[dict[str, Any]], seed: int = 20261218) -> dict[str,
 
 
 def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any]:
-    """items と {id: hypothesis} から全指標を計算して返す。"""
-    clean_items = [it for it in items if it["track"] == "clean"]
-    flick_repair = [it for it in items if it["stratum"] == "flick_repair"]
+    """items と {id: hypothesis} から全指標を計算して返す（通常入力1,000問）。"""
+    all_items = items
 
     def run(subset):
         return [judge(it, hyps.get(it["id"], ""), "clean") for it in subset]
@@ -177,18 +175,16 @@ def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any
         return [judge(it, hyps.get(it["id"], ""), "width") for it in subset]
 
     out: dict[str, Any] = {}
-    for name, subset in [("clean", clean_items), ("flick_repair", flick_repair), ("all", items)]:
-        res = run(subset)
-        resw = run_width(subset)
-        agg = aggregate(res)
-        agg_w = aggregate(resw)
-        agg["acc@1_width"] = agg_w.get("acc@1", 0.0)
-        agg["forbidden_rate_width"] = agg_w.get("forbidden_rate", 0.0)
-        agg.update(ci_summary(res))
-        out[name] = agg
-        out[name]["results"] = res
+    res = run(all_items)
+    resw = run_width(all_items)
+    agg = aggregate(res)
+    agg_w = aggregate(resw)
+    agg["acc@1_width"] = agg_w.get("acc@1", 0.0)
+    agg["forbidden_rate_width"] = agg_w.get("forbidden_rate", 0.0)
+    agg.update(ci_summary(res))
+    out["overall"] = agg
+    out["overall"]["results"] = res
 
-    # 層別（clean: stratum, category, difficulty, context_type, requires_addon_dict）
     def breakdown(subset, keyfn):
         groups: dict[str, list] = {}
         for it in subset:
@@ -201,13 +197,9 @@ def evaluate(items: list[dict[str, Any]], hyps: dict[str, str]) -> dict[str, Any
             res[k] = agg
         return res
 
-    out["clean_by_stratum"] = breakdown(clean_items, lambda it: it["stratum"])
-    out["clean_by_category"] = breakdown(clean_items, lambda it: it["category"])
-    out["clean_by_difficulty"] = breakdown(clean_items, lambda it: it["difficulty"])
-    out["clean_by_context"] = breakdown(clean_items, lambda it: it["context_type"])
-    out["clean_by_addon"] = breakdown(clean_items, lambda it: it.get("requires_addon_dict", False))
-    out["flick_repair_by_error_type"] = breakdown(flick_repair, lambda it: (it.get("typo") or {}).get("error_type"))
-    out["flick_repair_by_category"] = breakdown(flick_repair, lambda it: it["category"])
-    out["flick_by_context"] = breakdown([it for it in items if it["track"] == "flick_typo"],
-                                       lambda it: it["context_type"])
+    out["by_stratum"] = breakdown(all_items, lambda it: it["stratum"])
+    out["by_category"] = breakdown(all_items, lambda it: it["category"])
+    out["by_difficulty"] = breakdown(all_items, lambda it: it["difficulty"])
+    out["by_context"] = breakdown(all_items, lambda it: it["context_type"])
+    out["by_addon"] = breakdown(all_items, lambda it: it.get("requires_addon_dict", False))
     return out

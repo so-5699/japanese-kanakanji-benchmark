@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""本番1,000問の予測（predictions/*.json）を採点し、CSV群と summary JSON を出力する。
+"""本番1,000問（通常入力・タイポ補正なし）の予測（predictions/*.json）を採点し、
+CSV群と summary JSON を出力する。
 
 採点は score.judge（仕様書第6章準拠）を項目ごとに1回だけ実行してキャッシュし、
 群別集計はキャッシュから行う。
 
 既定の入出力（リポジトリのルートからの相対構成）:
   入力データ: data/ime-bench-v1-1000.jsonl
-  予測ログ  : predictions/*.json（24評価行ぶん）
+  予測ログ  : predictions/*.json（23評価行ぶん）
   出力先    : results/summary_v1_1000.json
-              results/ime-bench-v1-eval-results.csv     （24モデル×主要指標の横長表）
+              results/ime-bench-v1-eval-results.csv     （23モデル×主要指標の横長表）
               results/ime-bench-v1-eval-breakdowns.csv  （モデル×群×カテゴリの縦長表）
 
 環境変数 IME_BENCH_DATA / IME_BENCH_PRED_DIR / IME_BENCH_OUT_DIR で各パスを上書きできる。
@@ -59,15 +60,14 @@ MODEL_META = [
     ("kanakanji-edge-33m", "kanakanji-edge-33m", "kanakanji-edge", "33.5M", "F16 GGUF", "llama.cpp (llama-cpp-python 0.3.38)"),
     ("jinen-v2-small", "jinen-v2-small", "jinen-v2", "109.5M", "Q8_0 GGUF", "llama.cpp (llama-cpp-python 0.3.38)"),
     ("jinen-v2-xsmall", "jinen-v2-xsmall", "jinen-v2", "35.7M", "Q8_0 GGUF", "llama.cpp (llama-cpp-python 0.3.38)"),
-    ("shuntelligence-M5", "shuntelligence-M5 (Converter-only)", "shuntelligence", "15.8M", "M5 19.7MB bin", "shuntelligence-open-engine-v2 (C++17)"),
-    ("shuntelligence-M5-e2e", "shuntelligence-M5 (End-to-End)", "shuntelligence", "15.8M", "M5 19.7MB bin", "shuntelligence-open-engine-v2 (C++17)"),
+    ("shuntelligence-M5", "shuntelligence-M5", "shuntelligence", "15.8M", "M5 19.7MB bin", "shuntelligence-open-engine-v2 (C++17)"),
 ]
 
 AJIMEE = {
     "mitsume-v1-small": 91.0, "mitsume-v1-nano": 90.0, "mitsume-v1-xsmall": 90.0,
     "sweet-zenz-v1.2-small": 89.0, "zenz-v3.1-small": 87.0, "nagamochi-v1 (stage2)": 86.5,
     "zenz-v3.2-small": 85.0, "zenz-v2.5-small": 84.5, "kanakanji-edge-33m": 80.5,
-    "jinen-v2-small": 80.5, "shuntelligence-M5 (Converter-only)": 77.5,
+    "jinen-v2-small": 80.5, "shuntelligence-M5": 77.5,
     "jinen-v2-xsmall": 73.5, "sweet-zenz-v1.2-xsmall": 72.5, "zenz-v3.2-xsmall": 71.5,
     "zenz-v3.1-xsmall": 69.5,
 }
@@ -101,7 +101,6 @@ def ctx_bucket(it):
 
 
 def judge_all(items, hyps):
-    """全項目を judge（clean / width）して id -> (clean_result, width_result) を返す。"""
     out = {}
     for it in items:
         h = hyps.get(it["id"], "")
@@ -150,23 +149,6 @@ def ci_dict(results):
     return {"acc_ci95": [a[0], a[1]], "mincer_ci95": [m[0], m[1]]}
 
 
-def side_effects(items, preds_cache, base_cache):
-    flick_all = [it for it in items if it["track"] == "flick_typo"]
-    harmful = 0
-    for it in flick_all:
-        c, _ = preds_cache[it["id"]]
-        if not c["correct"]:
-            b, _ = base_cache[it["id"]]
-            if c["dist"] > b["dist"]:
-                harmful += 1
-    n_all = len(flick_all)
-    return {
-        "harmful_n": n_all,
-        "harmful_count": harmful,
-        "harmful_rate": harmful / n_all if n_all else 0.0,
-    }
-
-
 def fmt(x, nd=4):
     if x is None:
         return ""
@@ -180,122 +162,73 @@ def fmt(x, nd=4):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     items = [json.loads(l) for l in open(DATA, encoding="utf-8")]
-    clean_items = [it for it in items if it["track"] == "clean"]
-    repair_items = [it for it in items if it["stratum"] == "flick_repair"]
-    flick_items = [it for it in items if it["track"] == "flick_typo"]
-
-    shunt_conv = json.load(open(os.path.join(PRED_DIR, "shuntelligence-M5.json"), encoding="utf-8"))["predictions"]
-    shunt_conv_cache = judge_all(items, shunt_conv)
+    if len(items) != 1000:
+        raise SystemExit(f"expected 1000 items, got {len(items)}")
+    old_ids = [it["id"] for it in items if it["id"] <= "ime-bench-v1-c-0850"]
+    new_ids = [it["id"] for it in items if it["id"] > "ime-bench-v1-c-0850"]
+    all_ids = [it["id"] for it in items]
 
     summary = {
-        "dataset": {"path": os.path.relpath(DATA, ROOT), "items": len(items), "clean": len(clean_items),
-                    "flick_repair": len(repair_items)},
+        "dataset": {"path": os.path.relpath(DATA, ROOT), "items": len(items)},
         "models": {},
     }
     rows = []
     bd_rows = []
-
-    clean_ids = [it["id"] for it in clean_items]
-    repair_ids = [it["id"] for it in repair_items]
-    flick_ids = [it["id"] for it in flick_items]
-    all_ids = [it["id"] for it in items]
+    new150_comp = {}
 
     for stem, name, family, params, quant, backend in MODEL_META:
         d = json.load(open(os.path.join(PRED_DIR, stem + ".json"), encoding="utf-8"))
         preds = d.get("predictions", {})
-        clean_preds = d.get("clean_input_predictions", {})
-
         cache = judge_all(items, preds)
-        ci_cache = judge_all(repair_items, clean_preds)
 
-        clean = agg_ids(clean_ids, cache)
-        ci = ci_dict([cache[i][0] for i in clean_ids])
+        overall = agg_ids(all_ids, cache)
+        ci = ci_dict([cache[i][0] for i in all_ids])
+        by_stratum = breakdown(items, cache, lambda it: it["stratum"])
+        by_category = breakdown(items, cache, lambda it: it["category"])
+        by_difficulty = breakdown(items, cache, lambda it: it["difficulty"])
+        by_context = breakdown(items, cache, lambda it: it["context_type"])
+        by_ctxlen = breakdown(items, cache, ctx_bucket)
+        by_addon = breakdown(items, cache, lambda it: it.get("requires_addon_dict", False))
 
-        clean_by_stratum = breakdown(clean_items, cache, lambda it: it["stratum"])
-        clean_by_category = breakdown(clean_items, cache, lambda it: it["category"])
-        clean_by_difficulty = breakdown(clean_items, cache, lambda it: it["difficulty"])
-        clean_by_context = breakdown(clean_items, cache, lambda it: it["context_type"])
-        clean_by_ctxlen = breakdown(clean_items, cache, ctx_bucket)
-        clean_by_addon = breakdown(clean_items, cache, lambda it: it.get("requires_addon_dict", False))
-
-        repair_input = agg_ids(repair_ids, cache)
-        repair_ci = agg_ids(repair_ids, ci_cache)
-        repair_by_et = breakdown(repair_items, cache, lambda it: it["typo"]["error_type"])
-        repair_ci_by_et = breakdown(repair_items, ci_cache, lambda it: it["typo"]["error_type"])
-        repair_by_cat = breakdown(repair_items, cache, lambda it: it["category"])
-        repair_by_common = breakdown(repair_items, cache, lambda it: it["typo"].get("observed_is_common_reading"))
-        repair_ci_by_common = breakdown(repair_items, ci_cache, lambda it: it["typo"].get("observed_is_common_reading"))
-
-        flick_by_ctx = breakdown(flick_items, cache, lambda it: it["context_type"])
-
-        base_cache = shunt_conv_cache if stem == "shuntelligence-M5-e2e" else cache
-        se = side_effects(items, cache, base_cache)
+        old_agg = agg_ids(old_ids, cache)
+        new_agg = agg_ids(new_ids, cache)
+        new150_comp[name] = {"old_850_acc@1": old_agg["acc@1"], "new_150_acc@1": new_agg["acc@1"],
+                             "diff": new_agg["acc@1"] - old_agg["acc@1"]}
 
         m = {
             "family": family, "params": params, "quant": quant, "backend": backend,
             "prompt_format": PROMPT_DESC.get(d.get("prompt_family", family), PROMPT_DESC.get(family, "")),
             "decode": d.get("decode", ""),
-            "typo_correction": d.get("typo_correction", False),
             "clean": {
-                "n": clean["n"], "acc@1": clean["acc@1"], "acc@1_width": clean["acc@1_width"],
+                "n": overall["n"], "acc@1": overall["acc@1"], "acc@1_width": overall["acc@1_width"],
                 "acc_ci95": ci["acc_ci95"],
-                "mincer": clean["mincer"], "mincer_ci95": ci["mincer_ci95"],
-                "corpus_cer": clean["corpus_cer"], "forbidden_rate": clean["forbidden_rate"],
-                "exact": clean["exact"], "acceptable": clean["acceptable"],
+                "mincer": overall["mincer"], "mincer_ci95": ci["mincer_ci95"],
+                "corpus_cer": overall["corpus_cer"], "forbidden_rate": overall["forbidden_rate"],
+                "exact": overall["exact"], "acceptable": overall["acceptable"],
             },
-            "clean_by_stratum": clean_by_stratum,
-            "clean_by_category": clean_by_category,
-            "clean_by_difficulty": clean_by_difficulty,
-            "clean_by_context": clean_by_context,
-            "clean_by_context_length": clean_by_ctxlen,
-            "clean_by_addon": clean_by_addon,
-            "flick_repair_input": {
-                "n": repair_input["n"], "acc@1": repair_input["acc@1"],
-                "acc@1_width": repair_input["acc@1_width"],
-                "mincer": repair_input["mincer"], "corpus_cer": repair_input["corpus_cer"],
-                "forbidden_rate": repair_input["forbidden_rate"],
-            },
-            "flick_repair_clean_input": {
-                "n": repair_ci["n"], "acc@1": repair_ci["acc@1"],
-                "acc@1_width": repair_ci["acc@1_width"],
-                "mincer": repair_ci["mincer"], "corpus_cer": repair_ci["corpus_cer"],
-                "forbidden_rate": repair_ci["forbidden_rate"],
-            },
-            "robustness_drop": repair_ci["acc@1"] - repair_input["acc@1"],
-            "flick_repair_by_error_type": repair_by_et,
-            "flick_repair_by_error_type_clean_input": repair_ci_by_et,
-            "flick_repair_by_category": repair_by_cat,
-            "flick_repair_by_common_reading": repair_by_common,
-            "flick_repair_clean_input_by_common_reading": repair_ci_by_common,
-            "flick_by_context": flick_by_ctx,
-            "side_effects": se,
+            "clean_by_stratum": by_stratum,
+            "clean_by_category": by_category,
+            "clean_by_difficulty": by_difficulty,
+            "clean_by_context": by_context,
+            "clean_by_context_length": by_ctxlen,
+            "clean_by_addon": by_addon,
         }
         summary["models"][name] = m
 
-        std = clean_by_addon.get("False", {})
-        add = clean_by_addon.get("True", {})
+        std = by_addon.get("False", {})
+        add = by_addon.get("True", {})
         rows.append({
             "model": name, "family": family, "params": params, "quant": quant, "backend": backend,
             "prompt_format": m["prompt_format"], "decode": m["decode"],
-            "typo_correction": str(bool(d.get("typo_correction", False))).lower(),
-            "clean_n": clean["n"],
-            "clean_acc_strict": fmt(clean["acc@1"]), "clean_acc_width": fmt(clean["acc@1_width"]),
-            "clean_mincer": fmt(clean["mincer"]), "clean_corpus_cer": fmt(clean["corpus_cer"]),
-            "clean_forbidden_rate": fmt(clean["forbidden_rate"]),
-            "clean_exact_rate": fmt(clean["exact"]), "clean_acceptable_rate": fmt(clean["acceptable"]),
+            "clean_n": overall["n"],
+            "clean_acc_strict": fmt(overall["acc@1"]), "clean_acc_width": fmt(overall["acc@1_width"]),
+            "clean_mincer": fmt(overall["mincer"]), "clean_corpus_cer": fmt(overall["corpus_cer"]),
+            "clean_forbidden_rate": fmt(overall["forbidden_rate"]),
+            "clean_exact_rate": fmt(overall["exact"]), "clean_acceptable_rate": fmt(overall["acceptable"]),
             "clean_acc_ci95_low": fmt(ci["acc_ci95"][0]), "clean_acc_ci95_high": fmt(ci["acc_ci95"][1]),
             "clean_mincer_ci95_low": fmt(ci["mincer_ci95"][0]), "clean_mincer_ci95_high": fmt(ci["mincer_ci95"][1]),
             "clean_no_addon_n": std.get("n", 0), "clean_no_addon_acc": fmt(std.get("acc@1")),
             "clean_addon_n": add.get("n", 0), "clean_addon_acc": fmt(add.get("acc@1")),
-            "flick_repair_n": repair_input["n"],
-            "flick_repair_input_acc": fmt(repair_input["acc@1"]),
-            "flick_repair_input_width": fmt(repair_input["acc@1_width"]),
-            "flick_repair_clean_input_acc": fmt(repair_ci["acc@1"]),
-            "flick_repair_clean_input_width": fmt(repair_ci["acc@1_width"]),
-            "flick_repair_mincer_input": fmt(repair_input["mincer"]),
-            "flick_repair_mincer_clean_input": fmt(repair_ci["mincer"]),
-            "robustness_drop": fmt(repair_ci["acc@1"] - repair_input["acc@1"]),
-            "harmful_n": se["harmful_count"], "harmful_rate": fmt(se["harmful_rate"]),
         })
 
         def add_bd(group, cat, a):
@@ -305,21 +238,13 @@ def main():
                             "mincer": fmt(a.get("mincer")), "corpus_cer": fmt(a.get("corpus_cer")),
                             "forbidden_rate": fmt(a.get("forbidden_rate"))})
 
-        add_bd("clean_overall", "all", clean)
-        for k, a in clean_by_stratum.items(): add_bd("clean_stratum", k, a)
-        for k, a in clean_by_category.items(): add_bd("clean_category", k, a)
-        for k, a in clean_by_difficulty.items(): add_bd("clean_difficulty", k, a)
-        for k, a in clean_by_context.items(): add_bd("clean_context", k, a)
-        for k, a in clean_by_ctxlen.items(): add_bd("clean_context_length", k, a)
-        for k, a in clean_by_addon.items(): add_bd("clean_addon", k, a)
-        add_bd("flick_repair_overall_input", "all", repair_input)
-        for k, a in repair_by_et.items(): add_bd("flick_repair_error_type_input", k, a)
-        for k, a in repair_by_cat.items(): add_bd("flick_repair_category_input", k, a)
-        for k, a in repair_by_common.items(): add_bd("flick_repair_common_reading_input", k, a)
-        add_bd("flick_repair_overall_clean_input", "all", repair_ci)
-        for k, a in repair_ci_by_et.items(): add_bd("flick_repair_error_type_clean_input", k, a)
-        for k, a in repair_ci_by_common.items(): add_bd("flick_repair_common_reading_clean_input", k, a)
-        for k, a in flick_by_ctx.items(): add_bd("flick_context", k, a)
+        add_bd("clean_overall", "all", overall)
+        for k, a in by_stratum.items(): add_bd("clean_stratum", k, a)
+        for k, a in by_category.items(): add_bd("clean_category", k, a)
+        for k, a in by_difficulty.items(): add_bd("clean_difficulty", k, a)
+        for k, a in by_context.items(): add_bd("clean_context", k, a)
+        for k, a in by_ctxlen.items(): add_bd("clean_context_length", k, a)
+        for k, a in by_addon.items(): add_bd("clean_addon", k, a)
 
     ranked = sorted(rows, key=lambda r: -float(r["clean_acc_strict"]))
     for i, r in enumerate(ranked, 1):
@@ -359,19 +284,16 @@ def main():
     }
     summary["ajimee_correlation"] = ajimee_corr
     summary["ranking"] = [{"rank": r["clean_rank"], "model": r["model"], "clean_acc_strict": r["clean_acc_strict"]} for r in ranked]
+    summary["new150_comparison"] = new150_comp
 
     with open(OUT_SUM, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)
 
-    fields = ["model", "family", "params", "quant", "backend", "prompt_format", "decode", "typo_correction",
+    fields = ["model", "family", "params", "quant", "backend", "prompt_format", "decode",
               "clean_rank", "clean_n", "clean_acc_strict", "clean_acc_width", "clean_mincer", "clean_corpus_cer",
               "clean_forbidden_rate", "clean_exact_rate", "clean_acceptable_rate",
               "clean_acc_ci95_low", "clean_acc_ci95_high", "clean_mincer_ci95_low", "clean_mincer_ci95_high",
-              "clean_no_addon_n", "clean_no_addon_acc", "clean_addon_n", "clean_addon_acc",
-              "flick_repair_n", "flick_repair_input_acc", "flick_repair_input_width",
-              "flick_repair_clean_input_acc", "flick_repair_clean_input_width",
-              "flick_repair_mincer_input", "flick_repair_mincer_clean_input", "robustness_drop",
-              "harmful_n", "harmful_rate"]
+              "clean_no_addon_n", "clean_no_addon_acc", "clean_addon_n", "clean_addon_acc"]
     with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -388,11 +310,9 @@ def main():
     print("WROTE", OUT_SUM)
     print("WROTE", OUT_CSV, len(rows), "rows")
     print("WROTE", OUT_BD, len(bd_rows), "rows")
-    print("\nmodel | clean acc | MinCER | rep input | rep clean_in | harmful")
+    print("\nmodel | clean acc | MinCER")
     for r in sorted(rows, key=lambda x: x["clean_rank"]):
-        print(f"{r['model'][:34]:34s} {float(r['clean_acc_strict'])*100:5.1f}% {float(r['clean_mincer'])*100:5.2f}% "
-              f"{float(r['flick_repair_input_acc'])*100:5.1f} {float(r['flick_repair_clean_input_acc'])*100:5.1f} "
-              f"{int(r['harmful_n']):2d}")
+        print(f"{r['model'][:34]:34s} {float(r['clean_acc_strict'])*100:5.1f}% {float(r['clean_mincer'])*100:5.2f}%")
     print("AJIMEE corr n=", ajimee_corr["n_models"], "pearson", round(ajimee_corr["pearson"], 3), "spearman", round(ajimee_corr["spearman"], 3))
 
 
