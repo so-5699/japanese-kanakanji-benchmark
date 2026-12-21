@@ -1,29 +1,30 @@
 # 日本語フリック入力 かな漢字変換ベンチマーク v1 本番1,000問 検証レポート
 
 - 名称: 日本語フリック入力 かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-flick-kanakanji-benchmark`、公開予定: `so-5699/japanese-flick-kanakanji-benchmark`）
-- ID 体系: 問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・split・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数・split は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `c-0502` のみ）。さらに 2026-12-21 に旧・正常入力保持区分の38問（`ime-bench-v1-f-0113`〜`f-0150`）を `flick_repair` 38問へ差し替え、5ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `f-0113`〜`f-0150` の38問のみ）。
+- ID 体系: 問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数は不変、変更は `c-0502` のみ）。さらに 2026-12-21 に旧・正常入力保持区分の38問（`ime-bench-v1-f-0113`〜`f-0150`）を `flick_repair` 38問へ差し替え、3ファイルの SHA-256 を再発行した（ID・件数は不変、変更は `f-0113`〜`f-0150` の38問のみ）。2026-12-21 に dev / test の分割を廃止し、全1,000問のレコードから `split` フィールドを削除して3ファイルの SHA-256 を再発行した（ID・件数・問題内容は不変）。
 - 作成日: 2026-12-19（JST）
 - 対象: `work/ime-bench-v1-1000.jsonl`（Clean 850 ＋ Flick Typo 150）
 - 構成ファイル: `work/ime-bench-v1-clean-850.jsonl`（850行）／`work/ime-bench-v1-flick-150.jsonl`（150行）
 - 仕様: `work/ime-bench-v1-spec.md`（Clean 850 / Flick 150 配分に更新済み）
 - 生成・検証スクリプト一式: `work/ime-bench-v1-build/`（`build_partial.py`, `audit_fixes.py`, `reading_check.py`, `v1lib.py`, `data_*.py`, `make_manifest_report.py`, `overlap_check.py`）
-- 監査対応: 2026-12-19 監査レポート全指摘を `audit_fixes.py` に集約して一括適用。さらに同日の再監査レポートの残存指摘（Critical・Major・Minor）と「ください／下さい」両方許容・GA4（c-0353=`ジーエーフォー`）を反映。最終再監査の残存 Minor（f-0040）・任意3件（c-0726/0718/0739）を反映し、c-0359 は GA4 差し替え前の元問題（QRコード）へ戻して最終確定（全自動検証エラー0件、split は凍結維持）
+- 監査対応: 2026-12-19 監査レポート全指摘を `audit_fixes.py` に集約して一括適用。さらに同日の再監査レポートの残存指摘（Critical・Major・Minor）と「ください／下さい」両方許容・GA4（c-0353=`ジーエーフォー`）を反映。最終再監査の残存 Minor（f-0040）・任意3件（c-0726/0718/0739）を反映し、c-0359 は GA4 差し替え前の元問題（QRコード）へ戻して最終確定（全自動検証エラー0件）
 - 最終確認指摘 2〜5 対応（2026-12-19）: 公開位置づけ（全1,000問を正解ラベル付きでオープン公開・非ブラインド）を §0 に明記し、ライセンスを CC BY 4.0 に統一して出典・継承境界を整理した。外部コーパス・先行ベンチとの重複検査を実施して §5 に追記。数値・モデル表記は「23評価行」に統一。
 - 名称統一（2026-12-19）: 公開用の正式名称を 日本語フリック入力 かな漢字変換ベンチマーク（英語名・リポジトリ名 `japanese-flick-kanakanji-benchmark`、公開予定 `so-5699/japanese-flick-kanakanji-benchmark`）に統一（旧称「IMEベンチマーク」）。データ本体・問題ID（`ime-bench-v1-*`）・SHA-256 は変更していない。
 - 最終公開監査指摘 A〜D 対応（2026-12-19）: 全1,000問のレコード内 `license` フィールドを `CC BY 4.0` に統一（生成スクリプトの旧 `CC0-1.0` 出力も修正）し、3ファイルの bytes・SHA-256・MD5 を再発行して manifest・仕様書・検証レポート・評価レポートの旧ハッシュを差し替えた（`input` / `expected` / `acceptable` / `forbidden` / `split` 等は不変、23評価行の再推論不要）。評価レポートのパーセンテージ（%）・`pt` 差分を、生の正解件数に基づく比率から小数第3位を四捨五入（ROUND_HALF_UP）した小数第2位に統一（評価レポート冒頭・仕様書§6.5）。`acceptable` 件数表現を「`expected` 含め8通り（`acceptable` 7件）」に統一。継承元 `so-5699/japanese-flick-typo-correction-benchmark` の件数表記を「重複検査時点で参照した 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問」と明確化した。
 - 最終監査フォロー c-0502差し替え・読み違い2ペア削除（2026-12-19）: 最終監査の残り1件。`ime-bench-v1-c-0502` を `input`=`タキレンタロウノコウジョウノツキヲレンシュウスル`、`expected`=`滝廉太郎の荒城の月を練習する`、`acceptable`=[] に差し替え（`split: dev`、`stratum: proper_noun`、`category: unpredictable_name`、`context_type: left`、`left_context: 音楽の授業で、`、`tags: ["unpredictable-name", "proper-noun", "addon-dictionary"]`、`difficulty: 3`、`requires_addon_dict: true`、`license: CC BY 4.0` は維持）。あわせて仕様書 §3.3 の表記ゆれ辞書から読み違いの2ペア（`ベートーベン`／`ベートーヴェン`、`ジェネレーティブ`／`ジェネレイティブ`）を削除した。生成元 `data_proper.py`・`audit_fixes.py` を同期し、`build_partial.py --save` で3つの JSONL を再生成（変更は c-0502 のみ、`split` 600/400 不変）。全自動検証・重複検査はエラー0件・流用0件。該当1問のみ全23評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した。`acceptable` 付与は 247問（空 753問）→ 246問（空 754問）。
 - 最終監査フォロー 3問修正（2026-12-19）: 最終監査で指摘された3問を修正した。`ime-bench-v1-c-0392` は `input` を `コベツニテストヲサイシッコウスル`→`コベツニテストヲサイジッコウスル`、`ime-bench-v1-c-0395` は `input` を `カエリチノタイプヲメイカクニスル`→`カエリチノカタヲメイカクニスル`、`ime-bench-v1-c-0475` は `input`/`expected` を `セイセイエーアイヲベンキョウスル`/`生成AIを勉強する` に差し替え（`acceptable` は空、その他属性・`split` 維持）。生成元 `data_tech.py`・`data_proper.py`・`audit_fixes.py`・`reading_check.py` を同期し、`build_partial.py --save` で3つの JSONL を再生成。`v1lib.validate_common`・`validate_strengthened`・`reading_check` の全自動検証と `overlap_check.py` はエラー0件・流用0件。該当3問のみ全23評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した（`split` 600/400 不変）。
-- 改訂（2026-12-21 旧・正常入力保持区分の38問→flick_repair 38問差し替え）: フリック入力の正しい入力を書き換えない問題（旧・正常入力保持区分）38問（`ime-bench-v1-f-0113`〜`f-0150`）を、12キーフリックの物理ルールを満たす実際の誤タップ問題（`flick_repair`）38問に差し替え、Flick Typo Track 150問をすべて `flick_repair` にした（旧・正常入力保持区分は廃止）。Clean 850問・`flick_repair` 112問・全問の `split`（dev 600 / test 400）は不変。生成元 `data_flick.py`・`audit_fixes.py`・`v1lib.py` を同期し、`build_partial.py --save` で5つの JSONL を再生成した。全自動検証・読み対応チェック・重複検査はいずれもエラー0件。差し替えた38問のみ全24評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した。
+- 改訂（2026-12-21 旧・正常入力保持区分の38問→flick_repair 38問差し替え）: フリック入力の正しい入力を書き換えない問題（旧・正常入力保持区分）38問（`ime-bench-v1-f-0113`〜`f-0150`）を、12キーフリックの物理ルールを満たす実際の誤タップ問題（`flick_repair`）38問に差し替え、Flick Typo Track 150問をすべて `flick_repair` にした（旧・正常入力保持区分は廃止）。Clean 850問・`flick_repair` 112問は不変。生成元 `data_flick.py`・`audit_fixes.py`・`v1lib.py` を同期し、`build_partial.py --save` で3つの JSONL を再生成した。全自動検証・読み対応チェック・重複検査はいずれもエラー0件。差し替えた38問のみ全24評価行で再推論し、全1,000問を再採点して評価レポート・CSV・`summary_v1_1000.json` を更新した。
+- 改訂（2026-12-21 dev / test 分割の廃止・分割なしの1,000問一本）: ユーザー決定「分割なしにしよう」に基づき、dev / test の分割を廃止した。全1,000問（`ime-bench-v1-1000.jsonl`・`ime-bench-v1-clean-850.jsonl`・`ime-bench-v1-flick-150.jsonl`）の全レコードから `split` フィールドを削除し、`ime-bench-v1-dev.jsonl`・`ime-bench-v1-test.jsonl` を削除した（通常入力850問＋フリック誤り150問＝1,000問の分割なし1本）。問題文・入力・正解・許容表記・タグ・予測結果は一切変えていないため再推論は不要で、既存の予測ログ24ファイルをそのまま使い、集計から dev / test 別の列・内訳を外して再集計した。`frozen_splits_v1.json` への依存も外した。3ファイルの bytes・SHA-256・MD5 を再発行し、manifest・仕様書・検証レポート・評価レポート・README を新しい値と分割なしの記述に更新した。
 
 ## 0. 公開位置づけ・ライセンス・出典境界（最終確認指摘 2-a・3 対応）
 
-- 公開位置づけ（非ブラインド・オープン公開）: 本ベンチマーク v1.0 は、`test` 400問を含む全1,000問を正解ラベル（`expected` / `acceptable` / `forbidden`）付きでオープン公開する自己採点用ベンチマークであり、隠しテストセットによるブラインド評価ではない。全問が公開情報として誰でも利用できる。
-- 推奨運用: `dev` 600問（Clean 510 / Flick 90）＝開発・調整用、`test` 400問（Clean 340 / Flick 60）＝最終比較用。`test` 400問でのパラメータ調整・プロンプト調整は避け、最終ベースラインの報告に使う（開発・調整は `dev` 600問で行う）。隠された評価が必要な場合は v2 用の非公開セットを別途用意する。
+- 公開位置づけ（非ブラインド・オープン公開）: 本ベンチマーク v1.0 は、全1,000問（通常入力850問＋フリック誤り150問）を正解ラベル（`expected` / `acceptable` / `forbidden`）付きでオープン公開する自己採点用ベンチマークであり、隠しテストセットによるブラインド評価ではない。全問が公開情報として誰でも利用できる。
+- 推奨運用: 問題セットの分割は行わず、全1,000問（通常入力850問＋フリック誤り150問）を1本の評価セットとして使う。
 - ライセンス: 本データセット（本番1,000問＋サンプル100問）の公開ライセンスは CC BY 4.0（SPDX: `CC-BY-4.0`、https://creativecommons.org/licenses/by/4.0/ ）。出典表示とライセンス明示の下で再利用・改変・再配布できる。全レコードの `source` は `original`、全1,000問のレコード内 `license` フィールドも `CC BY 4.0` に統一済み、`counts.license_public` は全1,000問が CC BY 4.0。
 - 出典・継承境界（要旨）:
-  - 独自作成分: 全1,000問の例文・読み（`input` / `clean_input`）・`expected`・`acceptable`・`forbidden`・各問のタグ付け・`difficulty`・`unit`・文脈・`split`・フリック誤タップ設計（位置・文字・キー・方向・修飾）・許容解策定ルール・検証スクリプト。すべて本プロジェクトの書き下ろし。
+  - 独自作成分: 全1,000問の例文・読み（`input` / `clean_input`）・`expected`・`acceptable`・`forbidden`・各問のタグ付け・`difficulty`・`unit`・文脈・フリック誤タップ設計（位置・文字・キー・方向・修飾）・許容解策定ルール・検証スクリプト。すべて本プロジェクトの書き下ろし。
   - 継承した部分: `typo.error_type` のフリック誤り型分類のうち 11コード（`same_key_direction`, `adjacent_key_same_direction`, `adjacent_key_tap`, `direction_to_center`, `modifier_omission_dakuten`, `modifier_omission_small`, `deletion_sokuon`, `transposition`, `insertion_double`, `deletion`, `two_errors`）は、so-5699 が公開する `so-5699/japanese-flick-typo-correction-benchmark`（データ: CC BY 4.0 / コード: Apache-2.0。重複検査時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問）の分類を継承（分類名・枠組みのみ。問題文・読み・正解・許容解は不使用）。本ベンチ向けに `modifier_mismatch`・`prolonged`・`nasal` を追加し、`modifier_extra` は採用しない。
-  - 参照のみ（データ不使用）: AJIMEE-Bench（JWTD_v2: JWTD 由来データ CC BY-SA 3.0、独自ドメイン項目 CC0 1.0、評価コード CC0 1.0）からタグ語彙の一部・評価観点（MinCER 等）・dev/test 構成の着想。ZeroConvert-IME（独自部分 All Rights Reserved、ベンチデータの再配布ライセンスは不明記）はカテゴリ構成・評価観点の着想と比較参考のみ。Tatoeba 日本語文（CC BY 2.0 FR）とso-5699 の既存公開データセット群は重複検査の照合対象のみ。
+  - 参照のみ（データ不使用）: AJIMEE-Bench（JWTD_v2: JWTD 由来データ CC BY-SA 3.0、独自ドメイン項目 CC0 1.0、評価コード CC0 1.0）からタグ語彙の一部・評価観点（MinCER 等）の着想。ZeroConvert-IME（独自部分 All Rights Reserved、ベンチデータの再配布ライセンスは不明記）はカテゴリ構成・評価観点の着想と比較参考のみ。Tatoeba 日本語文（CC BY 2.0 FR）とso-5699 の既存公開データセット群は重複検査の照合対象のみ。
   - 詳細な対応表・出典 URL・適用ライセンスは `work/ime-bench-v1-spec.md` §7.1、manifest の `license_scope` を参照。
 - レコード内 `license` フィールド（2026-12-19 最終公開監査指摘 A 対応）: 凍結 JSONL（`ime-bench-v1-1000.jsonl`・`ime-bench-v1-clean-850.jsonl`・`ime-bench-v1-flick-150.jsonl`）の全1,000問のレコード内 `license` フィールドを `CC BY 4.0` に統一した（生成スクリプト `v1lib.py` の旧 `CC0-1.0` 出力も修正済み）。`input` / `expected` / `acceptable` / `forbidden` / `split` 等の採点対象・問題内容は変更しておらず、23評価行の再推論は不要。この変更に伴い3ファイルの bytes・SHA-256・MD5 を再発行し、本レポート§4・manifest・仕様書・評価レポートの記載を新しい値に差し替えた。
 
@@ -31,7 +32,8 @@
 
 | 検証項目 | 結果 |
 |---|---|
-| 総数・行数 | 1,000問（Clean 850 ＋ Flick 150）— 一致 |
+| 総数・行数 | 1,000問（通常入力850問＋フリック誤り150問）— 一致（分割なしの1本） |
+| レコード内 `split` フィールド | 0件（分割なしのみ；存在すれば 0件） |
 | スキーマ・必須フィールド・enum・文脈長・禁止語・許容解の自動検証 | エラー 0件（0） |
 | 読み対応（`input`/`clean_input` ↔ `expected`・`acceptable`、SudachiPy 全1,000問） | 不一致 0件（0） |
 | 12キーフリック物理整合（14誤り型・メタデータ・差分） | エラー 0件 |
@@ -79,19 +81,19 @@
 | `long_context` | `multi_sentence` 49 ／ `paragraph_bullets` 36 ／ `right_context_boundary` 49 ／ `document_style` 36 | 170 |
 | 合計 | | 850 |
 
-### 2.3 Clean Track — 難易度・文脈・split（層別）
+### 2.3 Clean Track — 難易度・文脈（層別）
 
-| stratum | 問数 | d1 | d2 | d3 | none | left | both | dev | test |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `smartphone_short` | 170 | 36 | 95 | 39 | 79 | 67 | 24 | 102 | 68 |
-| `spoken` | 85 | 12 | 52 | 21 | 36 | 37 | 12 | 51 | 34 |
-| `business` | 85 | 12 | 52 | 21 | 36 | 37 | 12 | 51 | 34 |
-| `tech_web` | 85 | 10 | 54 | 21 | 36 | 37 | 12 | 51 | 34 |
-| `proper_noun` | 85 | 10 | 49 | 26 | 40 | 38 | 7 | 51 | 34 |
-| `numeric_units` | 85 | 12 | 52 | 21 | 40 | 39 | 6 | 51 | 34 |
-| `orthography` | 85 | 17 | 49 | 19 | 39 | 37 | 9 | 51 | 34 |
-| `long_context` | 170 | 19 | 129 | 22 | 34 | 48 | 88 | 102 | 68 |
-| 合計 | 850 | 128 | 532 | 190 | 340 | 340 | 170 | 510 | 340 |
+| stratum | 問数 | d1 | d2 | d3 | none | left | both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `smartphone_short` | 170 | 36 | 95 | 39 | 79 | 67 | 24 |
+| `spoken` | 85 | 12 | 52 | 21 | 36 | 37 | 12 |
+| `business` | 85 | 12 | 52 | 21 | 36 | 37 | 12 |
+| `tech_web` | 85 | 10 | 54 | 21 | 36 | 37 | 12 |
+| `proper_noun` | 85 | 10 | 49 | 26 | 40 | 38 | 7 |
+| `numeric_units` | 85 | 12 | 52 | 21 | 40 | 39 | 6 |
+| `orthography` | 85 | 17 | 49 | 19 | 39 | 37 | 9 |
+| `long_context` | 170 | 19 | 129 | 22 | 34 | 48 | 88 |
+| 合計 | 850 | 128 | 532 | 190 | 340 | 340 | 170 |
 
 ### 2.4 Flick Typo Track 150問
 
@@ -131,11 +133,11 @@ Flick の場面（`flick_repair`）
 | `health` | 14 |
 | `school` | 7 |
 
-Flick の文脈・難易度・split
+Flick の文脈・難易度
 
-| 層 | none | left | both | d1 | d2 | d3 | dev | test |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `flick_repair` | 64 | 71 | 15 | 0 | 105 | 45 | 90 | 60 |
+| 層 | none | left | both | d1 | d2 | d3 |
+|---|---:|---:|---:|---:|---:|---:|
+| `flick_repair` | 64 | 71 | 15 | 0 | 105 | 45 |
 
 - `observed_is_common_reading: true` は 27問（`flick_repair` の18.00%）。
 - 変換難所タグ付き（`typo-flick` 以外のタグを持つ）`flick_repair` は 57問（約半数〜）。
@@ -169,7 +171,7 @@ Flick の文脈・難易度・split
 - `requires_addon_dict: true` = 90問（すべて Clean）／`false` = 910問。
 - `license`: 公開ライセンスは CC BY 4.0（全1,000問＋サンプル。§0・仕様書§7.1）。全1,000問のレコード内 `license` フィールドも `CC BY 4.0`（spec §5.1・manifest と統一）。`source`: 全件 `original`。
 - `unit`: {'sentence': 812, 'clause': 9, 'bunsetsu': 84, 'paragraph': 95}。
-- split: 合計 {'dev': 600, 'test': 400}、Clean {'dev': 510, 'test': 340}、Flick {'test': 60, 'dev': 90}。
+- 分割: 分割なし（全1,000問＝通常入力850問＋フリック誤り150問を1本の評価セットとして扱う）。
 
 ## 3. 同音異義語の書き分け問題（`double-homophone`・20問）
 
@@ -202,7 +204,7 @@ Flick の文脈・難易度・split
 ## 4. 検証方法と根拠
 
 1. スキーマ・制約検証（`v1lib.validate_common` / `validate_flick_physical`）
-   - 必須フィールド・型・enum（track/stratum/category/context_type/unit/difficulty/tags/split）、ID一意性、入力・正解の重複、文脈条件と左右文脈の整合、左右文脈長（64/32文字）、`acceptable` ≤8（独立な揺れの組み合わせ閉包を登録、2026-12-19 再監査で4→8に拡張）・重複なし、`forbidden` 2文字以上・正解/許容解の部分文字列でないこと、`addon-dictionary` タグと `requires_addon_dict` の一致、d1 と `basic-maintenance` タグの一致。
+   - 必須フィールド・型・enum（track/stratum/category/context_type/unit/difficulty/tags）、ID一意性、入力・正解の重複、文脈条件と左右文脈の整合、左右文脈長（64/32文字）、`acceptable` ≤8（独立な揺れの組み合わせ閉包を登録、2026-12-19 再監査で4→8に拡張）・重複なし、`forbidden` 2文字以上・正解/許容解の部分文字列でないこと、`addon-dictionary` タグと `requires_addon_dict` の一致、d1 と `basic-maintenance` タグの一致。`split` フィールドが存在しないことも検査する（分割なし）。
    - Flick は12キー配列（`v1lib.KEYS`/`KANA_INFO`）から `typo` のキー・方向・修飾・位置を全件再計算し、`input` が `clean_input` に誤りイベントを適用した文字列と完全一致することを確認。`two_errors` は `second_error` と2箇所の物理整合を確認。
    - `same_key_direction` は同一キー内で方向が異なり、`{left,right}`・`{up,down}` の180度真逆を含まないことを明示的に検査。
 2. 読み対応検証（`reading_check.check_reading`、SudachiPy Tokenizer SplitMode.C）
@@ -221,9 +223,9 @@ Flick の文脈・難易度・split
 
 | file | lines | bytes | SHA-256 | MD5 |
 |---|---:|---:|---|---|
-| `ime-bench-v1-clean-850.jsonl` | 850 | 660536 | `527080b9a60e543b39eb586e29dc5f7725b875a12e0b6124ae4a66327481e9bc` | `3862d1dee1d4b37d72b5929aaf8c6b0b` |
-| `ime-bench-v1-flick-150.jsonl` | 150 | 170520 | `063bde76a0c3fbf18951c3ff40859cd4e3fb8c69f24a48e2831c07712f407590` | `76e6096fabdf3748ba961218a98dc14a` |
-| `ime-bench-v1-1000.jsonl` | 1000 | 831056 | `3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7` | `54a2795d7daa95bf60efe419a68fd964` |
+| `ime-bench-v1-clean-850.jsonl` | 850 | 646596 | `e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6` | `9ffa06adf0edfca45357f7cf830db99e` |
+| `ime-bench-v1-flick-150.jsonl` | 150 | 168060 | `45695f3d18324445d984e569e7e760502d9caaf2468c4b16c9917eda9b30feef` | `4912c62f5707ed368a617a69bb3fb649` |
+| `ime-bench-v1-1000.jsonl` | 1000 | 814656 | `aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4` | `6becc47570acc4f29c90d35cda5f7552` |
 
 ## 5. 外部コーパス・先行ベンチとの重複検査（2026-12-19 実施・最終確認指摘 2-b 対応）
 
@@ -365,7 +367,7 @@ Flick の文脈・難易度・split
 
 ## 6. 注記
 
-- サンプル100問（`work/ime-bench-v1-samples-100.jsonl`、`split: "sample"`）は本番1,000問に含めていない。
+- サンプル100問（`work/ime-bench-v1-samples-100.jsonl`）は本番1,000問に含めていない。
 - タグ件数の一部（`context-dependent` 等）は初期設計時の目安と実件数が異なる。実件数は `work/ime-bench-v1-manifest.json` を正本とする。
 - 難度の実測校正: 本番1,000問の 24評価行での実測評価は完了済み（`work/ime-bench-v1-eval-report.md`。Clean 850問平均 79.53%、範囲 73.76〜83.06%、上位は 80%台前半）。一方で 全24評価行が正解した問題が 418問（49.18%）、全行不正解が 56問（6.59%） あり、天井問題の多さが識別力の面での課題だが、それだけで v1.0 を不適格とするものではない（評価レポート§5.5）。旧・正常入力保持区分の38問→flick_repair 38問の差し替え後も、Clean 850問の結果と天井・床の件数は変わっていない。v1.0 では実測後に問題を差し替えず、この結果のまま公開する。難度再調整・差し替えは次版（v2 以降）の検討事項とする。
 

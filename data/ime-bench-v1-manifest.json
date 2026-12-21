@@ -8,12 +8,18 @@
   "id_scheme": {
     "prefix": "ime-bench-v1-",
     "dataset": "ime-bench-v1",
-    "note": "問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・split・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数・split は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `c-0502` のみ）。さらに 2026-12-21 に旧・正常入力保持区分の38問（`ime-bench-v1-f-0113`〜`f-0150`）を `flick_repair` 38問へ差し替え、5ファイルの SHA-256 を再発行した（ID・件数・split は不変、変更は `f-0113`〜`f-0150` の38問のみ）。"
+    "note": "問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（問題ID: `ime-bench-v1-c-0001`〜`c-0850` / `ime-bench-v1-f-0001`〜`f-0150`、ファイル名: `ime-bench-v1-*.jsonl`）。名称の変更ではデータ本体・ID・SHA-256 を変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一し、SHA-256 を再発行した（ID・件数・採点対象は不変）。2026-12-19 の最終監査フォローで3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）の `input`／`expected` を修正し、3ファイルの SHA-256 を再発行した（ID・件数は不変、`input`／`expected`／`acceptable` は上記3問のみ変更）。さらに同日の最終監査フォローで `ime-bench-v1-c-0502` を差し替え（`input`／`expected`／`acceptable`）、表記ゆれ辞書から読み違い2ペアを削除して3ファイルの SHA-256 を再発行した（ID・件数は不変、変更は `c-0502` のみ）。さらに 2026-12-21 に旧・正常入力保持区分の38問（`ime-bench-v1-f-0113`〜`f-0150`）を `flick_repair` 38問へ差し替え、3ファイルの SHA-256 を再発行した（ID・件数は不変、変更は `f-0113`〜`f-0150` の38問のみ）。2026-12-21 に dev / test の分割を廃止し、全1,000問のレコードから `split` フィールドを削除して3ファイルの SHA-256 を再発行した（ID・件数・問題内容は不変）。"
   },
   "bench_version": "1.0",
   "dataset": "ime-bench-v1",
   "created_at": "2026-12-19",
   "revisions": [
+    {
+      "date": "2026-12-21",
+      "kind": "dev / test 分割の廃止（分割なしの1,000問一本）",
+      "changed_ids": "全1,000問（split フィールドの削除のみ。問題文・入力・正解・許容表記・タグ等は不変）",
+      "summary": "ユーザー決定「分割なしにしよう」に基づき、dev / test の分割を廃止した。全1,000問（ime-bench-v1-1000.jsonl・ime-bench-v1-clean-850.jsonl・ime-bench-v1-flick-150.jsonl）の全レコードから split フィールドを削除し、ime-bench-v1-dev.jsonl・ime-bench-v1-test.jsonl を削除した（通常入力850問＋フリック誤り150問＝1,000問の分割なし1本）。問題・入力・正解・予測結果は一切変えていないため再推論は不要で、既存の予測ログ24ファイルをそのまま使い、集計から dev / test 別の列・内訳を外して再集計した。3ファイルの bytes・SHA-256・MD5 を再発行。"
+    },
     {
       "date": "2026-12-21",
       "kind": "旧・正常入力保持区分の38問→flick_repair 38問差し替え",
@@ -185,20 +191,6 @@
         "none": 64
       }
     },
-    "split": {
-      "all": {
-        "dev": 600,
-        "test": 400
-      },
-      "clean": {
-        "dev": 510,
-        "test": 340
-      },
-      "flick_typo": {
-        "test": 60,
-        "dev": 90
-      }
-    },
     "flick_error_type": {
       "same_key_direction": 29,
       "adjacent_key_same_direction": 19,
@@ -294,10 +286,6 @@
         "none": 79,
         "left": 67,
         "both": 24
-      },
-      "split": {
-        "dev": 102,
-        "test": 68
       }
     },
     "spoken": {
@@ -311,10 +299,6 @@
         "none": 36,
         "left": 37,
         "both": 12
-      },
-      "split": {
-        "test": 34,
-        "dev": 51
       }
     },
     "business": {
@@ -328,10 +312,6 @@
         "none": 36,
         "left": 37,
         "both": 12
-      },
-      "split": {
-        "dev": 51,
-        "test": 34
       }
     },
     "tech_web": {
@@ -345,10 +325,6 @@
         "none": 36,
         "left": 37,
         "both": 12
-      },
-      "split": {
-        "test": 34,
-        "dev": 51
       }
     },
     "proper_noun": {
@@ -362,10 +338,6 @@
         "none": 40,
         "left": 38,
         "both": 7
-      },
-      "split": {
-        "dev": 51,
-        "test": 34
       }
     },
     "numeric_units": {
@@ -379,10 +351,6 @@
         "none": 40,
         "left": 39,
         "both": 6
-      },
-      "split": {
-        "dev": 51,
-        "test": 34
       }
     },
     "orthography": {
@@ -396,10 +364,6 @@
         "none": 39,
         "left": 37,
         "both": 9
-      },
-      "split": {
-        "dev": 51,
-        "test": 34
       }
     },
     "long_context": {
@@ -413,30 +377,26 @@
         "none": 34,
         "left": 48,
         "both": 88
-      },
-      "split": {
-        "test": 68,
-        "dev": 102
       }
     }
   },
   "files": {
     "ime-bench-v1-clean-850.jsonl": {
-      "bytes": 660536,
-      "sha256": "527080b9a60e543b39eb586e29dc5f7725b875a12e0b6124ae4a66327481e9bc",
-      "md5": "3862d1dee1d4b37d72b5929aaf8c6b0b",
+      "bytes": 646596,
+      "sha256": "e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6",
+      "md5": "9ffa06adf0edfca45357f7cf830db99e",
       "lines": 850
     },
     "ime-bench-v1-flick-150.jsonl": {
-      "bytes": 170520,
-      "sha256": "063bde76a0c3fbf18951c3ff40859cd4e3fb8c69f24a48e2831c07712f407590",
-      "md5": "76e6096fabdf3748ba961218a98dc14a",
+      "bytes": 168060,
+      "sha256": "45695f3d18324445d984e569e7e760502d9caaf2468c4b16c9917eda9b30feef",
+      "md5": "4912c62f5707ed368a617a69bb3fb649",
       "lines": 150
     },
     "ime-bench-v1-1000.jsonl": {
-      "bytes": 831056,
-      "sha256": "3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7",
-      "md5": "54a2795d7daa95bf60efe419a68fd964",
+      "bytes": 814656,
+      "sha256": "aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4",
+      "md5": "6becc47570acc4f29c90d35cda5f7552",
       "lines": 1000
     }
   },
@@ -458,7 +418,8 @@
     "max_right_context_len": 15,
     "all_1000_reading_checked_with_sudachi": true,
     "all_1000_input_katakana_only": true,
-    "all_long_context_60_150_chars": true
+    "all_long_context_60_150_chars": true,
+    "split_field_records": 0
   },
   "long_context": {
     "total_questions": 170,
@@ -529,24 +490,20 @@
     "open_access": true,
     "all_1000_with_labels_public": true,
     "blind_evaluation": false,
-    "test_set_hidden": false,
-    "note": "全1,000問（test 400問を含む）を正解ラベル付きでオープン公開する自己採点用ベンチマークであり、ブラインド（非公開テストセット）評価ではない。",
-    "recommended_split_usage": {
-      "dev": "開発・調整用（600問）",
-      "test": "最終比較用（400問）。test でのパラメータ調整・プロンプト調整は避ける"
-    }
+    "hidden_evaluation_set": false,
+    "note": "全1,000問（通常入力850問＋フリック誤り150問）を正解ラベル付きでオープン公開する自己採点用ベンチマークであり、ブラインド（非公開テストセット）評価ではない。問題セットの分割は行わず、全1,000問を1本の評価セットとして使う。"
   },
   "license_scope": {
     "dataset": "CC BY 4.0（本番1,000問＋サンプル100問）",
-    "original_parts": "全1,000問の例文・読み（input/clean_input）・expected・acceptable・forbidden・各問のタグ付け・difficulty・unit・文脈・split・フリック誤タップ設計（位置・文字・キー・方向・修飾）・新規作成問題・許容解策定ルール・検証手順（すべて書き下ろし）",
+    "original_parts": "全1,000問の例文・読み（input/clean_input）・expected・acceptable・forbidden・各問のタグ付け・difficulty・unit・文脈・フリック誤タップ設計（位置・文字・キー・方向・修飾）・新規作成問題・許容解策定ルール・検証手順（すべて書き下ろし）",
     "inherited_parts": [
       "フリック誤り型分類の11コード（same_key_direction, adjacent_key_same_direction, adjacent_key_tap, direction_to_center, modifier_omission_dakuten, modifier_omission_small, deletion_sokuon, transposition, insertion_double, deletion, two_errors）: so-5699/japanese-flick-typo-correction-benchmark（データ CC BY 4.0 / コード Apache-2.0。重複検査時点で参照したのは 1,847問版〔2026-12-17 凍結〕、現行公開版は仕様修正後の 1,800問）から分類名・枠組みを継承（問題文・読み・正解・許容解は不使用。本ベンチで modifier_mismatch・prolonged・nasal を追加、modifier_extra は不採用）"
     ],
     "referenced_not_copied": [
-      "AJIMEE-Bench（JWTD_v2 v1/v2）: タグ語彙の一部・評価観点（MinCER 等）・dev/test 構成の着想。JWTD 由来データは CC BY-SA 3.0、独自ドメイン項目は CC0 1.0、評価コードは CC0 1.0。問題文・データは不使用",
+      "AJIMEE-Bench（JWTD_v2 v1/v2）: タグ語彙の一部・評価観点（MinCER 等）の着想。JWTD 由来データは CC BY-SA 3.0、独自ドメイン項目は CC0 1.0、評価コードは CC0 1.0。問題文・データは不使用",
       "ZeroConvert-IME: ベンチのカテゴリ構成・評価観点の着想と比較参考。独自部分は All Rights Reserved（個人利用のみ）、ベンチデータの再配布ライセンスは不明記。データは不使用"
     ],
-    "record_license_field_note": "全1,000問のレコード内 license フィールドは CC BY 4.0 に統一済み（spec §5.1・§7.1、本 manifest の license、JSONL の3者で一致）。2026-12-19 の最終公開監査指摘 A 対応で license フィールドのみ書き換え、採点対象・問題内容・split は不変。SHA-256 は再発行済み（files を参照）。"
+    "record_license_field_note": "全1,000問のレコード内 license フィールドは CC BY 4.0 に統一済み（spec §5.1・§7.1、本 manifest の license、JSONL の3者で一致）。2026-12-19 の最終公開監査指摘 A 対応で license フィールドのみ書き換え、採点対象・問題内容は不変。SHA-256 は再発行済み（files を参照）。"
   },
   "overlap_check": {
     "executed_at": "2026-12-19",

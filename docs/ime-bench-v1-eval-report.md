@@ -1,21 +1,22 @@
 # 日本語フリック入力 かな漢字変換ベンチマーク v1 本番1,000問 スマホ向け軽量モデル実測評価レポート
 
-- 名称: 日本語フリック入力 かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-flick-kanakanji-benchmark`、公開予定: `so-5699/japanese-flick-kanakanji-benchmark`）。問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（名称変更ではデータ本体・ID・SHA-256 は変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一して SHA-256 を再発行し、`input` / `expected` / `acceptable` / `forbidden` / `split` 等の採点対象・問題内容は変更していないため、当時の実測結果・23評価行はそのまま有効。その後、下記「改訂（2026-12-19 最終監査フォロー 3問修正）」で3問を修正・再推論・再採点し、さらに「改訂（2026-12-19 最終監査フォロー c-0502差し替え・辞書2ペア削除）」で c-0502 を差し替えて再推論・再採点した）。
+- 名称: 日本語フリック入力 かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-flick-kanakanji-benchmark`、公開予定: `so-5699/japanese-flick-kanakanji-benchmark`）。問題ID・ファイル名は凍結時の ID 体系 `ime-bench-v1-*` を維持する（名称変更ではデータ本体・ID・SHA-256 は変更していない。2026-12-19 の最終公開監査指摘 A 対応でレコード内 `license` フィールドのみ `CC BY 4.0` に統一して SHA-256 を再発行し、`input` / `expected` / `acceptable` / `forbidden` 等の採点対象・問題内容は変更していないため、当時の実測結果・23評価行はそのまま有効。その後、下記「改訂（2026-12-19 最終監査フォロー 3問修正）」で3問を修正・再推論・再採点し、さらに「改訂（2026-12-19 最終監査フォロー c-0502差し替え・辞書2ペア削除）」で c-0502 を差し替えて再推論・再採点した）。
 - 実施日: 2026-12-19（JST）／追記: 2026-12-21（JST、zenz-v3.5-xsmall 追加）
 - 改訂（2026-12-19 最終監査フォロー 3問修正）: 最終監査で指摘された3問（`ime-bench-v1-c-0392`・`c-0395`・`c-0475`）を修正し、生成元スクリプトと3つの JSONL を再生成。該当3問のみ全23評価行で再推論し、全1,000問を再採点して本レポート・CSV・`summary_v1_1000.json` を更新した。`split` 600/400 と他の997問は不変。
 - 改訂（2026-12-19 最終監査フォロー c-0502差し替え・辞書2ペア削除）: 最終監査の残り1件。`ime-bench-v1-c-0502` を `input`=`タキレンタロウノコウジョウノツキヲレンシュウスル`、`expected`=`滝廉太郎の荒城の月を練習する`、`acceptable`=[] に差し替え、仕様書 §3.3 の表記ゆれ辞書から読み違いの2ペア（`ベートーベン`／`ベートーヴェン`、`ジェネレーティブ`／`ジェネレイティブ`）を削除した。生成元スクリプトと3つの JSONL を再生成（SHA-256 `28e4e4d6ff1ddde580af08ed8e1eac71d35c8386f1f2ae805c61dc965ab23f41`、829,258 bytes）。該当1問のみ全23評価行で再推論し、全1,000問を再採点して本レポート・CSV・`summary_v1_1000.json` を更新した。`split` 600/400 と他の999問は不変。`acceptable` 付与は 247問→246問（空 753→754問）。
 - 追記（2026-12-21 zenz-v3.5-xsmall 追加）: `Miwa-Keita/zenz-v3.5-xsmall`（31,195,520 パラメータ、BF16 safetensors、CC BY-SA 4.0）を加えて 24評価行（8ファミリー・21モデル＋参考2行＋End-to-End 1行）とした。モデルカードに右文脈の記載がないため、プロンプトは zenz-v3 と同じ左文脈40字・右文脈なし（`\uEE02左(40) \uEE00カタカナ入力 \uEE01`）で、`\uEE07` を付けた場合の対照（right-context-dependent の both 25問）では出力一致24/25・正解 18 対 19 で右文脈の効果は確認できなかった。トークナイザーは `use_fast=False`、`trust_remote_code=True`、CPU では BF16 より速く安定する FP32（BF16 チェックポイントを読み込み時に FP32 化）で推論した。データ本体は変更していない（SHA-256 `28e4e4d6ff1ddde580af08ed8e1eac71d35c8386f1f2ae805c61dc965ab23f41` のまま）。
-- 改訂（2026-12-21 旧・正常入力保持区分の38問→flick_repair 38問差し替え）: フリック入力の正しい入力を書き換えない問題（旧・正常入力保持区分）38問（`f-0113`〜`f-0150`）を、12キーフリックの物理ルールを満たす実際の誤タップ問題（`flick_repair`）38問に差し替え、Flick Typo Track 150問をすべて `flick_repair` にした（通常入力850問＋フリック誤り150問＝1,000問）。既存の Clean 850問と `flick_repair` 112問、および全問の `split`（dev 600 / test 400）は変えていない。差し替えた38問のみ全24評価行で再推論（`input` と `clean_input` の両方）し、全1,000問を再採点して本レポート・CSV・`summary_v1_1000.json` を更新した。データ本体の SHA-256 は再発行（下記の対象データ参照）。
-- 対象データ: `work/ime-bench-v1-1000.jsonl`（Clean Track 850問 ＋ Flick Typo Track 150問）
-  - SHA-256: `3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7`（831,056 bytes、1000行）
-  - 構成: clean 850（dev 510 / test 340）＋ flick_typo 150（すべて `flick_repair`、dev 90 / test 60）。旧・正常入力保持区分は 2026-12-21 に廃止した。`split` は 100問評価時から凍結維持（変更0件）。
+- 改訂（2026-12-21 旧・正常入力保持区分の38問→flick_repair 38問差し替え）: フリック入力の正しい入力を書き換えない問題（旧・正常入力保持区分）38問（`f-0113`〜`f-0150`）を、12キーフリックの物理ルールを満たす実際の誤タップ問題（`flick_repair`）38問に差し替え、Flick Typo Track 150問をすべて `flick_repair` にした（通常入力850問＋フリック誤り150問＝1,000問）。既存の Clean 850問と `flick_repair` 112問は変えていない。差し替えた38問のみ全24評価行で再推論（`input` と `clean_input` の両方）し、全1,000問を再採点して本レポート・CSV・`summary_v1_1000.json` を更新した。データ本体の SHA-256 は再発行（下記の対象データ参照）。
+- 改訂（2026-12-21 dev / test 分割の廃止・分割なしの1,000問一本）: ユーザー決定「分割なしにしよう」に基づき、dev / test の分割を廃止した。全1,000問（`ime-bench-v1-1000.jsonl`・`ime-bench-v1-clean-850.jsonl`・`ime-bench-v1-flick-150.jsonl`）の全レコードから `split` フィールドを削除し、`ime-bench-v1-dev.jsonl`・`ime-bench-v1-test.jsonl` を削除した。問題・入力・正解・予測結果は一切変えていないため再推論は不要で、既存の予測ログ24ファイルをそのまま使い、集計から dev / test 別の列・内訳を外して再集計した。3ファイルの bytes・SHA-256 を再発行（下記の対象データ参照）。
+- 対象データ: `work/ime-bench-v1-1000.jsonl`（分割なしの1,000問：通常入力 Clean Track 850問 ＋ フリック誤り Flick Typo Track 150問）
+  - SHA-256: `aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4`（814,656 bytes、1000行）
+  - 構成: 分割なしの計1,000問（clean 850 ＋ flick_typo 150、すべて `flick_repair`）。全1,000問を1本の評価セットとして扱う。旧・正常入力保持区分は 2026-12-21 に廃止した。
   - 全自動検証（スキーマ・読み対応 SudachiPy・12キー物理整合・文字種・単一要素変化・acceptable整合・重複・long_context 60〜150字）: エラー0件（`work/ime-bench-v1-validation-report.md`）
-- 公開方針・ライセンス: 全1,000問（`test` 400問を含む）を正解ラベル付きでオープン公開する自己採点用ベンチマークであり、ブラインド（非公開テストセット）評価ではない。推奨運用は `dev` 600問＝開発・調整用、`test` 400問＝最終比較用（test での調整は避ける）。公開ライセンスは CC BY 4.0（出典・継承境界は `work/ime-bench-v1-spec.md` §7.1、検証レポート§0）。
+- 公開方針・ライセンス: 全1,000問（通常入力850問＋フリック誤り150問）を正解ラベル付きでオープン公開する自己採点用ベンチマークであり、ブラインド（非公開テストセット）評価ではない。問題セットの分割は行わず、全1,000問を1本の評価セットとして使う。公開ライセンスは CC BY 4.0（出典・継承境界は `work/ime-bench-v1-spec.md` §7.1、検証レポート§0）。
 - 数値表記: 本レポートのパーセンテージ（%）および `pt` 差分は、CSV の4桁丸め値や表示値を流用せず、生の正解件数に基づく比率（`work/ime-eval/summary_v1_1000.json`。24行×1,000問の予測ログ `work/ime-eval/v1_1000_preds/*.json` からの再採点結果と一致を確認済み）から計算し、小数第3位を四捨五入（ROUND_HALF_UP）して小数第2位まで表示する（例: `zenz-v3.1-xsmall` の Clean strict Acc@1 は 666/850 = 78.3529…% → 78.35%）。`pt` 差分も丸め前の生値同士の差を小数第3位四捨五入で小数第2位に揃える（表示値同士の引き算とは 0.01pt ずれる場合がある）。AJIMEE 200問側の参考値など外部由来の数値は元ソースの精度（小数第1位）に従う。
 - 対象: スマホ搭載クラスの軽量モデルの 24評価行（8ファミリー・21モデル＋参考2行〔`ZeroCon Standard v4.5 Q8 (参考)`・`ZeroCon Nano v4.5 Q8 (参考)`〕＋同一モデル `shuntelligence-M5` の End-to-End 構成1行。`medium` は除外）。100問評価の24行から `mitsume-v1-medium` を除いた22行に、新たに `zenz-v3.5-xsmall` を加えた。`shuntelligence-M5` は Converter-only と End-to-End の2行として計上する（同一モデルの補正構成や参考行を含む 24評価行であり、24個の別モデルからなるわけではない）。以下「24行」はすべてこの24評価行を指す。
 - 推論・採点: 100問評価（`work/ime-bench-100-v2-eval-report.md`）と同じ環境・スクリプト・プロンプト・貪欲法（greedy。毎回いちばん確率の高い文字を選んで続ける方式）。採点は `work/ime-eval/score.py`（仕様書第6章準拠、clean 正規化の strict、width 併記、forbidden 優先）。
 - 予測ログ: `work/ime-eval/v1_1000_preds/*.json`（24行×1,000問、Flick 150問は `clean_input` 予測150件を併収録）
-- 集計: `work/ime-eval/summary_v1_1000.json`／`work/ime-bench-v1-eval-results.csv`（24行の横長表）／`work/ime-bench-v1-eval-breakdowns.csv`（2,496行の層別縦長表）
+- 集計: `work/ime-eval/summary_v1_1000.json`／`work/ime-bench-v1-eval-results.csv`（24行の横長表）／`work/ime-bench-v1-eval-breakdowns.csv`（2,304行の層別縦長表）
 
 ---
 
@@ -24,7 +25,6 @@
 - 通常入力850問（Clean Track）: 誤タップのない正しい読みを、正しい漢字かな表記に変換できるかを見る問題。`track: clean`。
 - 誤タップあり150問（Flick Typo Track）: フリック入力の誤タップが混じった読みを扱う問題。`track: flick_typo`。
   - 誤タップを直す問題（`flick_repair`）: 150問。誤った読み（`input`）を元の正しい読み（`clean_input`）に戻し、変換できるかを見る。
-- dev / test（split）: 問題の分かれ方。`dev` は開発・調整用の600問、`test` は評価用の400問。
 - End-to-End: タイポ補正とかな漢字変換をまとめて1回で行う方式。
 - Converter-only: タイポ補正をかけず、変換器だけを通す方式。
 - strict Acc@1: 出力の前後の空白と改行だけを整えてから、正解（`expected`）または許容表記（`acceptable`）と完全に一致したかを数えた正解率。主指標。
@@ -48,7 +48,6 @@
 - 上位グループ（80%以上）が13行: 1位 `ZeroCon Standard v4.5 Q8 (参考)` 83.06%、2位 `sweet-zenz-v1.2-small` 82.71%、3位 `zenz-v3.1-small` 82.35%、4位 `ZeroCon Standard v4.2b Q8` 82.35%、5位 `zenz-v3.2-small` 82.24% … 12位 `kanakanji-edge-33m` 80.82%、13位 `zenz-v3.5-xsmall` 80.24%。
 - 目標水準との比較: 「上位モデル 80〜85%」の目標はおおむね達成（上位13行が 80.24〜83.06%）。一方、「中堅 `zenz-v3.2` 70〜75%前後」の目標に対しては、`zenz-v3.2-small` 82.24%／`zenz-v3.2-xsmall` 78.82% と、目標帯上限 75% を small +7.24pt・xsmall +3.82pt 上回る。1,000問全体では zenz-v3.2 は上位グループに入る。
 - MinCER（Clean 850問）: 平均 3.52%、範囲 2.83%〜4.92%。strict Acc@1 と強い負相関（Pearson −0.83／Spearman −0.88）で整合的（最高 Acc の `ZeroCon Standard v4.5 Q8 (参考)` が MinCER 2.85%、最低 Acc の `jinen-v2-xsmall` が 4.54%）。
-- dev / test の一貫性: 24行平均で dev 79.75% / test 79.20%（dev − test = +0.55pt）。24行すべてで dev・test 差は ±4.90pt 以内（最大差は jinen-v2-small の 4.90pt、ついで jinen-v2-xsmall の 3.82pt）。
 - width正規化の影響: strict と width の差は平均 +0.38pt、最大 +1.65pt（全角数字の半角写像のみで救われる問題が少数）。strict を主指標とする。
 
 ### 1.2 Flick Typo Track 150問
@@ -90,32 +89,32 @@
 
 `strict Acc@1` 降順。`width` は全角1〜5等を半角写像した正規化、`forbidden` は禁止語に該当した率。`参考:100問v2` は100問サンプル v2 評価の Clean 70問 Acc@1（`work/ime-eval/summary_v2_comparison.json` の `clean_v2`、同一モデルのみ）で、本表の他の百分率と同じく小数第3位を四捨五入して小数第2位で表示する。CI は strict Acc@1 の95%ブートストラップ区間。
 
-| 順位 | モデル | サイズ／量子化 | Acc@1 strict | width | MinCER | corpus CER | forbidden | dev | test | 95%CI | 参考:100問v2 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| 1 | ZeroCon Standard v4.5 Q8 (参考) | 90.5M / Q8_0 GGUF (99.0MB) | 83.06 | 83.06 | 2.85 | 3.00 | 1.76 | 82.94 | 83.24 | 80.47–85.53 | 75.71 |
-| 2 | sweet-zenz-v1.2-small | 90.5M / FP32 safetensors | 82.71 | 83.06 | 2.83 | 2.92 | 1.88 | 82.75 | 82.65 | 80.12–85.18 | 85.71 |
-| 3 | zenz-v3.1-small | 90.5M / FP32 safetensors | 82.35 | 83.06 | 2.94 | 3.04 | 2.00 | 82.16 | 82.65 | 79.76–84.94 | 72.86 |
-| 4 | ZeroCon Standard v4.2b Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 82.35 | 82.35 | 3.17 | 3.08 | 1.88 | 82.55 | 82.06 | 79.76–84.82 | 77.14 |
-| 5 | zenz-v3.2-small | 90.5M / FP32 safetensors | 82.24 | 82.24 | 2.97 | 3.03 | 1.76 | 82.94 | 81.18 | 79.65–84.71 | 75.71 |
-| 6 | zenz-v2.5-small | 90.5M / FP32 safetensors | 82.12 | 82.94 | 3.04 | 2.91 | 1.88 | 82.94 | 80.88 | 79.53–84.59 | 80.00 |
-| 7 | ZeroCon Standard v4.2b IQ4_emb8 | 90.5M / IQ4_NL/emb8 Q8 GGUF (56.5MB) | 81.76 | 81.76 | 3.11 | 3.10 | 1.65 | 82.16 | 81.18 | 79.18–84.35 | 77.14 |
-| 8 | mitsume-v1-nano | 9.95M / F16 (safetensors bundle) | 81.41 | 81.41 | 3.50 | 3.40 | 2.00 | 81.57 | 81.18 | 78.82–83.88 | 85.71 |
-| 9 | mitsume-v1-xsmall | 27.6M / F16 (safetensors bundle) | 81.29 | 81.53 | 3.20 | 3.20 | 2.24 | 81.37 | 81.18 | 78.59–83.88 | 81.43 |
-| 10 | nagamochi-v1 (stage2) | 99.6M / Q5_K_M GGUF | 81.18 | 81.53 | 3.10 | 3.20 | 1.65 | 80.98 | 81.47 | 78.47–83.76 | 78.57 |
-| 11 | mitsume-v1-small | 47.7M / F16 (safetensors bundle) | 81.06 | 81.41 | 3.10 | 3.26 | 2.00 | 81.96 | 79.71 | 78.35–83.65 | 84.29 |
-| 12 | kanakanji-edge-33m | 33.5M / F16 GGUF | 80.82 | 81.53 | 3.07 | 3.15 | 2.12 | 80.59 | 81.18 | 78.12–83.41 | 80.00 |
-| 13 | zenz-v3.5-xsmall | 31.2M / BF16 safetensors (FP32でCPU推論) | 80.24 | 80.24 | 3.55 | 3.37 | 2.00 | 80.00 | 80.59 | 77.53–82.94 | — |
-| 14 | sweet-zenz-v1.2-xsmall | 22.5M / FP32 safetensors | 79.65 | 79.76 | 3.37 | 3.32 | 1.88 | 79.80 | 79.41 | 76.94–82.24 | 78.57 |
-| 15 | zenz-v3.2-xsmall | 22.5M / FP32 safetensors | 78.82 | 78.82 | 4.92 | 3.99 | 2.00 | 78.63 | 79.12 | 76.00–81.53 | 75.71 |
-| 16 | zenz-v3.1-xsmall | 22.5M / FP32 safetensors | 78.47 | 78.94 | 3.58 | 3.53 | 2.12 | 78.43 | 78.53 | 75.65–81.18 | 71.43 |
-| 17 | ZeroCon Nano v4.2b Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 78.47 | 78.59 | 3.78 | 3.72 | 2.00 | 78.24 | 78.82 | 75.65–81.18 | 75.71 |
-| 18 | zenz-v2.5-xsmall | 22.5M / FP32 safetensors | 77.18 | 77.76 | 4.06 | 3.79 | 2.24 | 76.86 | 77.65 | 74.35–80.00 | 72.86 |
-| 19 | ZeroCon Nano v4.5 Q8 (参考) | 26.7M / Q8_0 GGUF (25.8MB) | 77.18 | 77.18 | 3.90 | 3.87 | 2.35 | 76.67 | 77.94 | 74.24–80.00 | 71.43 |
-| 20 | shuntelligence-M5 (Converter-only) | 15.8M / M5 19.7MB bin | 76.12 | 76.71 | 3.68 | 3.69 | 2.00 | 76.08 | 76.18 | 73.18–78.94 | 84.29 |
-| 21 | shuntelligence-M5 (End-to-End) | 15.8M / M5 19.7MB bin | 76.00 | 76.47 | 3.73 | 3.69 | 2.00 | 75.88 | 76.18 | 73.06–78.82 | 81.43 |
-| 22 | ZeroCon Nano v4.2b IQ4_emb8 | 26.7M / IQ4_NL/emb8 Q8 GGUF (16.3MB) | 75.29 | 75.41 | 4.27 | 4.17 | 2.12 | 76.08 | 74.12 | 72.24–78.12 | 67.14 |
-| 23 | jinen-v2-small | 109.5M / Q8_0 GGUF | 75.29 | 76.94 | 4.22 | 4.26 | 1.65 | 77.25 | 72.35 | 72.35–78.12 | 75.71 |
-| 24 | jinen-v2-xsmall | 35.7M / Q8_0 GGUF | 73.76 | 75.29 | 4.54 | 4.48 | 2.35 | 75.29 | 71.47 | 70.71–76.71 | 67.14 |
+| 順位 | モデル | サイズ／量子化 | Acc@1 strict | width | MinCER | corpus CER | forbidden | 95%CI | 参考:100問v2 |
+|---:|---|---|---:|---:|---:|---:|---:|---|---:|
+| 1 | ZeroCon Standard v4.5 Q8 (参考) | 90.5M / Q8_0 GGUF (99.0MB) | 83.06 | 83.06 | 2.85 | 3.00 | 1.76 | 80.47–85.53 | 75.71 |
+| 2 | sweet-zenz-v1.2-small | 90.5M / FP32 safetensors | 82.71 | 83.06 | 2.83 | 2.92 | 1.88 | 80.12–85.18 | 85.71 |
+| 3 | zenz-v3.1-small | 90.5M / FP32 safetensors | 82.35 | 83.06 | 2.94 | 3.04 | 2.00 | 79.76–84.94 | 72.86 |
+| 4 | ZeroCon Standard v4.2b Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 82.35 | 82.35 | 3.17 | 3.08 | 1.88 | 79.76–84.82 | 77.14 |
+| 5 | zenz-v3.2-small | 90.5M / FP32 safetensors | 82.24 | 82.24 | 2.97 | 3.03 | 1.76 | 79.65–84.71 | 75.71 |
+| 6 | zenz-v2.5-small | 90.5M / FP32 safetensors | 82.12 | 82.94 | 3.04 | 2.91 | 1.88 | 79.53–84.59 | 80.00 |
+| 7 | ZeroCon Standard v4.2b IQ4_emb8 | 90.5M / IQ4_NL/emb8 Q8 GGUF (56.5MB) | 81.76 | 81.76 | 3.11 | 3.10 | 1.65 | 79.18–84.35 | 77.14 |
+| 8 | mitsume-v1-nano | 9.95M / F16 (safetensors bundle) | 81.41 | 81.41 | 3.50 | 3.40 | 2.00 | 78.82–83.88 | 85.71 |
+| 9 | mitsume-v1-xsmall | 27.6M / F16 (safetensors bundle) | 81.29 | 81.53 | 3.20 | 3.20 | 2.24 | 78.59–83.88 | 81.43 |
+| 10 | nagamochi-v1 (stage2) | 99.6M / Q5_K_M GGUF | 81.18 | 81.53 | 3.10 | 3.20 | 1.65 | 78.47–83.76 | 78.57 |
+| 11 | mitsume-v1-small | 47.7M / F16 (safetensors bundle) | 81.06 | 81.41 | 3.10 | 3.26 | 2.00 | 78.35–83.65 | 84.29 |
+| 12 | kanakanji-edge-33m | 33.5M / F16 GGUF | 80.82 | 81.53 | 3.07 | 3.15 | 2.12 | 78.12–83.41 | 80.00 |
+| 13 | zenz-v3.5-xsmall | 31.2M / BF16 safetensors (FP32でCPU推論) | 80.24 | 80.24 | 3.55 | 3.37 | 2.00 | 77.53–82.94 | — |
+| 14 | sweet-zenz-v1.2-xsmall | 22.5M / FP32 safetensors | 79.65 | 79.76 | 3.37 | 3.32 | 1.88 | 76.94–82.24 | 78.57 |
+| 15 | zenz-v3.2-xsmall | 22.5M / FP32 safetensors | 78.82 | 78.82 | 4.92 | 3.99 | 2.00 | 76.00–81.53 | 75.71 |
+| 16 | zenz-v3.1-xsmall | 22.5M / FP32 safetensors | 78.47 | 78.94 | 3.58 | 3.53 | 2.12 | 75.65–81.18 | 71.43 |
+| 17 | ZeroCon Nano v4.2b Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 78.47 | 78.59 | 3.78 | 3.72 | 2.00 | 75.65–81.18 | 75.71 |
+| 18 | zenz-v2.5-xsmall | 22.5M / FP32 safetensors | 77.18 | 77.76 | 4.06 | 3.79 | 2.24 | 74.35–80.00 | 72.86 |
+| 19 | ZeroCon Nano v4.5 Q8 (参考) | 26.7M / Q8_0 GGUF (25.8MB) | 77.18 | 77.18 | 3.90 | 3.87 | 2.35 | 74.24–80.00 | 71.43 |
+| 20 | shuntelligence-M5 (Converter-only) | 15.8M / M5 19.7MB bin | 76.12 | 76.71 | 3.68 | 3.69 | 2.00 | 73.18–78.94 | 84.29 |
+| 21 | shuntelligence-M5 (End-to-End) | 15.8M / M5 19.7MB bin | 76.00 | 76.47 | 3.73 | 3.69 | 2.00 | 73.06–78.82 | 81.43 |
+| 22 | ZeroCon Nano v4.2b IQ4_emb8 | 26.7M / IQ4_NL/emb8 Q8 GGUF (16.3MB) | 75.29 | 75.41 | 4.27 | 4.17 | 2.12 | 72.24–78.12 | 67.14 |
+| 23 | jinen-v2-small | 109.5M / Q8_0 GGUF | 75.29 | 76.94 | 4.22 | 4.26 | 1.65 | 72.35–78.12 | 75.71 |
+| 24 | jinen-v2-xsmall | 35.7M / Q8_0 GGUF | 73.76 | 75.29 | 4.54 | 4.48 | 2.35 | 70.71–76.71 | 67.14 |
 
 - 24行平均 79.53%、中央値 80.53%、SD 2.73pt、範囲 73.76〜83.06%。CI 半幅は約 ±2.53〜3.00pt。
 - `ZeroCon Standard v4.5 Q8 (参考)` と `ZeroCon Nano v4.5 Q8 (参考)` は参考行。v4.2b までを含む主対象22行では `sweet-zenz-v1.2-small` 82.71% が最上位。
@@ -270,14 +269,10 @@
 - タイポ補正レイヤーを持たない21行（`shuntelligence-M5` の Converter-only／End-to-End 2行を除く）は、誤り型によらず input が平均 0.00〜15.91%（`modifier_omission_small` 15.91%・`modifier_omission_dakuten` 4.11% がやや高め。n=2 の `deletion` は 6.82%）で、`clean_input` は 50.00〜100.00%（`prolonged` 86.87%、`modifier_omission_dakuten` 90.26%、`modifier_mismatch` 88.43%、`transposition` 91.67% が難しめ）。
 - `shuntelligence-M5 (End-to-End)` は `modifier_omission_small` 91.67%・`modifier_mismatch` 72.73%・`modifier_omission_dakuten` 71.43% は補正しやすい一方、`same_key_direction` 31.03%・`adjacent_key_tap` 23.53%・`two_errors` 0.00% が苦手。
 
-split別・共通読み（`observed_is_common_reading`）別
+共通読み（`observed_is_common_reading`）別
 
 | 指標 | n | 24行平均 | 最小 | 最大 |
 |---|---:|---:|---:|---:|
-| repair input dev | 90 | 4.17 | 0.00 | 50.00 |
-| repair input test | 60 | 3.82 | 0.00 | 46.67 |
-| repair clean_input dev | 90 | 90.74 | 85.56 | 94.44 |
-| repair clean_input test | 60 | 93.61 | 88.33 | 95.00 |
 | repair input common=true | 27 | 0.62 | 0.00 | 14.81 |
 | repair input common=false | 123 | 4.78 | 0.81 | 56.10 |
 | repair clean_input common=true | 27 | 91.98 | 85.19 | 96.30 |
@@ -350,10 +345,10 @@ split別・共通読み（`observed_is_common_reading`）別
 
 - 上位グループ: ZeroCon Standard v4.2b Q8 82.35%・sweet-zenz-v1.2-small 82.71%・zenz-v3.1-small 82.35%・zenz-v3.2-small 82.24%・zenz-v2.5-small 82.12%・ZeroCon Standard v4.2b IQ4 81.76%。上位は 80%台前半に密集し、24行全体の SD は 2.73pt と小さい。
 - xsmall と small の差: zenz-v3.2 は small 82.24% / xsmall 78.82%（+3.41pt）、sweet-zenz は 82.71% / 79.65%（+3.06pt）、zenz-v3.1 は 82.35% / 78.47%（+3.88pt）。mitsume は nano 81.41% ≒ xsmall 81.29% ≒ small 81.06%、jinen-v2 は small 75.29% / xsmall 73.76%（+1.53pt）。パラメータ差の効果はモデル系列によって異なる。
-- zenz-v3.5-xsmall（新規追加・31.2M）: Clean 850問 strict Acc@1 は 80.24%（682/850、24行中13位）。同じ xsmall クラスの `zenz-v3.2-xsmall` 78.82% を +1.41pt 上回り、約3.5倍のサイズの `zenz-v3.2-small` 82.24% に 2.00pt 差まで迫る。dev 80.00% / test 80.59%、MinCER 3.55%、95%CI 77.53–82.94%。flick_repair の clean_input 基準 92.67%（139/150）。
+- zenz-v3.5-xsmall（新規追加・31.2M）: Clean 850問 strict Acc@1 は 80.24%（682/850、24行中13位）。同じ xsmall クラスの `zenz-v3.2-xsmall` 78.82% を +1.41pt 上回り、約3.5倍のサイズの `zenz-v3.2-small` 82.24% に 2.00pt 差まで迫る。MinCER 3.55%、95%CI 77.53–82.94%。flick_repair の clean_input 基準 92.67%（139/150）。
 - ZeroCon の量子化差: Standard v4.2b は Q8 82.35% / IQ4 81.76%（−0.59pt）と小さいが、Nano は Q8 78.47% / IQ4 75.29%（−3.18pt）。小さいモデルほど低ビット量子化の影響が大きい。
 - shuntelligence-M5: Converter-only は Clean 76.12%（今回の24行中20位）だが、タイポ補正 ON で Flick repair input が 0.67%→48.67% に跳ね上がる。Clean は Converter-only 76.12%（647問正解）・E2E 76.00%（646問正解）で、Clean でも12問で出力が変わるが、正解数はほぼ同じ（差 1問）。
-- jinen-v2 は Clean 75.29%（small）/73.76%（xsmall）で最下位群。dev 77.25% vs test 72.35% と split 差が最も大きい。
+- jinen-v2 は Clean 75.29%（small）/73.76%（xsmall）で最下位群。
 
 ### 5.4 width・forbidden・指標の注意
 
@@ -379,11 +374,11 @@ split別・共通読み（`observed_is_common_reading`）別
 
 ## 6. 成果物一覧
 
-- `work/ime-bench-v1-1000.jsonl`（本番1,000問、SHA-256 `3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7`、831,056 bytes）
+- `work/ime-bench-v1-1000.jsonl`（本番1,000問、SHA-256 `aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4`、814,656 bytes）
 - `work/ime-bench-v1-clean-850.jsonl` / `work/ime-bench-v1-flick-150.jsonl` / `work/ime-bench-v1-manifest.json` / `work/ime-bench-v1-validation-report.md` / `work/ime-bench-v1-spec.md`
 - 本レポート: `work/ime-bench-v1-eval-report.md`
 - 主要結果CSV（24行）: `work/ime-bench-v1-eval-results.csv`
-- 層別CSV（2,496行）: `work/ime-bench-v1-eval-breakdowns.csv`
+- 層別CSV（2,304行）: `work/ime-bench-v1-eval-breakdowns.csv`
 - サマリーJSON: `work/ime-eval/summary_v1_1000.json`
 - 予測ログ: `work/ime-eval/v1_1000_preds/*.json`（24行）
 - スクリプト: `work/ime-eval/build_results_v1_1000.py`, `work/ime-eval/make_v1_report.py`, `work/ime-eval/run_chunks.sh`

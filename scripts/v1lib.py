@@ -127,7 +127,7 @@ def build_flick(item, rid, created="2026-12-19"):
     left = item["left"] if ctx in ("left", "both") else ""
     right = item["right"] if ctx == "both" else ""
     base = {
-        "bench_version": "1.0", "id": rid, "split": "test", "track": "flick_typo",
+        "bench_version": "1.0", "id": rid, "track": "flick_typo",
         "stratum": "flick_repair",
         "category": item["cat"], "input_mode": "flick_kana", "context_type": ctx,
         "left_context": left, "right_context": right,
@@ -237,7 +237,7 @@ def build_flick(item, rid, created="2026-12-19"):
 
 def build_clean(item, rid, created="2026-12-19"):
     return {
-        "bench_version": "1.0", "id": rid, "split": "test", "track": "clean",
+        "bench_version": "1.0", "id": rid, "track": "clean",
         "stratum": item["stratum"], "category": item["cat"], "input_mode": "kana",
         "context_type": item["ctx"], "left_context": item["left"], "right_context": item["right"],
         "input": to_katakana(item["inp"]), "expected": item["exp"], "acceptable": item["acc"], "forbidden": item["forb"],
@@ -246,54 +246,6 @@ def build_clean(item, rid, created="2026-12-19"):
         "provenance": {"method": "human_written", "created_at": created},
         "annotation": {"reading_check": "human+script", "review_count": 1},
     }
-
-# ---------- 分割（層化・決定論的） ----------
-def assign_splits(records):
-    SALT = "ime-bench-v1-20261219-audit-fix"
-    groups = defaultdict(list)
-    for r in records:
-        if r["track"] == "clean":
-            key = ("clean", r["stratum"], r["difficulty"])
-        else:
-            key = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"])
-        groups[key].append(r)
-    target = {"clean": 510, "flick": 90}
-    by_track = defaultdict(list)
-    for key in groups:
-        by_track[key[0]].extend(groups[key])
-    for track, total in target.items():
-        items = sorted(by_track[track], key=lambda r: hashlib.sha256((r["id"] + SALT).encode()).hexdigest())
-        want = {r["id"]: False for r in items}
-        items_by_group = defaultdict(list)
-        for r in items:
-            if r["track"] == "clean":
-                k = ("clean", r["stratum"], r["difficulty"])
-            else:
-                k = ("flick", r["stratum"], r["difficulty"], r["typo"]["error_type"])
-            items_by_group[k].append(r)  # hash order
-        base_sum = 0
-        rema = []
-        for k, g in items_by_group.items():
-            n = len(g); exact = n * 0.6
-            base = int(exact)
-            base_sum += base
-            rema.append((exact - base, k, g))
-            for i, r in enumerate(g):
-                want[r["id"]] = (i < base)
-        rem = total - base_sum
-        rema.sort(key=lambda x: (-x[0], x[1]))
-        pi = 0
-        while rem > 0:
-            _, k, g = rema[pi % len(rema)]
-            idx = sum(1 for r in g if want[r["id"]])
-            if idx < len(g):
-                want[g[idx]["id"]] = True
-                rem -= 1
-            pi += 1
-            if pi > 10000:
-                break
-        for r in by_track[track]:
-            r["split"] = "dev" if want[r["id"]] else "test"
 
 # ---------- 検証 ----------
 def is_kana_only(s):
@@ -368,7 +320,7 @@ def validate_common(records):
     for k, v in dup_exp.items():
         if v > 1:
             errs.append(("dataset", "duplicate expected", k, v))
-    req = ["bench_version", "id", "split", "track", "stratum", "category", "input_mode", "context_type",
+    req = ["bench_version", "id", "track", "stratum", "category", "input_mode", "context_type",
            "left_context", "right_context", "input", "expected", "acceptable", "forbidden", "tags",
            "expected_action", "unit", "difficulty", "requires_addon_dict", "source", "license",
            "provenance", "annotation"]
@@ -381,8 +333,8 @@ def validate_common(records):
             for f in ("clean_input", "typo"):
                 if f not in r:
                     errs.append((rid, "missing flick field", f))
-        if r["split"] not in ("dev", "test", "sample"):
-            errs.append((rid, "bad split", r["split"]))
+        if "split" in r:
+            errs.append((rid, "unexpected field split"))
         if r["difficulty"] not in (1, 2, 3):
             errs.append((rid, "bad difficulty"))
         if r["unit"] not in ("bunsetsu", "clause", "sentence", "paragraph"):

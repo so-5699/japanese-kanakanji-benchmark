@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """データセットと予測ログの検証テスト。
 
-- データファイルのハッシュ・件数・split 分割・自動検証（validate_dataset）
+- データファイルのハッシュ・件数・分割なし（split フィールドなし）・自動検証（validate_dataset）
 - 予測ログ 24 行ぶんの件数
 - score.judge による再採点結果が同梱の評価 CSV と一致すること
 
@@ -37,32 +37,37 @@ class TestDataset(unittest.TestCase):
         errors, _notes = validate_dataset.validate(DATA_DIR)
         self.assertEqual(errors, [])
 
-    def test_counts_and_split(self):
+    def test_counts_no_split(self):
         rows = load_jsonl("ime-bench-v1-1000.jsonl")
         self.assertEqual(len(rows), 1000)
-        self.assertEqual(sum(r["split"] == "dev" for r in rows), 600)
-        self.assertEqual(sum(r["split"] == "test" for r in rows), 400)
         self.assertEqual(sum(r["track"] == "clean" for r in rows), 850)
         self.assertEqual(sum(r["track"] == "flick_typo" for r in rows), 150)
         self.assertEqual(sum(r["stratum"] == "flick_repair" for r in rows), 150)
         self.assertEqual({r["stratum"] for r in rows if r["track"] == "flick_typo"}, {"flick_repair"})
         self.assertTrue(all(r["expected_action"] == "repair" for r in rows if r["track"] == "flick_typo"))
-        dev = load_jsonl("ime-bench-v1-dev.jsonl")
-        test = load_jsonl("ime-bench-v1-test.jsonl")
-        self.assertEqual(len(dev), 600)
-        self.assertEqual(len(test), 400)
-        self.assertEqual([r["id"] for r in dev], [r["id"] for r in rows if r["split"] == "dev"])
-        self.assertEqual([r["id"] for r in test], [r["id"] for r in rows if r["split"] == "test"])
-        self.assertEqual({r["id"] for r in dev} | {r["id"] for r in test}, {r["id"] for r in rows})
+        # 分割なし仕様: 全レコードが split フィールドを持たない
+        self.assertTrue(all("split" not in r for r in rows))
+        clean = load_jsonl("ime-bench-v1-clean-850.jsonl")
+        flick = load_jsonl("ime-bench-v1-flick-150.jsonl")
+        self.assertEqual(len(clean), 850)
+        self.assertEqual(len(flick), 150)
+        self.assertEqual([r["id"] for r in clean], [r["id"] for r in rows if r["track"] == "clean"])
+        self.assertEqual([r["id"] for r in flick], [r["id"] for r in rows if r["track"] == "flick_typo"])
+        self.assertFalse(os.path.exists(os.path.join(DATA_DIR, "ime-bench-v1-dev.jsonl")))
+        self.assertFalse(os.path.exists(os.path.join(DATA_DIR, "ime-bench-v1-test.jsonl")))
 
     def test_frozen_1000_hash(self):
         import hashlib
 
-        path = os.path.join(DATA_DIR, "ime-bench-v1-1000.jsonl")
-        data = open(path, "rb").read()
-        self.assertEqual(len(data), 831056)
-        self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "3c1591a3e981bd4fc97bdfc28a42f9fc4542364f7765c535c1941854e5451bf7")
+        expected = {
+            "ime-bench-v1-1000.jsonl": (814656, "aeda565b7c6eada3a6cfd53ac8bded28ea50fff4a0f76add7ab1e61e1c54a2f4"),
+            "ime-bench-v1-clean-850.jsonl": (646596, "e9a1fb335e1fa39976ea7c8f18521f15de2a2ce3b1f0c381d143784afb497ab6"),
+            "ime-bench-v1-flick-150.jsonl": (168060, "45695f3d18324445d984e569e7e760502d9caaf2468c4b16c9917eda9b30feef"),
+        }
+        for name, (size, sha) in expected.items():
+            data = open(os.path.join(DATA_DIR, name), "rb").read()
+            self.assertEqual(len(data), size, name)
+            self.assertEqual(hashlib.sha256(data).hexdigest(), sha, name)
 
 
 class TestPredictions(unittest.TestCase):
@@ -86,13 +91,22 @@ class TestPredictions(unittest.TestCase):
 
         csv_path = os.path.join(DOCS_DIR, "ime-bench-v1-eval-results.csv")
         with open(csv_path, encoding="utf-8-sig") as f:
-            rows_csv = list(csv.DictReader(f))
+            reader = csv.DictReader(f)
+            fieldnames = reader.fieldnames
+            rows_csv = list(reader)
         target = next(r for r in rows_csv if r["model"] == "mitsume-v1-small")
         self.assertEqual(len(rows_csv), 24)
         self.assertAlmostEqual(acc, float(target["clean_acc_strict"]), places=4)
         self.assertEqual(int(target["clean_n"]), 850)
-        self.assertEqual(int(target["clean_dev_n"]), 510)
-        self.assertEqual(int(target["clean_test_n"]), 340)
+        # 分割なし仕様: dev / test 別の列が残っていない
+        self.assertFalse(any("dev" in c or "test" in c for c in fieldnames), fieldnames)
+
+        bd_path = os.path.join(DOCS_DIR, "ime-bench-v1-eval-breakdowns.csv")
+        with open(bd_path, encoding="utf-8-sig") as f:
+            bd_rows = list(csv.DictReader(f))
+        groups = {r["group"] for r in bd_rows}
+        self.assertFalse(any("split" in g for g in groups), groups)
+        self.assertEqual(len(bd_rows), 2304)
 
 
 if __name__ == "__main__":
