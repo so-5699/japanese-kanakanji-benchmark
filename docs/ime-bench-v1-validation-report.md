@@ -7,7 +7,7 @@
 - 対象: `data/ime-bench-v1-1000.jsonl`（1,000行）
 - 仕様: `docs/ime-bench-v1-spec.md`
 
-改訂（2026-12-21）: 旧150問を廃止して新規150問（c-0851〜c-1000）を追加し、通常入力1,000問一本へ整理した。さらに同日、全1,000問について表記揺れ許容（`acceptable`）の見直しと文脈の自然化修正（20問）を行い、該当20問を全23評価行で再推論した。続いて同日、c-0857 の文脈・入力・正解を自然な文脈へ修正し（あわせて c-0717 の重複表現を修正）、該当2問を全23評価行で再推論した。新規150問は既存850問と同じ層・カテゴリ・文脈の比率に合わせつつ、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス/口語/固有表現を中心に難しめ（d1 7 / d2 58 / d3 85）で作問した。あわせて名称を「日本語かな漢字変換ベンチマーク」／`japanese-kanakanji-benchmark` に統一した。現在の本体ハッシュは 799,297 bytes / SHA-256 `5d5a2506f05e3e78322f2e7e770692c059e9af7d9b0169fe66a518fb241938cf`、先頭850行は 666,632 bytes / SHA-256 `9e9ab2a8e8d916f5846a16959f2f28a0f4dad5af600a135814b33974c9e91cf5` である。
+改訂（2026-12-21）: 旧150問を廃止して新規150問（c-0851〜c-1000）を追加し、通常入力1,000問一本へ整理した。さらに同日、全1,000問について表記揺れ許容（`acceptable`）の見直しと文脈の自然化修正（20問）、c-0857・c-0717 の修正を行い、該当問を全23評価行で再推論した。続いて同日、全23モデルで全員正解（23/23）だった222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）へ入れ替え、該当222問を全23評価行で再推論した。これにより上位モデル `zenz-v3.2-small` の strict Acc@1 は 91.80% から 80.30% へ下がり、23行平均は 88.74% から 75.21%、全23行が正解した問題は 627問 から 432問 になった（層・カテゴリ構成と総数1,000問は不変）。新規150問は既存850問と同じ層・カテゴリ・文脈の比率に合わせつつ、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス/口語/固有表現を中心に難しめで作問した。あわせて名称を「日本語かな漢字変換ベンチマーク」／`japanese-kanakanji-benchmark` に統一した。現在の本体ハッシュは 805,618 bytes / SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`、先頭850行は 672,699 bytes / SHA-256 `0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576` である。
 
 ## 0. 公開位置づけ・ライセンス・出典境界
 
@@ -20,7 +20,7 @@
 | 検証項目 | 結果 |
 |---|---|
 | 総数・行数 | 1,000問（通常入力のみ）— 一致（分割なしの1本） |
-| 先頭850行（c-0001〜c-0850）のハッシュ | 666,632 bytes / SHA-256 `9e9ab2a8e8d916f5846a16959f2f28a0f4dad5af600a135814b33974c9e91cf5`（2026-12-21 監査・c-0717 修正後） |
+| 先頭850行（c-0001〜c-0850）のハッシュ | 672,699 bytes / SHA-256 `0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576`（2026-12-21 難易度調整後） |
 | レコード内 `split` フィールド | 0件 |
 | スキーマ・必須フィールド・enum・文脈長・禁止語・許容解の自動検証 | エラー 0件 |
 | 読み対応（`input` ↔ `expected`・`acceptable`、SudachiPy 全1,000問） | 不一致 0件 |
@@ -28,11 +28,11 @@
 | `expected` / `acceptable` / `forbidden` の整合 | 違反 0件 |
 | `long_context` 200問の文脈長 60〜150文字・`unit` / `category` 整合 | 違反 0件（60〜107文字） |
 | 1,000問内の重複（入力文字列・正解文字列・入力＋文脈） | 0件 |
-| `double-homophone`（1文・近接文脈内の同音異義語の書き分け） | 28問 |
-| `acceptable` 付与 | 付与 457問／空 543問（最大8件） |
-| 文脈長 | 左 最大60文字（上限64）／右 最大16文字（上限32） |
+| `double-homophone`（1文・近接文脈内の同音異義語の書き分け） | 48問 |
+| `acceptable` 付与 | 付与 408問／空 592問 |
+| 文脈長 | 左 最大60文字（上限64）／右 最大19文字（上限32） |
 | 外部データとの重複（新規150問） | 完全一致 0件・12-gram 0件 |
-| 外部データとの重複（全1,000問） | 完全一致: full 5問・target 10問・input 4問／12-gram: surface 36問・reading 14問（すべて定型句・一般表現の重なり） |
+| 外部データとの重複（全1,000問） | 完全一致: full 4問・target 9問・input 4問／12-gram: surface 38問・reading 10問（すべて定型句・一般表現の重なり） |
 
 ## 2. 件数一致
 
@@ -54,63 +54,83 @@
 
 | stratum | 問数 | d1 | d2 | d3 | none | left | both |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `smartphone_short` | 200 | 37 | 105 | 58 | 93 | 79 | 28 |
-| `spoken` | 100 | 13 | 58 | 29 | 42 | 44 | 14 |
-| `business` | 100 | 13 | 58 | 29 | 42 | 44 | 14 |
-| `tech_web` | 100 | 11 | 60 | 29 | 42 | 43 | 15 |
-| `proper_noun` | 100 | 11 | 55 | 34 | 47 | 45 | 8 |
-| `numeric_units` | 100 | 13 | 58 | 29 | 47 | 46 | 7 |
-| `orthography` | 100 | 18 | 55 | 27 | 46 | 43 | 11 |
-| `long_context` | 200 | 19 | 141 | 40 | 40 | 56 | 104 |
-| 合計 | 1000 | 135 | 590 | 275 | 399 | 400 | 201 |
+| `smartphone_short` | 200 | 37 | 100 | 63 | 93 | 79 | 28 |
+| `spoken` | 100 | 13 | 59 | 28 | 45 | 41 | 14 |
+| `business` | 100 | 13 | 61 | 26 | 42 | 44 | 14 |
+| `tech_web` | 100 | 11 | 65 | 24 | 43 | 42 | 15 |
+| `proper_noun` | 100 | 11 | 63 | 26 | 47 | 45 | 8 |
+| `numeric_units` | 100 | 13 | 60 | 27 | 47 | 46 | 7 |
+| `orthography` | 100 | 18 | 50 | 32 | 47 | 42 | 11 |
+| `long_context` | 200 | 19 | 140 | 41 | 53 | 46 | 101 |
+| 合計 | 1000 | 135 | 598 | 267 | 417 | 385 | 198 |
 
-- 新規150問（c-0851〜c-1000）の難易度: d1 7 / d2 58 / d3 85。既存850問が約半数で全モデル正解になる天井を踏まえ、新規150問は難しめに寄せた。実測でも新規150問の23行平均（83.59%）は既存850問（89.65%）を約6pt下回る。
-- 新規150問のタグ（延べ）: homophone 57, number-notation 36, long-unit 32, functional-word 30, right-context-dependent 27, context-dependent 24, over-kanji 17, addon-dictionary 16, proper-noun 15, orthographic-variant 14, colloquial-form 13, double-homophone 8, latin-alnum 8, basic-maintenance 7, unit-symbol 6, unpredictable-name 3。
+- 新規150問（c-0851〜c-1000）の難易度: d1 7 / d2 60 / d3 83（4.7% / 40.0% / 55.3%）。実測での23行平均は新規150問 75.65%、既存850問 75.14%（新規150問が 0.52pt 高い。2026-12-21 難易度調整後の値）。
+- 新規150問のタグ（延べ）: homophone 54, number-notation 37, functional-word 33, long-unit 32, right-context-dependent 27, over-kanji 26, context-dependent 24, addon-dictionary 17, proper-noun 15, colloquial-form 12, orthographic-variant 12, double-homophone 8, latin-alnum 8, basic-maintenance 7, unit-symbol 6, unpredictable-name 3。
 
 ### 2.3 タグ件数（延べ）
 
 | tag | 件数 |
 |---|---:|
-| `homophone` | 355 |
-| `right-context-dependent` | 190 |
-| `number-notation` | 166 |
-| `long-unit` | 139 |
+| `homophone` | 328 |
+| `right-context-dependent` | 186 |
+| `number-notation` | 179 |
+| `over-kanji` | 163 |
+| `long-unit` | 157 |
+| `context-dependent` | 151 |
 | `basic-maintenance` | 135 |
-| `context-dependent` | 115 |
-| `addon-dictionary` | 106 |
-| `proper-noun` | 103 |
-| `functional-word` | 98 |
-| `orthographic-variant` | 73 |
-| `over-kanji` | 71 |
-| `latin-alnum` | 60 |
-| `colloquial-form` | 55 |
-| `unit-symbol` | 37 |
-| `double-homophone` | 28 |
+| `functional-word` | 131 |
+| `addon-dictionary` | 113 |
+| `proper-noun` | 102 |
+| `orthographic-variant` | 63 |
+| `colloquial-form` | 53 |
+| `latin-alnum` | 51 |
+| `double-homophone` | 48 |
+| `unit-symbol` | 33 |
 | `unpredictable-name` | 22 |
 | `slang-abbreviation` | 1 |
 
 ### 2.4 その他
 
-- `requires_addon_dict: true` = 106問／`false` = 894問。
-- `unit`: {"sentence": 777, "clause": 10, "bunsetsu": 99, "paragraph": 114}。
+- `requires_addon_dict: true` = 113問／`false` = 887問。
+- `unit`: {"sentence": 774, "clause": 10, "bunsetsu": 97, "paragraph": 119}。
 - 分割なし（全1,000問を1本の評価セットとして扱う）。
 
-## 3. 同音異義語の書き分け問題（`double-homophone`・28問）
+## 3. 同音異義語の書き分け問題（`double-homophone`・48問）
 
 同一文・近接文脈内に同じ読みの同音異義語が複数回登場し、書き分けが必要な問題。
 
 | id | stratum | context | input | expected |
 |---|---|---|---|---|
+| `ime-bench-v1-c-0004` | `smartphone_short` | `none` | ヨテイガイガイニハヤクオワッタノデ、イガイノヒトニレンラクスル | 予定が意外に早く終わったので、以外の人に連絡する |
+| `ime-bench-v1-c-0009` | `smartphone_short` | `none` | アタラシイセイサクヲカンガエテ、キネンドウガヲセイサクスル | 新しい政策を考えて、記念動画を制作する |
 | `ime-bench-v1-c-0010` | `smartphone_short` | `none` | アメノヒハアメヲナメナガラアルク | 雨の日は飴をなめながら歩く |
+| `ime-bench-v1-c-0011` | `smartphone_short` | `none` | コンサートノカイジョウニツイテ、カイジョウジカンヲカクニンスル | コンサートの会場に着いて、開場時間を確認する |
+| `ime-bench-v1-c-0013` | `smartphone_short` | `none` | チイキノキョウソウタイカイデ、ライバルトキョウソウスル | 地域の競走大会で、ライバルと競争する |
+| `ime-bench-v1-c-0014` | `smartphone_short` | `none` | インサツノコウセイヲオエテ、サッシノコウセイヲカクニンスル | 印刷の校正を終えて、冊子の構成を確認する |
 | `ime-bench-v1-c-0035` | `smartphone_short` | `left` | ムシガナクヨルニコドモガナク | 虫が鳴く夜に子どもが泣く |
+| `ime-bench-v1-c-0042` | `smartphone_short` | `left` | シリツノガッコウノモンダイニツイテモハナス | 市立の学校の問題についても話す |
+| `ime-bench-v1-c-0052` | `smartphone_short` | `none` | コウセイヲイソイデ、セイカクニカクニンスル | 校正を急いで、正確に確認する |
 | `ime-bench-v1-c-0057` | `smartphone_short` | `none` | カゼガツヨイヒハカゼヲヒキヤスイ | 風が強い日は風邪をひきやすい |
+| `ime-bench-v1-c-0060` | `smartphone_short` | `none` | カガクノジュギョウデ、カガクジッケンヲスル | 科学の授業で、化学実験をする |
+| `ime-bench-v1-c-0061` | `smartphone_short` | `none` | ケントウヲツケルタメニ、センパイトケントウスル | 見当をつけるために、先輩と検討する |
+| `ime-bench-v1-c-0062` | `smartphone_short` | `none` | カイギノヨウシヲヨウシニマトメル | 会議の要旨を用紙にまとめる |
+| `ime-bench-v1-c-0064` | `smartphone_short` | `none` | セイサクガイシャデ、キネンヒンヲセイサクスル | 制作会社で、記念品を製作する |
+| `ime-bench-v1-c-0068` | `smartphone_short` | `none` | ヘイコウシテススメルコウジハ、センロトヘイコウニハシル | 並行して進める工事は、線路と平行に走る |
 | `ime-bench-v1-c-0083` | `smartphone_short` | `left` | ハシノウエデハシヲオトシソウニナッタ | 橋の上で箸を落としそうになった |
-| `ime-bench-v1-c-0138` | `smartphone_short` | `none` | センパイニアッテ、ハナシガアウ | 先輩に会って、話が合う |
+| `ime-bench-v1-c-0133` | `smartphone_short` | `none` | タイショウシャトタイショウグン | 対象者と対照群 |
 | `ime-bench-v1-c-0148` | `smartphone_short` | `left` | ドアヲシメテカラ、ネクタイヲシメル | ドアを閉めてから、ネクタイを締める |
+| `ime-bench-v1-c-0283` | `business` | `none` | ショトクゼイヲオサメ、リエキヲオサメル | 所得税を納め、利益を収める |
+| `ime-bench-v1-c-0624` | `orthography` | `none` | カイギノメモヲトッテ、キネンシャシンヲトル | 会議のメモを取って、記念写真を撮る |
+| `ime-bench-v1-c-0625` | `orthography` | `none` | カイシャニツトメナガラ、シカイヲツトメル | 会社に勤めながら、司会を務める |
+| `ime-bench-v1-c-0626` | `orthography` | `none` | ジカンヲハカリ、キョリヲハカル | 時間を計り、距離を測る |
+| `ime-bench-v1-c-0627` | `orthography` | `none` | アツイコーヒーヲノミナガラ、アツイホンヲヨム | 熱いコーヒーを飲みながら、厚い本を読む |
 | `ime-bench-v1-c-0633` | `orthography` | `left` | カミヲトイテ、エノグヲトク | 髪を解いて、絵の具を溶く |
+| `ime-bench-v1-c-0637` | `orthography` | `left` | ビョウインデミテモラッテカラ、エイガヲミルヤクソクヲシタ | 病院で診てもらってから、映画を見る約束をした |
+| `ime-bench-v1-c-0640` | `orthography` | `none` | エノグヲトイテ、カードニカク | 絵の具を溶いて、カードに描く |
 | `ime-bench-v1-c-0666` | `orthography` | `none` | フクヲキテカラ、カミヲキル | 服を着てから、髪を切る |
 | `ime-bench-v1-c-0683` | `long_context` | `none` | キョウハゴゴカラビョウインデミテモラウ。オワッタラ、エイガヲミニイクコトニスル。ソノアトデユックリゴハンヲタベルツモリダ。タノシミダ。 | 今日は午後から病院で診てもらう。終わったら、映画を見に行くことにする。そのあとでゆっくりごはんを食べるつもりだ。楽しみだ。 |
 | `ime-bench-v1-c-0684` | `long_context` | `none` | ユウショクニ、サケノツマミニヤイタサケヲタベタ。アブリカタガチョウドヨクテ、トテモオイシカッタ。マタツクリタイトオモッタ。 | 夕食に、酒のつまみに焼いた鮭を食べた。あぶり方がちょうどよくて、とてもおいしかった。また作りたいと思った。 |
+| `ime-bench-v1-c-0694` | `long_context` | `none` | タナカラアメダマヲヒトツトリダシテ、コドモニアゲタ。ソトハアメガフッテイタノデ、イッショニサンポシナイコトニシタ。ヘヤデエイガヲミルコトニシタ。 | 棚から飴玉をひとつ取り出して、子どもにあげた。外は雨が降っていたので、一緒に散歩しないことにした。部屋で映画を見ることにした。 |
 | `ime-bench-v1-c-0696` | `long_context` | `left` | クスリガキクトキイテ、ハヤメニネタ。アサハスッキリオキタ。 | 薬が効くと聞いて、早めに寝た。朝はすっきり起きた。 |
 | `ime-bench-v1-c-0697` | `long_context` | `left` | リョコウサキデシャシンヲトッテカラ、ソノバデメモヲトルヨウニシテイル。ツギモコノヤリカタニスル。 | 旅行先で写真を撮ってから、その場でメモを取るようにしている。次もこのやり方にする。 |
 | `ime-bench-v1-c-0698` | `long_context` | `left` | ニカイノヘヤデ、ニカイメノセツメイヲキク。ヤットリカイデキタ。 | 二階の部屋で、二回目の説明を聞く。やっと理解できた。 |
@@ -140,7 +160,7 @@
 
 | file | lines | bytes | SHA-256 | MD5 |
 |---|---:|---:|---|---|
-| `ime-bench-v1-1000.jsonl` | 1000 | 799297 | `5d5a2506f05e3e78322f2e7e770692c059e9af7d9b0169fe66a518fb241938cf` | `158ee8bf61d181d102bdaedefd05afd3` |
+| `ime-bench-v1-1000.jsonl` | 1000 | 805618 | `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde` | `344c80c26ce8fde3e3612b096d0aa022` |
 
 ## 5. 外部コーパス・先行ベンチとの重複検査（2026-12-21 再実施）
 
@@ -162,11 +182,11 @@
 
 | 観点 | 一致した問題（ID数） |
 |---|---:|
-| 完全一致 `full` | 5 |
-| 完全一致 `target` | 10 |
+| 完全一致 `full` | 4 |
+| 完全一致 `target` | 9 |
 | 完全一致 `input` | 4 |
-| 12-gram `surface` | 36 |
-| 12-gram `reading` | 14 |
+| 12-gram `surface` | 38 |
+| 12-gram `reading` | 10 |
 
 - 一致はすべて既存850問（c-0001〜c-0850）に由来する定型句・一般表現の重なりで、文全体の流用はない。最長共通部分文字列は surface 17文字／reading 15文字。
 - 詳細な ID・一致内容は `docs/ime-bench-v1-overlap-report.json` を参照。

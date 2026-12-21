@@ -43,14 +43,15 @@ configs:
 
 スマホに載るサイズの軽量モデルを中心に 23モデル（23評価行）を実測しました。同じ環境・プロンプト・決まった手順（毎回いちばん確率の高い文字を選ぶ貪欲法）で測っています。詳しくは [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を見てください。
 
-- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 88.74%、範囲 82.60〜91.80%
-  - 最上位は `zenz-v3.2-small` 91.80%、ついで `mitsume-v1-small` 91.40%、`ZeroCon Standard v4.2b Q8` 91.40%
-  - `zenz-v3.5-xsmall` は 89.20%（892/1,000、23行中13位）で、`zenz-v3.2-small` 91.80% に 2.60pt 差、`zenz-v3.2-xsmall` 88.40% を +0.80pt 上回る
+- 通常入力1,000問の正解率（strict Acc@1）: 23行の平均 75.21%、範囲 70.00〜80.30%
+  - 最上位は `zenz-v3.2-small` 80.30%、ついで `ZeroCon Standard v4.2b Q8` 78.90%、`ZeroCon Standard v4.2b IQ4_emb8` 78.40%
+  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、23行中13位）で、`zenz-v3.2-small` 80.30% に 4.80pt 差、`zenz-v3.2-xsmall` 73.50% を +2.00pt 上回る
 - 既存850問と新規150問の比較（23行平均）
-  - 既存850問: 89.65%
-  - 新規150問: 83.59%（既存850問より 6.06pt 低い）
-  - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、難しめ（d1 7 / d2 58 / d3 85）で作問しています
-- 難しかったところ: 表記の書き分けを扱う `orthography` の23行平均が 82.96% で最も低く、次いで `smartphone_short` 84.50%、`long_context` 85.76% でした。`long_context` の中では複数文の `multi_sentence` が 79.16% です。全23行が正解した問題は 627問（62.70%）です。
+  - 既存850問: 75.14%
+  - 新規150問: 75.65%（既存850問より 0.52pt 高い）
+  - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、難しめ（d1 7 / d2 60 / d3 83）で作問しています
+- 難易度調整: 全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）へ入れ替えました。層・カテゴリ構成と総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています
+- 難しかったところ: 表記の書き分けを扱う `orthography` の23行平均が 69.87% で最も低く、次いで `smartphone_short` 70.13%、`long_context` 75.70% でした。`long_context` の中では複数文の `multi_sentence` が 69.19% です。全23行が正解した問題は 432問（43.20%）です。
 - 数字の丸め方: パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
 同梱の `scripts/build_results_v1_1000.py` を動かすと、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同じ内容の CSV を作り直せます（出力は既定で `results/`、集計 JSON は `docs/summary_v1_1000.json` と同じ内容です）。
@@ -116,7 +117,7 @@ configs:
 全1,000問が書き下ろしであることを確かめるため、2026-12-21 に、手元にあった外部データ 33ファイル（延べ 285,333件） と照合しました。照合したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字続きの並び（12-gram）が一致するかどうかです。
 
 - 新規150問（c-0851〜c-1000）の完全一致・12-gram 一致は 0件です。
-- 全1,000問では、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりだけで、既存850問に由来します。最長の共通部分は表記で18文字、読みで15文字でした。詳しい ID や中身の確認は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) にあります。
+- 全1,000問では、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりだけで、ID範囲が既存850問（c-0001〜c-0850）のものに限られます。最長の共通部分は表記で17文字、読みで15文字でした。詳しい ID や中身の確認は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) にあります。
 - 照合した33ファイルの内訳（延べ件数）: AJIMEE-Bench (JWTD_v2) 5ファイル・1,456件／ZeroConvert-IME 13ファイル・2,599件／`so-5699/japanese-flick-typo-correction-benchmark` 1ファイル・1,847件（照合時点の1,847問版）／so-5699 の既存公開データセット群 13ファイル・30,417件／Tatoeba 日本語文 1ファイル・249,014件。
 - まだ照合できていない外部データ（重要）: 次のデータは手元になく、照合できていません。
   - 日本語 Wikipedia ダンプ

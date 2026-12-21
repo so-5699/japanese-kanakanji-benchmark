@@ -60,15 +60,15 @@ class TestDataset(unittest.TestCase):
     def test_frozen_1000_hash(self):
         name = "ime-bench-v1-1000.jsonl"
         data = open(os.path.join(DATA_DIR, name), "rb").read()
-        self.assertEqual(len(data), 799297)
+        self.assertEqual(len(data), 805618)
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "5d5a2506f05e3e78322f2e7e770692c059e9af7d9b0169fe66a518fb241938cf")
-        # 先頭850問（c-0001〜c-0850）の先頭850行のハッシュ（2026-12-21 全1,000問監査・c-0717 修正後）
+                         "cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde")
+        # 先頭850問（c-0001〜c-0850）の先頭850行のハッシュ（2026-12-21 難易度調整（222問入れ替え）後）
         lines = data.splitlines(keepends=True)
         prefix = b"".join(lines[:850])
-        self.assertEqual(len(prefix), 666632)
+        self.assertEqual(len(prefix), 672699)
         self.assertEqual(hashlib.sha256(prefix).hexdigest(),
-                         "9e9ab2a8e8d916f5846a16959f2f28a0f4dad5af600a135814b33974c9e91cf5")
+                         "0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576")
 
 
 class TestPredictions(unittest.TestCase):
