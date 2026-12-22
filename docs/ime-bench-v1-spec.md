@@ -2,13 +2,13 @@
 
 - 正式名称: 日本語かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-kanakanji-benchmark`、GitHub: `so-5699/japanese-kanakanji-benchmark`、Hugging Face: `so-5699/japanese-kanakanji-benchmark`）
 - 作成日: 2026-12-19（JST）
-- 状態: v1.0 本番仕様（2026-12-21 に通常入力1,000問一本へ改訂）
+- 状態: v1.0 本番仕様（2026-12-21 に通常入力1,000問一本へ改訂、2026-12-22 に評価行を30へ追加）
 - 対象: スマートフォンで動く個人開発の軽量日本語かな漢字変換モデル（xsmall / small / nano / 33M / M5 クラス）を、短い読みと文脈から正しい日本語表記へ変換する力で評価する。PC前提の大規模モデル（medium クラス以上）は主比較から外す。
 - 関連ファイル
   - 本番1,000問: `data/ime-bench-v1-1000.jsonl`（1,000行）／`data/ime-bench-v1-manifest.json`／`docs/ime-bench-v1-validation-report.md`
   - 実測結果: `docs/ime-bench-v1-eval-report.md`／`docs/ime-bench-v1-eval-results.csv`／`docs/ime-bench-v1-eval-breakdowns.csv`／`docs/ime-bench-v1-eval-summary.json`
   - 重複チェック: `docs/ime-bench-v1-overlap-report.json`
-  - 予測ログ: `predictions/*.json`（23評価行）
+  - 予測ログ: `predictions/*.json`（30評価行）
   - スクリプト: `scripts/score.py`／`scripts/build_results_v1_1000.py`／`scripts/validate_dataset.py`／`scripts/v1lib.py`
 
 ---
@@ -100,7 +100,7 @@
 
 - 既存850問は d1 128 / d2 538 / d3 184（15.1% / 63.3% / 21.6%）。
 - 新規150問（c-0851〜c-1000）は、既存850問で約半数が全モデル正解になる天井を踏まえ、「差がつく難しめ」の方針で作問している（2026-12-21 の難易度調整後は d1 7 / d2 60 / d3 83＝4.7% / 40.0% / 55.3%）。同音異義語（文脈依存）・1文内の同音異義語の書き分け・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に作問している。
-- 2026-12-21 の難易度調整で、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替えた（difficulty の内訳は上表のとおり変わっている）。
+- 2026-12-21 の難易度調整で、当時の全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替えた（difficulty の内訳は上表のとおり変わっている）。
 - 難所（d2＋d3）＝全体の 86.5%（865問）。
 
 ### 2.3 文脈条件の配分
@@ -387,7 +387,22 @@
   - 先頭850行（c-0001〜c-0850）: 672,699 bytes / SHA-256 `0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576`
 - 検証: `python3 scripts/validate_dataset.py` 全項目合格、`python3 -m unittest discover -s tests -v` 全テスト合格。新規150問（c-0851〜c-1000）の外部データ重複は完全一致0件・12-gram 0件。
 
-### 11.5 これまでの主な改訂（概要）
+### 11.5 2026-12-22 軽量〜中量7モデルを追加し30評価行で再集計
+
+- 軽量〜中量7モデルを評価行に追加し、全1,000問を推論して予測ログ（`predictions/*.json`）に追加した。既存23評価行の予測とデータ本体 `data/ime-bench-v1-1000.jsonl` は変更していない（SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`、805,618 bytes のまま）。
+- 追加した7モデルと推論条件（すべて CPU 推論、prompt は各モデルカードに準拠）:
+  - `genmai-90M`（`subdiox/genmai-90M`、90.5M、BF16、beam=5・length_penalty=0.0、40文字超は公式分割）: strict Acc@1 76.40%（14位）
+  - `Hoshiyomi-zenz-v3.2-small_v6`（`YozoraKurage/Hoshiyomi-zenz-v3.2-small_v6`、95.1M、Q5_K_M GGUF、zenz-v3.2形式・右文脈タグ付き、greedy）: 79.20%（2位）
+  - `mio-zenz-v1-small`（`paleblue-2032/mio-zenz-v1`、90.5M、Q5_K_M GGUF、zenz-v3.1形式、greedy、文末の `<|endoftext|>` で停止）: 65.90%（30位）
+  - `zenzai-plus-base`（`soichi1208/zenzai-plus` の `hf/base`、90.5M、BF16 safetensors を FP32 で推論、zenz-v2.5形式、greedy）: 78.30%（6位、`zenz-v2.5-small` と予測が全1,000問で一致）
+  - `daifuku-prototype-v1 (ctx256 IQ4_XS)`（`haruuuuu-1256/daifuku-prototype-v1`、80.4M、IQ4_XS GGUF、n_ctx=256、zenz-v3.1形式、greedy）: 76.40%（15位）
+  - `jinen-v2-small-karukan (r18)`（`OReOOreoaaaa/jinen-v2-small-karukan.gguf`、109.5M、Q8_0 GGUF、jinen形式・NFKC、greedy）: 74.40%（19位）
+  - `jinen-v1-small`（`togatogah/jinen-v1-small.gguf`、110.4M、Q5_K_M GGUF、jinen形式・NFKC、greedy）: 68.50%（29位）
+- 再集計（30評価行）: 30行平均 74.97%、範囲 65.90〜80.30%、中央値 76.25%、SD 3.51pt。AJIMEE-Bench 公開値との相関（20モデル）Pearson 0.713 / Spearman 0.659。全30行が正解した問題 379問（37.90%）。
+- `docs/ime-bench-v1-eval-summary.json`・`docs/ime-bench-v1-eval-results.csv`（30行）・`docs/ime-bench-v1-eval-breakdowns.csv`（1,560行）・`docs/ime-bench-v1-eval-report.md`・`docs/ime-bench-v1-1000-comparison.png` を30評価行で再生成した。`python3 scripts/validate_dataset.py` と単体テストは全件合格。
+
+### 11.6 これまでの主な改訂（概要）
 
 - 2026-12-19: 本番1,000問の作成、外部監査・再監査の指摘反映、許容表記の校正、カタカナ入力統一、読み検算の整備、ライセンス CC BY 4.0 統一、未確認事項の整理を行った。
 - 2026-12-21: 同日の通常入力1,000問一本化・名称統一（本節 11.1）、全1,000問監査（本節 11.2）、c-0857 の自然な文脈への修正・c-0717 の重複表現修正（本節 11.3）、全員正解222問の実用難問への入れ替え（本節 11.4）により、現行の名称・構成になった。
+- 2026-12-22: 軽量〜中量7モデルを追加し、30評価行で再集計・再反映した（本節 11.5）。データ本体は不変。

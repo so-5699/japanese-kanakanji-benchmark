@@ -64,7 +64,7 @@
 | `long_context` | 200 | 19 | 140 | 41 | 53 | 46 | 101 |
 | 合計 | 1000 | 135 | 598 | 267 | 417 | 385 | 198 |
 
-- 新規150問（c-0851〜c-1000）の難易度: d1 7 / d2 60 / d3 83（4.7% / 40.0% / 55.3%）。実測での23行平均は新規150問 75.65%、既存850問 75.14%（新規150問が 0.52pt 高い。2026-12-21 難易度調整後の値）。
+- 新規150問（c-0851〜c-1000）の難易度: d1 7 / d2 60 / d3 83（4.7% / 40.0% / 55.3%）。実測での30行平均は新規150問 75.00%、既存850問 74.96%（新規150問が 0.04pt 高い。2026-12-22 時点、30評価行）。
 - 新規150問のタグ（延べ）: homophone 54, number-notation 37, functional-word 33, long-unit 32, right-context-dependent 27, over-kanji 26, context-dependent 24, addon-dictionary 17, proper-noun 15, colloquial-form 12, orthographic-variant 12, double-homophone 8, latin-alnum 8, basic-maintenance 7, unit-symbol 6, unpredictable-name 3。
 
 ### 2.3 タグ件数（延べ）
@@ -194,4 +194,4 @@
 ## 6. 注記
 
 - サンプル100問（`work/ime-bench-v1-samples-100.jsonl`）は本番1,000問に含めていない。
-- 実測評価は23評価行・通常入力1,000問で `docs/ime-bench-v1-eval-report.md` に記載。
+- 実測評価は30評価行・通常入力1,000問で `docs/ime-bench-v1-eval-report.md` に記載。

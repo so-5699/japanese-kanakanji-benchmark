@@ -39,24 +39,25 @@ configs:
 - 全角数字と半角数字の違いだけを吸収して判定する width Acc@1 も併記しています。
 - 禁止表記（`forbidden`）に1つでも当てはまった出力は不正解と判定します。
 
-## 実測結果のまとめ（2026-12-21 時点）
+## 実測結果のまとめ（2026-12-22 時点）
 
-スマートフォン向けの軽量モデルを中心に、23モデル（23評価行）を実測しました。すべて同一の環境・プロンプト・推論設定（貪欲法、greedy decoding）で評価しています。詳細は [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を参照してください。
+スマートフォン向けの軽量モデルを中心に、30モデル（30評価行）を実測しました。2026-12-22 に軽量〜中量7モデル（`genmai-90M`、`Hoshiyomi-zenz-v3.2-small_v6`、`mio-zenz-v1-small`、`zenzai-plus-base`、`daifuku-prototype-v1 (ctx256 IQ4_XS)`、`jinen-v2-small-karukan (r18)`、`jinen-v1-small`）を追加しています。推論は各モデルの推奨構成で行い、基本は貪欲法（greedy decoding）、`genmai-90M` のみ推奨のビーム探索（beam=5）です。詳細は [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を参照してください。
 
-![全23評価行の比較グラフ](docs/ime-bench-v1-1000-comparison.png)
+![全30評価行の比較グラフ](docs/ime-bench-v1-1000-comparison.png)
 
-- 通常入力1,000問の正解率（strict Acc@1）：23行の平均 75.21%、範囲 70.00〜80.30%
-  - 1位は `zenz-v3.2-small` 80.30%、続いて `ZeroCon Standard v4.2b Q8` 78.90%、`ZeroCon Standard v4.2b IQ4_emb8` 78.40% です。
-  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、23行中13位）で、`zenz-v3.2-small` 80.30% と 4.80pt の差があり、`zenz-v3.2-xsmall` 73.50% を +2.00pt 上回ります。
-- 既存850問と新規150問の比較（23行平均）
-  - 既存850問：75.14%
-  - 新規150問：75.65%（既存850問より 0.52pt 高い）
+- 通常入力1,000問の正解率（strict Acc@1）：30行の平均 74.97%、範囲 65.90〜80.30%
+  - 1位は `zenz-v3.2-small` 80.30%、続いて `Hoshiyomi-zenz-v3.2-small_v6` 79.20%、`ZeroCon Standard v4.2b Q8` 78.90% です。
+  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、30行中17位）で、`zenz-v3.2-small` 80.30% と 4.80pt の差があり、`zenz-v3.2-xsmall` 73.50%（20位）を +2.00pt 上回ります。
+- 2026-12-22 に追加した7モデル：`Hoshiyomi-zenz-v3.2-small_v6` 79.20%（2位）、`zenzai-plus-base` 78.30%（6位）、`genmai-90M` と `daifuku-prototype-v1 (ctx256 IQ4_XS)` 76.40%（14位・15位）、`jinen-v2-small-karukan (r18)` 74.40%（19位）、`jinen-v1-small` 68.50%（29位）、`mio-zenz-v1-small` 65.90%（30位）。`zenzai-plus-base` はベース版のため、予測が `zenz-v2.5-small` と全1,000問で一致しました。`genmai-90M` はビーム探索（beam=5、40文字超の読みは分割）、`Hoshiyomi-zenz-v3.2-small_v6` は zenz-v3.2形式（右文脈タグ付き）、`mio-zenz-v1-small` は zenz-v3.1形式（文末の `<|endoftext|>` で停止）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` は n_ctx=256、`jinen-v2-small-karukan (r18)` と `jinen-v1-small` は jinen形式（NFKC）で推論しました。
+- 既存850問と新規150問の比較（30行平均）
+  - 既存850問：74.96%
+  - 新規150問：75.00%（既存850問より 0.04pt 高い）
   - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、やや難しめ（d1 7 / d2 60 / d3 83）で作問しています。
-- 難易度調整：全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）に入れ替えました。層とカテゴリの構成、総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています。
-- 層別の傾向：表記の書き分けを扱う `orthography` の23行平均が 69.87% で最も低く、続いて `smartphone_short` 70.13%、`long_context` 75.70% でした。`long_context` の中では複数文の `multi_sentence` が 69.19% です。全23行が正解した問題は 432問（43.20%）です。
+- 難易度調整：当時の全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）に入れ替えました。層とカテゴリの構成、総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています。
+- 層別の傾向：`smartphone_short` の30行平均が 69.77% で最も低く、続いて `orthography` 70.03%、`long_context` 75.15% でした。`long_context` の中では複数文の `multi_sentence` が 68.22% です。全30行が正解した問題は 379問（37.90%）です。
 - 端数処理：パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
-同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の23ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同一内容です）。
+同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の30ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同一内容です）。
 
 ## ファイル構成
 
@@ -71,13 +72,13 @@ configs:
 ├── docs/
 │   ├── ime-bench-v1-spec.md               仕様書（項目の意味・作問ルール・採点ルール・ライセンス）
 │   ├── ime-bench-v1-validation-report.md  検証レポート（自動検証・重複チェックの詳細）
-│   ├── ime-bench-v1-eval-report.md        23評価行の実測レポート
-│   ├── ime-bench-v1-1000-comparison.png   23評価行の比較グラフ
-│   ├── ime-bench-v1-eval-results.csv      23評価行の主な指標
-│   ├── ime-bench-v1-eval-breakdowns.csv   23評価行の層別の内訳（1,196行）
+│   ├── ime-bench-v1-eval-report.md        30評価行の実測レポート
+│   ├── ime-bench-v1-1000-comparison.png   30評価行の比較グラフ
+│   ├── ime-bench-v1-eval-results.csv      30評価行の主な指標
+│   ├── ime-bench-v1-eval-breakdowns.csv   30評価行の層別の内訳（1,560行）
 │   ├── ime-bench-v1-eval-summary.json     評価結果の集計 JSON
 │   └── ime-bench-v1-overlap-report.json   外部データとの重複チェックの全量
-├── predictions/                           23評価行ぶんの予測ログ（JSON 23ファイル）
+├── predictions/                           30評価行ぶんの予測ログ（JSON 30ファイル）
 ├── scripts/
 │   ├── score.py                           採点スクリプト
 │   ├── build_results_v1_1000.py           予測ログの再採点 → CSV・集計 JSON の出力
@@ -90,7 +91,7 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（805,618 bytes / SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります。2026-12-21 に通常入力1,000問の構成へ整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました。同日、全1,000問の表記揺れ許容（`acceptable`）を見直し、文脈の自然化修正を20問に施して、該当20問を全23評価行で再推論しました。続いて、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現も修正して、該当2問を全23評価行で再推論しました。さらに、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替え、該当222問を全23評価行で再推論しました。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（805,618 bytes / SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります。2026-12-21 に通常入力1,000問の構成へ整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました。同日、全1,000問の表記揺れ許容（`acceptable`）を見直し、文脈の自然化修正を20問に施して、該当20問を全23評価行で再推論しました。続いて、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現も修正して、該当2問を全23評価行で再推論しました。さらに、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替え、該当222問を全23評価行で再推論しました。2026-12-22 には軽量〜中量7モデルを追加して全30評価行としました（データ本体 `ime-bench-v1-1000.jsonl` は変更していません）。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|
@@ -161,7 +162,7 @@ python3 scripts/validate_dataset.py
 # 2. 単体テスト（採点ロジックの境界値、データ検証、再採点と評価 CSV の一致）
 python3 -m unittest discover -s tests -v
 
-# 3. 予測ログ23ファイルの再採点（results/ に CSV と集計 JSON を出力）
+# 3. 予測ログ30ファイルの再採点（results/ に CSV と集計 JSON を出力）
 python3 scripts/build_results_v1_1000.py
 ```
 
@@ -201,8 +202,8 @@ print(aggregate(results))  # {"n": 1000, "acc@1": ..., "mincer": ..., ...}
 
 - [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) — 仕様書（目的・カテゴリ配分・作問ルール・JSONL の項目・採点ルール・ライセンス・acceptable の決め方）
 - [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) — 検証レポート（件数・自動検証・読み対応・重複チェック）
-- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 23評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
-- [`docs/ime-bench-v1-1000-comparison.png`](docs/ime-bench-v1-1000-comparison.png) — 全23評価行の正解率（strict Acc@1）の比較グラフ
+- [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) — 30評価行の実測レポート（手法・全行の結果・層別・AJIMEE との比較）
+- [`docs/ime-bench-v1-1000-comparison.png`](docs/ime-bench-v1-1000-comparison.png) — 全30評価行の正解率（strict Acc@1）の比較グラフ
 - [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) / [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) — 実測結果の CSV
 - [`docs/ime-bench-v1-eval-summary.json`](docs/ime-bench-v1-eval-summary.json) — 実測結果の集計 JSON
 - [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) — 重複チェックの全量

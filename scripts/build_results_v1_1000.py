@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""本番1,000問（通常入力・タイポ補正なし）の予測（predictions/*.json）を採点し、
+"""本番1,000問（通常入力）の予測（predictions/*.json）を採点し、
 CSV群と summary JSON を出力する。
 
 採点は score.judge（仕様書第6章準拠）を項目ごとに1回だけ実行してキャッシュし、
@@ -61,6 +61,13 @@ MODEL_META = [
     ("jinen-v2-small", "jinen-v2-small", "jinen-v2", "109.5M", "Q8_0 GGUF", "llama.cpp (llama-cpp-python 0.3.38)"),
     ("jinen-v2-xsmall", "jinen-v2-xsmall", "jinen-v2", "35.7M", "Q8_0 GGUF", "llama.cpp (llama-cpp-python 0.3.38)"),
     ("shuntelligence-M5", "shuntelligence-M5", "shuntelligence", "15.8M", "M5 19.7MB bin", "shuntelligence-open-engine-v2 (C++17)"),
+    ("genmai-90M", "genmai-90M", "genmai", "90.5M", "BF16 safetensors (CPU推論)", "transformers 5.27 (PyTorch CPU, beam search)"),
+    ("Hoshiyomi-zenz-v3.2-small_v6", "Hoshiyomi-zenz-v3.2-small_v6", "Hoshiyomi", "95.1M", "Q5_K_M GGUF (68.9MB)", "llama.cpp (llama-cpp-python 0.3.38)"),
+    ("mio-zenz-v1-small", "mio-zenz-v1-small", "mio-zenz", "90.5M", "Q5_K_M GGUF (65.9MB)", "llama.cpp (llama-cpp-python 0.3.38)"),
+    ("zenzai-plus-base", "zenzai-plus-base", "zenzai-plus", "90.5M", "BF16 safetensors (FP32でCPU推論)", "transformers 5.27 (PyTorch CPU)"),
+    ("daifuku-prototype-v1-ctx256", "daifuku-prototype-v1 (ctx256 IQ4_XS)", "daifuku", "80.4M", "IQ4_XS GGUF (44.3MB, n_ctx=256)", "llama.cpp (llama-cpp-python 0.3.38)"),
+    ("jinen-v2-small-karukan-r18", "jinen-v2-small-karukan (r18)", "jinen-v2", "109.5M", "Q8_0 GGUF (111.0MB)", "llama.cpp (llama-cpp-python 0.3.38)"),
+    ("jinen-v1-small", "jinen-v1-small", "jinen-v1", "110.4M", "Q5_K_M GGUF (82.9MB)", "llama.cpp (llama-cpp-python 0.3.38)"),
 ]
 
 AJIMEE = {
@@ -70,6 +77,9 @@ AJIMEE = {
     "jinen-v2-small": 80.5, "shuntelligence-M5": 77.5,
     "jinen-v2-xsmall": 73.5, "sweet-zenz-v1.2-xsmall": 72.5, "zenz-v3.2-xsmall": 71.5,
     "zenz-v3.1-xsmall": 69.5,
+    "genmai-90M": 91.0, "Hoshiyomi-zenz-v3.2-small_v6": 86.5,
+    "daifuku-prototype-v1 (ctx256 IQ4_XS)": 86.5,
+    "jinen-v2-small-karukan (r18)": 84.0, "jinen-v1-small": 77.5,
 }
 
 PROMPT_DESC = {
@@ -84,6 +94,7 @@ PROMPT_DESC = {
     "jinen-v2": "\\uEE02左(64) \\uEE00カタカナ入力 \\uEE01 (全体NFKC)",
     "zerocon": "ZeroCon公式: \\uEE02左(全長) \\uEE00カタカナ入力(数字→namマスク) \\uEE01",
     "shuntelligence": "公式エンジン: ひらがな読み + kkc_set_right_ctx(右文脈) + 左文脈",
+    "genmai": "genmai zenzlc: <s> \\uEE02左(最大500) \\uEE00カタカナ入力 \\uEE01（40文字超は約物で分割し前出力を左文脈に連結）",
 }
 
 

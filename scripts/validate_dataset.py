@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """日本語かな漢字変換ベンチマーク v1.0 のデータ検証スクリプト。
 
-通常入力（clean）1,000問の単一構成（タイポ補正なし）。
+通常入力（clean）1,000問の単一構成。
 
 検証項目:
 1. ファイル構成（data/ は ime-bench-v1-1000.jsonl と ime-bench-v1-manifest.json のみ）と件数 1,000
 2. 凍結ファイル ime-bench-v1-1000.jsonl のサイズ・SHA-256 と manifest 記載の一致
 3. 既存850問（c-0001〜c-0850）の先頭850行が改訂前とバイト単位で一致すること
-4. 全レコードが `split` およびタイポ補正用フィールド（clean_input / typo）を持たないこと
+4. 全レコードが `split` および旧フィールド（clean_input / typo）を持たないこと
 5. スキーマ・タグ・文脈・acceptable / forbidden の整合（v1lib.validate_common）
 6. 入力文字種・参照整合・long_context 長さ・unit（v1lib.validate_strengthened）
 
@@ -95,7 +95,7 @@ def validate(data_dir: str) -> tuple[list[str], list[str]]:
     if any("split" in r for r in rows):
         errors.append("split フィールドを持つレコードがあります（分割なし仕様）")
     if any(("clean_input" in r or "typo" in r) for r in rows):
-        errors.append("タイポ補正用フィールド（clean_input / typo）を持つレコードがあります")
+        errors.append("旧フィールド（clean_input / typo）を持つレコードがあります")
 
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):

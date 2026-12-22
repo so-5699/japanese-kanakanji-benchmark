@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""データセットと予測ログの検証テスト（通常入力1,000問・23評価行）。
+"""データセットと予測ログの検証テスト（通常入力1,000問・30評価行）。
 
-- データファイルのハッシュ・件数・分割なし（split なし）・タイポ補正フィールドなし・自動検証
-- 予測ログ 23 行ぶんの件数
+- データファイルのハッシュ・件数・分割なし（split なし）・clean_input / typo フィールドなし・自動検証
+- 予測ログ 30 行ぶんの件数
 - score.judge による再採点結果が同梱の評価 CSV と一致すること
 
 実行:
@@ -72,9 +72,9 @@ class TestDataset(unittest.TestCase):
 
 
 class TestPredictions(unittest.TestCase):
-    def test_23_prediction_files(self):
+    def test_30_prediction_files(self):
         files = sorted(f for f in os.listdir(PRED_DIR) if f.endswith(".json"))
-        self.assertEqual(len(files), 23)
+        self.assertEqual(len(files), 30)
         rows = load_jsonl("ime-bench-v1-1000.jsonl")
         ids = {r["id"] for r in rows}
         for f in files:
@@ -96,10 +96,10 @@ class TestPredictions(unittest.TestCase):
             fieldnames = reader.fieldnames
             rows_csv = list(reader)
         target = next(r for r in rows_csv if r["model"] == "mitsume-v1-small")
-        self.assertEqual(len(rows_csv), 23)
+        self.assertEqual(len(rows_csv), 30)
         self.assertAlmostEqual(acc, float(target["clean_acc_strict"]), places=4)
         self.assertEqual(int(target["clean_n"]), 1000)
-        # タイポ補正列・dev/test 列が残っていない
+        # 旧列・dev/test 列が残っていない
         self.assertFalse(any(("flick" in c or "robustness" in c or "harmful" in c or "typo" in c
                               or "dev" in c or "test" in c) for c in fieldnames), fieldnames)
 
@@ -108,7 +108,7 @@ class TestPredictions(unittest.TestCase):
             bd_rows = list(csv.DictReader(f))
         groups = {r["group"] for r in bd_rows}
         self.assertFalse(any("split" in g or "flick" in g for g in groups), groups)
-        self.assertEqual(len(bd_rows), 1196)
+        self.assertEqual(len(bd_rows), 1560)
 
 
 if __name__ == "__main__":
