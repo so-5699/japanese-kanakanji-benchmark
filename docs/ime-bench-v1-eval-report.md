@@ -1,7 +1,7 @@
 # 日本語かな漢字変換ベンチマーク v1 実測評価レポート（通常入力1,000問・30評価行）
 
 - 名称: 日本語かな漢字変換ベンチマーク（英語名・リポジトリ名: `japanese-kanakanji-benchmark`、GitHub: `so-5699/japanese-kanakanji-benchmark`、Hugging Face: `so-5699/japanese-kanakanji-benchmark`）
-- 対象データ: `data/ime-bench-v1-1000.jsonl`（通常入力1,000問、805,618 bytes、SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）
+- 対象データ: `data/ime-bench-v1-1000.jsonl`（通常入力1,000問、939,224 bytes、SHA-256 `e92df5da0ab6ad6b40f10c9c0c10129ce715813ee8300341685394e54a441e4c`）
 - 内容: 既存850問（c-0001〜c-0850）＋新規150問（c-0851〜c-1000）の通常入力1,000問。
 - 予測ログ: `predictions/*.json`（30評価行×1,000問）
 - 集計: `docs/ime-bench-v1-eval-summary.json`／`docs/ime-bench-v1-eval-results.csv`（30行の横長表）／`docs/ime-bench-v1-eval-breakdowns.csv`（1,560行の層別縦長表）
@@ -13,6 +13,7 @@
 - 入力: 全角カタカナの読み（`input`）。文脈は `left_context`（左）と `right_context`（右）をモデルごとのプロンプト形式で与えた。
 - 採点: `scripts/score.py` の `judge`（clean 正規化の strict、width 併記、forbidden 部分一致優先）。主指標は strict Acc@1、文字単位の誤り率 MinCER（小さいほど良い）。
 - 推論: 各モデルの推奨構成で行った（基本は貪欲法、`genmai-90M` は推奨のビーム探索 beam=5、いずれもCPU）。2026-12-22 に軽量〜中量7モデル（`genmai-90M`、`Hoshiyomi-zenz-v3.2-small_v6`、`mio-zenz-v1-small`、`zenzai-plus-base`、`daifuku-prototype-v1 (ctx256 IQ4_XS)`、`jinen-v2-small-karukan (r18)`、`jinen-v1-small`）を追加し、全1,000問を推論した。既存23評価行の予測は 2026-12-21 の難易度調整（222問入れ替え）後の結果を保持している。
+- 表記揺れの扱い: 2026-12-22 に、ユーザー決定「表記揺れを許容回答に追加して再集計する（純粋な変換力で比べ直す）」に基づき、全1,000問で同じ語・同じ意味の標準的なひらがな/漢字・送り仮名の表記揺れ（たぶん/多分、おいしい/美味しい、けっこう/結構、きれい/綺麗、いったん/一旦、申し込み/申込み/申込 など）を acceptable に追加し、矛盾する forbidden を外した。予測ログは変更せず、全30評価行を再採点した（再推論なし）。同音異義語・異字同訓・誤変換・誤った送り仮名・全角半角数字・英字の大小文字は引き続き厳格に判定している。
 
 ## 2. 結果一覧（全30行）
 
@@ -20,43 +21,43 @@
 
 | 順位 | モデル | パラメータ / 量子化 | strict Acc@1 | width Acc@1 | MinCER | corpus CER | forbidden | 95% CI |
 |---:|---|---|---:|---:|---:|---:|---:|---|
-| 1 | zenz-v3.2-small | 90.5M / FP32 safetensors | 80.30 | 80.40 | 3.51 | 3.16 | 8.70 | 77.80–82.70 |
-| 2 | Hoshiyomi-zenz-v3.2-small_v6 | 95.1M / Q5_K_M GGUF (68.9MB) | 79.20 | 79.30 | 3.66 | 3.26 | 9.20 | 76.60–81.70 |
-| 3 | ZeroCon Standard v4.2b Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 78.90 | 79.00 | 3.95 | 3.36 | 9.60 | 76.40–81.40 |
-| 4 | ZeroCon Standard v4.2b IQ4_emb8 | 90.5M / IQ4_NL/emb8 Q8 GGUF (56.5MB) | 78.40 | 78.50 | 3.88 | 3.37 | 9.30 | 75.80–81.00 |
-| 5 | zenz-v2.5-small | 90.5M / FP32 safetensors | 78.30 | 79.30 | 3.71 | 3.23 | 9.00 | 75.70–80.80 |
-| 6 | zenzai-plus-base | 90.5M / BF16 safetensors (FP32でCPU推論) | 78.30 | 79.30 | 3.71 | 3.23 | 9.00 | 75.70–80.80 |
-| 7 | sweet-zenz-v1.2-small | 90.5M / FP32 safetensors | 78.10 | 78.60 | 3.72 | 3.24 | 9.30 | 75.50–80.60 |
-| 8 | mitsume-v1-nano | 9.95M / F16 (safetensors bundle) | 77.90 | 77.90 | 4.28 | 3.56 | 9.80 | 75.30–80.40 |
-| 9 | ZeroCon Standard v4.5 Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 77.60 | 77.70 | 4.02 | 3.60 | 10.40 | 75.00–80.10 |
-| 10 | mitsume-v1-small | 47.7M / F16 (safetensors bundle) | 77.40 | 78.10 | 4.28 | 3.66 | 9.80 | 74.80–80.00 |
-| 11 | zenz-v3.1-small | 90.5M / FP32 safetensors | 77.10 | 78.10 | 3.99 | 3.51 | 9.90 | 74.50–79.70 |
-| 12 | kanakanji-edge-33m | 33.5M / F16 GGUF | 76.90 | 77.80 | 3.88 | 3.52 | 9.20 | 74.30–79.50 |
-| 13 | mitsume-v1-xsmall | 27.6M / F16 (safetensors bundle) | 76.40 | 77.20 | 4.43 | 3.78 | 10.30 | 73.70–79.00 |
-| 14 | genmai-90M | 90.5M / BF16 safetensors (CPU推論) | 76.40 | 76.80 | 5.02 | 4.44 | 7.60 | 73.80–79.00 |
-| 15 | daifuku-prototype-v1 (ctx256 IQ4_XS) | 80.4M / IQ4_XS GGUF (44.3MB, n_ctx=256) | 76.40 | 76.70 | 3.98 | 3.57 | 9.30 | 73.70–79.00 |
-| 16 | nagamochi-v1 (stage2) | 99.6M / Q5_K_M GGUF | 76.10 | 76.50 | 4.09 | 3.74 | 10.10 | 73.40–78.70 |
-| 17 | zenz-v3.5-xsmall | 31.2M / BF16 safetensors (FP32でCPU推論) | 75.50 | 75.50 | 4.67 | 3.95 | 10.60 | 72.80–78.10 |
-| 18 | sweet-zenz-v1.2-xsmall | 22.5M / FP32 safetensors | 74.80 | 75.00 | 4.32 | 3.86 | 8.10 | 72.10–77.40 |
-| 19 | jinen-v2-small-karukan (r18) | 109.5M / Q8_0 GGUF (111.0MB) | 74.40 | 77.40 | 4.27 | 3.85 | 9.70 | 71.70–77.10 |
-| 20 | zenz-v3.2-xsmall | 22.5M / FP32 safetensors | 73.50 | 73.60 | 6.01 | 4.57 | 10.20 | 70.70–76.20 |
-| 21 | zenz-v2.5-xsmall | 22.5M / FP32 safetensors | 73.40 | 74.10 | 4.60 | 3.89 | 9.10 | 70.60–76.10 |
-| 22 | jinen-v2-small | 109.5M / Q8_0 GGUF | 72.50 | 75.00 | 4.77 | 4.43 | 8.60 | 69.70–75.30 |
-| 23 | ZeroCon Nano v4.2b Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 72.30 | 72.70 | 5.15 | 4.50 | 10.10 | 69.50–75.00 |
-| 24 | shuntelligence-M5 | 15.8M / M5 19.7MB bin | 72.00 | 73.20 | 4.80 | 4.28 | 10.20 | 69.20–74.70 |
-| 25 | zenz-v3.1-xsmall | 22.5M / FP32 safetensors | 71.40 | 72.10 | 4.99 | 4.40 | 10.90 | 68.60–74.10 |
-| 26 | ZeroCon Nano v4.5 Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 70.70 | 70.70 | 5.35 | 4.74 | 10.90 | 67.90–73.50 |
-| 27 | jinen-v2-xsmall | 35.7M / Q8_0 GGUF | 70.40 | 72.50 | 5.10 | 4.65 | 8.60 | 67.50–73.20 |
-| 28 | ZeroCon Nano v4.2b IQ4_emb8 | 26.7M / IQ4_NL/emb8 Q8 GGUF (16.3MB) | 70.00 | 70.40 | 5.58 | 4.81 | 10.40 | 67.20–72.80 |
-| 29 | jinen-v1-small | 110.4M / Q5_K_M GGUF (82.9MB) | 68.50 | 71.40 | 5.53 | 4.86 | 11.00 | 65.60–71.40 |
-| 30 | mio-zenz-v1-small | 90.5M / Q5_K_M GGUF (65.9MB) | 65.90 | 66.30 | 6.71 | 6.82 | 10.80 | 63.00–68.80 |
+| 1 | zenz-v3.2-small | 90.5M / FP32 safetensors | 90.30 | 90.40 | 1.58 | 1.37 | 0.80 | 88.40–92.10 |
+| 2 | ZeroCon Standard v4.2b Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 89.60 | 89.70 | 1.78 | 1.43 | 1.00 | 87.70–91.50 |
+| 3 | Hoshiyomi-zenz-v3.2-small_v6 | 95.1M / Q5_K_M GGUF (68.9MB) | 89.60 | 89.70 | 1.55 | 1.38 | 0.70 | 87.70–91.50 |
+| 4 | mitsume-v1-small | 47.7M / F16 (safetensors bundle) | 89.10 | 90.00 | 1.75 | 1.57 | 0.60 | 87.10–91.00 |
+| 5 | ZeroCon Standard v4.5 Q8 | 90.5M / Q8_0 GGUF (99.0MB) | 89.00 | 89.10 | 1.62 | 1.50 | 1.10 | 87.00–90.90 |
+| 6 | mitsume-v1-nano | 9.95M / F16 (safetensors bundle) | 88.80 | 88.80 | 2.07 | 1.65 | 1.00 | 86.80–90.70 |
+| 7 | mitsume-v1-xsmall | 27.6M / F16 (safetensors bundle) | 88.80 | 89.70 | 1.94 | 1.65 | 0.80 | 86.80–90.70 |
+| 8 | sweet-zenz-v1.2-small | 90.5M / FP32 safetensors | 88.80 | 89.40 | 1.57 | 1.35 | 1.00 | 86.80–90.80 |
+| 9 | ZeroCon Standard v4.2b IQ4_emb8 | 90.5M / IQ4_NL/emb8 Q8 GGUF (56.5MB) | 88.70 | 88.80 | 1.74 | 1.50 | 1.00 | 86.70–90.60 |
+| 10 | zenz-v3.1-small | 90.5M / FP32 safetensors | 88.40 | 89.50 | 1.76 | 1.51 | 0.90 | 86.40–90.40 |
+| 11 | zenz-v2.5-small | 90.5M / FP32 safetensors | 87.80 | 88.90 | 1.85 | 1.47 | 1.10 | 85.70–89.80 |
+| 12 | zenzai-plus-base | 90.5M / BF16 safetensors (FP32でCPU推論) | 87.80 | 88.90 | 1.85 | 1.47 | 1.10 | 85.70–89.80 |
+| 13 | zenz-v3.5-xsmall | 31.2M / BF16 safetensors (FP32でCPU推論) | 87.20 | 87.20 | 2.30 | 1.75 | 1.00 | 85.10–89.30 |
+| 14 | nagamochi-v1 (stage2) | 99.6M / Q5_K_M GGUF | 87.10 | 87.50 | 1.91 | 1.70 | 0.80 | 85.00–89.20 |
+| 15 | kanakanji-edge-33m | 33.5M / F16 GGUF | 86.70 | 87.60 | 1.96 | 1.68 | 1.00 | 84.60–88.80 |
+| 16 | daifuku-prototype-v1 (ctx256 IQ4_XS) | 80.4M / IQ4_XS GGUF (44.3MB, n_ctx=256) | 86.60 | 86.90 | 1.98 | 1.73 | 1.00 | 84.40–88.70 |
+| 17 | genmai-90M | 90.5M / BF16 safetensors (CPU推論) | 85.40 | 85.80 | 3.17 | 2.82 | 0.70 | 83.20–87.60 |
+| 18 | jinen-v2-small-karukan (r18) | 109.5M / Q8_0 GGUF (111.0MB) | 85.30 | 88.60 | 1.98 | 1.86 | 0.80 | 83.10–87.50 |
+| 19 | zenz-v3.2-xsmall | 22.5M / FP32 safetensors | 85.00 | 85.10 | 3.62 | 2.52 | 1.00 | 82.70–87.20 |
+| 20 | sweet-zenz-v1.2-xsmall | 22.5M / FP32 safetensors | 84.30 | 84.50 | 2.45 | 2.14 | 1.00 | 82.00–86.50 |
+| 21 | shuntelligence-M5 | 15.8M / M5 19.7MB bin | 84.00 | 85.30 | 2.44 | 2.16 | 0.90 | 81.60–86.30 |
+| 22 | zenz-v2.5-xsmall | 22.5M / FP32 safetensors | 83.50 | 84.20 | 2.56 | 2.04 | 1.10 | 81.20–85.80 |
+| 23 | jinen-v2-small | 109.5M / Q8_0 GGUF | 83.50 | 86.40 | 2.42 | 2.21 | 0.60 | 81.10–85.80 |
+| 24 | zenz-v3.1-xsmall | 22.5M / FP32 safetensors | 83.20 | 83.90 | 2.52 | 2.21 | 0.90 | 80.90–85.50 |
+| 25 | ZeroCon Nano v4.5 Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 82.70 | 82.70 | 2.86 | 2.56 | 1.20 | 80.30–85.00 |
+| 26 | ZeroCon Nano v4.2b Q8 | 26.7M / Q8_0 GGUF (25.8MB) | 82.30 | 82.70 | 2.90 | 2.51 | 1.30 | 79.90–84.60 |
+| 27 | ZeroCon Nano v4.2b IQ4_emb8 | 26.7M / IQ4_NL/emb8 Q8 GGUF (16.3MB) | 81.00 | 81.40 | 3.12 | 2.65 | 1.10 | 78.60–83.40 |
+| 28 | jinen-v1-small | 110.4M / Q5_K_M GGUF (82.9MB) | 80.80 | 84.00 | 2.77 | 2.50 | 1.20 | 78.30–83.20 |
+| 29 | jinen-v2-xsmall | 35.7M / Q8_0 GGUF | 80.20 | 82.50 | 3.01 | 2.71 | 1.00 | 77.70–82.60 |
+| 30 | mio-zenz-v1-small | 90.5M / Q5_K_M GGUF (65.9MB) | 77.80 | 78.20 | 4.04 | 4.51 | 0.90 | 75.20–80.30 |
 
-- 30行平均 74.97%、中央値 76.25%、SD 3.51pt、範囲 65.90〜80.30%。
-- 最上位は `zenz-v3.2-small` 80.30%、最下位は `mio-zenz-v1-small` 65.90%。
-- `zenz-v3.5-xsmall` は 75.50%（17位）。`zenz-v3.2-small` は 80.30%（1位）、`zenz-v3.2-xsmall` は 73.50%（20位）。
-- AJIMEE-Bench の公開値との相関（20モデル）: Pearson 0.713 / Spearman 0.659。
+- 30行平均 85.78%、中央値 86.65%、SD 3.24pt、範囲 77.80〜90.30%。
+- 最上位は `zenz-v3.2-small` 90.30%、最下位は `mio-zenz-v1-small` 77.80%。
+- `zenz-v3.5-xsmall` は 87.20%（13位）。`zenz-v3.2-small` は 90.30%（1位）、`zenz-v3.2-xsmall` は 85.00%（19位）。
+- AJIMEE-Bench の公開値との相関（20モデル）: Pearson 0.744 / Spearman 0.744。
 
-2026-12-22 に追加した7モデルは、`Hoshiyomi-zenz-v3.2-small_v6` が 79.20%（2位）、`zenzai-plus-base` が 78.30%（6位）、`genmai-90M` と `daifuku-prototype-v1 (ctx256 IQ4_XS)` が 76.40%（14位・15位）、`jinen-v2-small-karukan (r18)` が 74.40%（19位）、`jinen-v1-small` が 68.50%（29位）、`mio-zenz-v1-small` が 65.90%（30位）だった。`genmai-90M` は推奨のビーム探索（beam=5, length_penalty=0.0、40文字超の読みは約物で分割して前の出力を左文脈に連結）、`zenzai-plus-base` は zenz-v2.5形式（ベース版のため予測は `zenz-v2.5-small` と全1,000問で一致）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` は n_ctx=256、`Hoshiyomi-zenz-v3.2-small_v6` は zenz-v3.2形式（右文脈タグ付き）、`mio-zenz-v1-small` は zenz-v3.1形式（文末の `<|endoftext|>` で停止）、`jinen-v2-small-karukan (r18)` と `jinen-v1-small` は jinen形式（NFKC）で推論した。詳細は各 `predictions/*.json` の `notes` に記録した。
+2026-12-22 に追加した7モデルは、`Hoshiyomi-zenz-v3.2-small_v6` が 89.60%（3位）、`zenzai-plus-base` が 87.80%（12位）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` が 86.60%（16位）、`genmai-90M` が 85.40%（17位）、`jinen-v2-small-karukan (r18)` が 85.30%（18位）、`jinen-v1-small` が 80.80%（28位）、`mio-zenz-v1-small` が 77.80%（30位）だった。`genmai-90M` は推奨のビーム探索（beam=5, length_penalty=0.0、40文字超の読みは約物で分割して前の出力を左文脈に連結）、`zenzai-plus-base` は zenz-v2.5形式（ベース版のため予測は `zenz-v2.5-small` と全1,000問で一致）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` は n_ctx=256、`Hoshiyomi-zenz-v3.2-small_v6` は zenz-v3.2形式（右文脈タグ付き）、`mio-zenz-v1-small` は zenz-v3.1形式（文末の `<|endoftext|>` で停止）、`jinen-v2-small-karukan (r18)` と `jinen-v1-small` は jinen形式（NFKC）で推論した。詳細は各 `predictions/*.json` の `notes` に記録した。
 
 ## 3. 新規150問と既存850問の難しさの比較
 
@@ -64,39 +65,39 @@
 
 | モデル | 既存850問 Acc@1 | 新規150問 Acc@1 | 差（新規−既存） |
 |---|---:|---:|---:|
-| zenz-v3.2-small | 80.35 | 80.00 | -0.35 |
-| ZeroCon Standard v4.2b Q8 | 78.82 | 79.33 | +0.51 |
-| mitsume-v1-nano | 77.65 | 79.33 | +1.69 |
-| mitsume-v1-small | 77.18 | 78.67 | +1.49 |
-| mitsume-v1-xsmall | 76.00 | 78.67 | +2.67 |
-| ZeroCon Standard v4.2b IQ4_emb8 | 78.47 | 78.00 | -0.47 |
-| zenz-v3.5-xsmall | 75.06 | 78.00 | +2.94 |
-| Hoshiyomi-zenz-v3.2-small_v6 | 79.53 | 77.33 | -2.20 |
-| zenz-v2.5-small | 78.47 | 77.33 | -1.14 |
-| zenzai-plus-base | 78.47 | 77.33 | -1.14 |
-| sweet-zenz-v1.2-small | 78.24 | 77.33 | -0.90 |
-| nagamochi-v1 (stage2) | 75.88 | 77.33 | +1.45 |
-| ZeroCon Standard v4.5 Q8 | 77.76 | 76.67 | -1.10 |
-| kanakanji-edge-33m | 77.06 | 76.00 | -1.06 |
-| daifuku-prototype-v1 (ctx256 IQ4_XS) | 76.47 | 76.00 | -0.47 |
-| sweet-zenz-v1.2-xsmall | 74.59 | 76.00 | +1.41 |
-| zenz-v3.1-small | 77.41 | 75.33 | -2.08 |
-| ZeroCon Nano v4.2b Q8 | 71.76 | 75.33 | +3.57 |
-| zenz-v3.2-xsmall | 73.29 | 74.67 | +1.37 |
-| genmai-90M | 76.82 | 74.00 | -2.82 |
-| jinen-v2-small-karukan (r18) | 74.47 | 74.00 | -0.47 |
-| zenz-v2.5-xsmall | 73.29 | 74.00 | +0.71 |
-| ZeroCon Nano v4.2b IQ4_emb8 | 69.41 | 73.33 | +3.92 |
-| shuntelligence-M5 | 72.00 | 72.00 | +0.00 |
-| zenz-v3.1-xsmall | 71.29 | 72.00 | +0.71 |
-| ZeroCon Nano v4.5 Q8 | 70.59 | 71.33 | +0.75 |
-| jinen-v2-small | 72.94 | 70.00 | -2.94 |
-| jinen-v2-xsmall | 70.59 | 69.33 | -1.25 |
-| jinen-v1-small | 68.71 | 67.33 | -1.37 |
-| mio-zenz-v1-small | 66.24 | 64.00 | -2.24 |
-| 30行平均 | 74.96 | 75.00 | +0.04 |
+| mitsume-v1-small | 89.06 | 89.33 | +0.27 |
+| mitsume-v1-xsmall | 88.82 | 88.67 | -0.16 |
+| zenz-v3.5-xsmall | 86.94 | 88.67 | +1.73 |
+| mitsume-v1-nano | 88.94 | 88.00 | -0.94 |
+| ZeroCon Standard v4.2b Q8 | 90.00 | 87.33 | -2.67 |
+| nagamochi-v1 (stage2) | 87.06 | 87.33 | +0.27 |
+| zenz-v3.2-small | 90.94 | 86.67 | -4.27 |
+| sweet-zenz-v1.2-small | 89.18 | 86.67 | -2.51 |
+| ZeroCon Standard v4.5 Q8 | 89.53 | 86.00 | -3.53 |
+| ZeroCon Standard v4.2b IQ4_emb8 | 89.18 | 86.00 | -3.18 |
+| zenz-v2.5-small | 88.12 | 86.00 | -2.12 |
+| zenzai-plus-base | 88.12 | 86.00 | -2.12 |
+| sweet-zenz-v1.2-xsmall | 84.12 | 85.33 | +1.22 |
+| Hoshiyomi-zenz-v3.2-small_v6 | 90.47 | 84.67 | -5.80 |
+| kanakanji-edge-33m | 87.06 | 84.67 | -2.39 |
+| zenz-v3.1-small | 89.18 | 84.00 | -5.18 |
+| daifuku-prototype-v1 (ctx256 IQ4_XS) | 87.06 | 84.00 | -3.06 |
+| zenz-v3.2-xsmall | 85.18 | 84.00 | -1.18 |
+| ZeroCon Nano v4.2b Q8 | 82.12 | 83.33 | +1.22 |
+| jinen-v2-small-karukan (r18) | 85.76 | 82.67 | -3.10 |
+| shuntelligence-M5 | 84.24 | 82.67 | -1.57 |
+| ZeroCon Nano v4.2b IQ4_emb8 | 80.71 | 82.67 | +1.96 |
+| zenz-v2.5-xsmall | 83.76 | 82.00 | -1.76 |
+| ZeroCon Nano v4.5 Q8 | 82.82 | 82.00 | -0.82 |
+| jinen-v2-small | 83.88 | 81.33 | -2.55 |
+| zenz-v3.1-xsmall | 83.53 | 81.33 | -2.20 |
+| genmai-90M | 86.24 | 80.67 | -5.57 |
+| jinen-v1-small | 81.06 | 79.33 | -1.73 |
+| jinen-v2-xsmall | 80.35 | 79.33 | -1.02 |
+| mio-zenz-v1-small | 78.35 | 74.67 | -3.69 |
+| 30行平均 | 86.06 | 84.18 | -1.88 |
 
-- 新規150問の30行平均は 75.00% で、既存850問の 74.96% より 0.04pt 高い（新規150問の30行の範囲は 64.00〜80.00%）。
+- 新規150問の30行平均は 84.18% で、既存850問の 86.06% より 1.88pt 低い（新規150問の30行の範囲は 74.67〜89.33%）。
 - 新規150問の中でも、1文内の同音異義語の書き分け（`double-homophone`）や複数文・長文脈（`multi_sentence`）が難所になっている。
 
 ## 4. 層別・カテゴリ別の内訳（30行平均）
@@ -105,72 +106,72 @@
 
 | stratum | n | 30行平均 | 最小 | 最大 | 最上位モデル |
 |---|---:|---:|---:|---:|---|
-| `smartphone_short` | 200 | 69.77 | 62.00 | 73.50 | zenz-v3.2-small |
-| `spoken` | 100 | 77.83 | 63.00 | 83.00 | mitsume-v1-nano |
-| `business` | 100 | 79.80 | 71.00 | 87.00 | genmai-90M |
-| `tech_web` | 100 | 77.00 | 56.00 | 83.00 | Hoshiyomi-zenz-v3.2-small_v6 |
-| `proper_noun` | 100 | 76.27 | 61.00 | 85.00 | jinen-v2-xsmall |
-| `numeric_units` | 100 | 78.90 | 67.00 | 88.00 | zenz-v3.2-small |
-| `orthography` | 100 | 70.03 | 61.00 | 76.00 | kanakanji-edge-33m |
-| `long_context` | 200 | 75.15 | 58.50 | 85.00 | zenz-v3.2-small |
+| `smartphone_short` | 200 | 84.52 | 78.00 | 89.50 | zenz-v3.1-small |
+| `spoken` | 100 | 91.97 | 79.00 | 97.00 | sweet-zenz-v1.2-small |
+| `business` | 100 | 85.23 | 78.00 | 90.00 | mitsume-v1-xsmall |
+| `tech_web` | 100 | 82.97 | 62.00 | 88.00 | Hoshiyomi-zenz-v3.2-small_v6 |
+| `proper_noun` | 100 | 86.23 | 73.00 | 94.00 | jinen-v2-small-karukan (r18) |
+| `numeric_units` | 100 | 87.57 | 75.00 | 97.00 | ZeroCon Standard v4.2b Q8 |
+| `orthography` | 100 | 90.17 | 84.00 | 94.00 | Hoshiyomi-zenz-v3.2-small_v6 |
+| `long_context` | 200 | 82.30 | 66.50 | 91.50 | zenz-v3.2-small |
 
 ### 4.2 細分類（category）
 
 | category | n | 30行平均 | 最小 | 最大 |
 |---|---:|---:|---:|---:|
-| `compound_kana` | 23 | 47.10 | 34.78 | 60.87 |
-| `over_kanji_hiragana_open` | 42 | 60.48 | 47.62 | 66.67 |
 | `latin_abbrev` | 35 | 64.29 | 8.57 | 82.86 |
-| `unpredictable_name` | 22 | 64.39 | 45.45 | 86.36 |
-| `multi_sentence` | 58 | 68.22 | 44.83 | 81.03 |
-| `contraction` | 30 | 69.00 | 50.00 | 83.33 |
-| `sns_memo` | 51 | 69.41 | 62.75 | 76.47 |
-| `ijidokun` | 28 | 70.00 | 53.57 | 82.14 |
-| `daily_chat` | 58 | 70.80 | 63.79 | 77.59 |
-| `internal_chat` | 28 | 73.57 | 60.71 | 82.14 |
-| `document_style` | 42 | 73.65 | 38.10 | 88.10 |
-| `counters` | 28 | 74.05 | 57.14 | 85.71 |
-| `person_work_brand` | 28 | 76.79 | 60.71 | 85.71 |
-| `cold_start_short` | 49 | 76.87 | 63.27 | 85.71 |
-| `paragraph_bullets` | 42 | 76.90 | 54.76 | 90.48 |
-| `meeting_schedule` | 22 | 77.42 | 63.64 | 86.36 |
-| `hiragana_open` | 28 | 77.50 | 67.86 | 89.29 |
-| `conversational` | 35 | 77.52 | 62.86 | 82.86 |
-| `web_ui_terms` | 30 | 78.89 | 73.33 | 83.33 |
-| `latest_terms` | 22 | 79.55 | 63.64 | 86.36 |
-| `unit_symbol` | 23 | 79.86 | 52.17 | 95.65 |
-| `time_date_price` | 28 | 80.48 | 67.86 | 85.71 |
-| `right_context_boundary` | 58 | 81.90 | 74.14 | 89.66 |
-| `kanji_vs_arabic` | 21 | 82.22 | 61.90 | 95.24 |
-| `place_station_facility` | 28 | 82.50 | 57.14 | 92.86 |
-| `email_greeting` | 28 | 84.05 | 75.00 | 92.86 |
-| `honorific_auxiliary` | 22 | 84.70 | 68.18 | 95.45 |
-| `okurigana` | 21 | 85.24 | 71.43 | 90.48 |
-| `voice_transcription` | 35 | 85.71 | 74.29 | 94.29 |
+| `ijidokun` | 28 | 70.83 | 57.14 | 82.14 |
+| `unpredictable_name` | 22 | 71.06 | 50.00 | 90.91 |
+| `internal_chat` | 28 | 74.88 | 60.71 | 85.71 |
+| `multi_sentence` | 58 | 74.89 | 46.55 | 86.21 |
+| `counters` | 28 | 76.19 | 57.14 | 89.29 |
+| `sns_memo` | 51 | 76.73 | 70.59 | 82.35 |
+| `daily_chat` | 58 | 78.45 | 72.41 | 84.48 |
+| `document_style` | 42 | 79.13 | 38.10 | 95.24 |
+| `meeting_schedule` | 22 | 81.97 | 68.18 | 90.91 |
+| `paragraph_bullets` | 42 | 85.24 | 59.52 | 97.62 |
+| `voice_transcription` | 35 | 87.24 | 80.00 | 94.29 |
 | `dev_terms` | 35 | 88.10 | 80.00 | 97.14 |
+| `unit_symbol` | 23 | 88.41 | 60.87 | 100.00 |
+| `person_work_brand` | 28 | 88.45 | 75.00 | 96.43 |
+| `cold_start_short` | 49 | 89.25 | 77.55 | 95.92 |
+| `right_context_boundary` | 58 | 89.89 | 82.76 | 96.55 |
+| `place_station_facility` | 28 | 90.00 | 64.29 | 100.00 |
+| `email_greeting` | 28 | 90.12 | 82.14 | 92.86 |
+| `contraction` | 30 | 92.44 | 70.00 | 100.00 |
+| `kanji_vs_arabic` | 21 | 93.65 | 71.43 | 100.00 |
+| `time_date_price` | 28 | 93.69 | 78.57 | 100.00 |
+| `latest_terms` | 22 | 93.79 | 77.27 | 100.00 |
+| `honorific_auxiliary` | 22 | 95.45 | 86.36 | 100.00 |
+| `conversational` | 35 | 96.29 | 82.86 | 100.00 |
+| `okurigana` | 21 | 96.51 | 90.48 | 100.00 |
+| `over_kanji_hiragana_open` | 42 | 96.83 | 88.10 | 100.00 |
+| `compound_kana` | 23 | 97.25 | 91.30 | 100.00 |
+| `web_ui_terms` | 30 | 98.78 | 93.33 | 100.00 |
+| `hiragana_open` | 28 | 98.93 | 96.43 | 100.00 |
 
 ### 4.3 難易度・文脈・文脈長・追加辞書
 
 | 区分 | 値 | n | 30行平均 | 最小 | 最大 |
 |---|---|---:|---:|---:|---|
-| 難易度 | d1 | 135 | 94.96 | 85.93 | 98.52 |
-| 難易度 | d2 | 598 | 70.91 | 61.37 | 77.26 |
-| 難易度 | d3 | 267 | 73.95 | 65.92 | 79.78 |
-| 文脈 | none | 417 | 63.41 | 53.00 | 70.02 |
-| 文脈 | left | 385 | 82.09 | 72.99 | 86.49 |
-| 文脈 | both | 198 | 85.47 | 78.28 | 89.90 |
-| 文脈長 | 0 (none) | 417 | 63.41 | 53.00 | 70.02 |
-| 文脈長 | 1-19 | 415 | 83.45 | 76.14 | 87.23 |
-| 文脈長 | 20-39 | 65 | 82.82 | 67.69 | 90.77 |
-| 文脈長 | 40-59 | 76 | 83.73 | 72.37 | 90.79 |
-| 文脈長 | 60+ | 27 | 79.51 | 66.67 | 85.19 |
-| 追加辞書 | False | 887 | 75.97 | 66.97 | 81.29 |
-| 追加辞書 | True | 113 | 67.08 | 53.10 | 76.11 |
+| 難易度 | d1 | 135 | 96.02 | 86.67 | 99.26 |
+| 難易度 | d2 | 598 | 85.70 | 78.60 | 91.14 |
+| 難易度 | d3 | 267 | 80.77 | 71.54 | 86.89 |
+| 文脈 | none | 417 | 79.98 | 70.74 | 85.13 |
+| 文脈 | left | 385 | 89.80 | 81.04 | 93.51 |
+| 文脈 | both | 198 | 90.17 | 82.83 | 94.95 |
+| 文脈長 | 0 (none) | 417 | 79.98 | 70.74 | 85.13 |
+| 文脈長 | 1-19 | 415 | 90.76 | 84.58 | 93.73 |
+| 文脈長 | 20-39 | 65 | 89.08 | 73.85 | 98.46 |
+| 文脈長 | 40-59 | 76 | 86.23 | 75.00 | 93.42 |
+| 文脈長 | 60+ | 27 | 89.63 | 85.19 | 92.59 |
+| 追加辞書 | False | 887 | 87.03 | 79.26 | 91.66 |
+| 追加辞書 | True | 113 | 75.90 | 63.72 | 84.07 |
 
 ## 5. 天井・床と検討事項
 
-- 全30行が正解した問題: 379問（37.90%）。全30行が不正解の問題: 63問（6.30%）。21行以上が正解: 728問、12行未満のみ正解: 199問。
-- 全30行が正解した問題は 379問（37.90%）で、23評価行時点の 432問（43.20%）・難易度調整前の 627問（62.70%）から減った。残る全員正解は主に d1（基本・維持枠）と、一部の易しめの d2 である。2026-12-21 の全1,000問監査で表記揺れ許容（acceptable）の見直しも反映済み。
+- 全30行が正解した問題: 485問（48.50%）。全30行が不正解の問題: 26問（2.60%）。21行以上が正解: 854問、12行未満のみ正解: 88問。
+- 全30行が正解した問題は 485問（48.50%）で、表記揺れ許容の追加前の 379問（37.90%）から増えた（23評価行時点の 432問（43.20%）・難易度調整前の 627問（62.70%））。残る全員正解は主に d1（基本・維持枠）と、一部の易しめの d2 である。2026-12-21 の全1,000問監査で表記揺れ許容（acceptable）の見直しも反映済み。
 - 難易度ラベルは作問時の主観的な見積もりであり、実測の難度と完全には一致しない問題がある。層別の実測は `docs/ime-bench-v1-eval-breakdowns.csv` を参照。
 
 ## 6. 再現方法

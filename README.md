@@ -41,20 +41,20 @@ configs:
 
 ## 実測結果のまとめ（2026-12-22 時点）
 
-スマートフォン向けの軽量モデルを中心に、30モデル（30評価行）を実測しました。2026-12-22 に軽量〜中量7モデル（`genmai-90M`、`Hoshiyomi-zenz-v3.2-small_v6`、`mio-zenz-v1-small`、`zenzai-plus-base`、`daifuku-prototype-v1 (ctx256 IQ4_XS)`、`jinen-v2-small-karukan (r18)`、`jinen-v1-small`）を追加しています。推論は各モデルの推奨構成で行い、基本は貪欲法（greedy decoding）、`genmai-90M` のみ推奨のビーム探索（beam=5）です。詳細は [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を参照してください。
+スマートフォン向けの軽量モデルを中心に、30モデル（30評価行）を実測しました。2026-12-22 に軽量〜中量7モデル（`genmai-90M`、`Hoshiyomi-zenz-v3.2-small_v6`、`mio-zenz-v1-small`、`zenzai-plus-base`、`daifuku-prototype-v1 (ctx256 IQ4_XS)`、`jinen-v2-small-karukan (r18)`、`jinen-v1-small`）を追加しています。推論は各モデルの推奨構成で行い、基本は貪欲法（greedy decoding）、`genmai-90M` のみ推奨のビーム探索（beam=5）です。同日、同じ語・同じ意味の標準的なひらがな/漢字・送り仮名の表記揺れ（たぶん/多分、おいしい/美味しい、けっこう/結構、きれい/綺麗 など）を許容回答に追加し、矛盾する禁止表記を外して全30評価行を再採点しました（モデルの再推論は行わず、予測ログは変更していません）。同音異義語・異字同訓・誤変換・誤った送り仮名・全角半角数字・英字の大小文字は引き続き厳格に判定します。詳細は [`docs/ime-bench-v1-eval-report.md`](docs/ime-bench-v1-eval-report.md) と [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) を参照してください。
 
 ![全30評価行の比較グラフ](docs/ime-bench-v1-1000-comparison.png)
 
-- 通常入力1,000問の正解率（strict Acc@1）：30行の平均 74.97%、範囲 65.90〜80.30%
-  - 1位は `zenz-v3.2-small` 80.30%、続いて `Hoshiyomi-zenz-v3.2-small_v6` 79.20%、`ZeroCon Standard v4.2b Q8` 78.90% です。
-  - `zenz-v3.5-xsmall` は 75.50%（755/1,000、30行中17位）で、`zenz-v3.2-small` 80.30% と 4.80pt の差があり、`zenz-v3.2-xsmall` 73.50%（20位）を +2.00pt 上回ります。
-- 2026-12-22 に追加した7モデル：`Hoshiyomi-zenz-v3.2-small_v6` 79.20%（2位）、`zenzai-plus-base` 78.30%（6位）、`genmai-90M` と `daifuku-prototype-v1 (ctx256 IQ4_XS)` 76.40%（14位・15位）、`jinen-v2-small-karukan (r18)` 74.40%（19位）、`jinen-v1-small` 68.50%（29位）、`mio-zenz-v1-small` 65.90%（30位）。`zenzai-plus-base` はベース版のため、予測が `zenz-v2.5-small` と全1,000問で一致しました。`genmai-90M` はビーム探索（beam=5、40文字超の読みは分割）、`Hoshiyomi-zenz-v3.2-small_v6` は zenz-v3.2形式（右文脈タグ付き）、`mio-zenz-v1-small` は zenz-v3.1形式（文末の `<|endoftext|>` で停止）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` は n_ctx=256、`jinen-v2-small-karukan (r18)` と `jinen-v1-small` は jinen形式（NFKC）で推論しました。
+- 通常入力1,000問の正解率（strict Acc@1）：30行の平均 85.78%、範囲 77.80〜90.30%
+  - 1位は `zenz-v3.2-small` 90.30%、続いて `ZeroCon Standard v4.2b Q8` 89.60%、`Hoshiyomi-zenz-v3.2-small_v6` 89.60% です。
+  - `zenz-v3.5-xsmall` は 87.20%（872/1,000、30行中13位）で、`zenz-v3.2-small` 90.30% と 3.10pt の差があり、`zenz-v3.2-xsmall` 85.00%（19位）を +2.20pt 上回ります。
+- 2026-12-22 に追加した7モデル：`Hoshiyomi-zenz-v3.2-small_v6` 89.60%（3位）、`zenzai-plus-base` 87.80%（12位）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` 86.60%（16位）、`genmai-90M` 85.40%（17位）、`jinen-v2-small-karukan (r18)` 85.30%（18位）、`jinen-v1-small` 80.80%（28位）、`mio-zenz-v1-small` 77.80%（30位）。`zenzai-plus-base` はベース版のため、予測が `zenz-v2.5-small` と全1,000問で一致しました。`genmai-90M` はビーム探索（beam=5、40文字超の読みは分割）、`Hoshiyomi-zenz-v3.2-small_v6` は zenz-v3.2形式（右文脈タグ付き）、`mio-zenz-v1-small` は zenz-v3.1形式（文末の `<|endoftext|>` で停止）、`daifuku-prototype-v1 (ctx256 IQ4_XS)` は n_ctx=256、`jinen-v2-small-karukan (r18)` と `jinen-v1-small` は jinen形式（NFKC）で推論しました。
 - 既存850問と新規150問の比較（30行平均）
-  - 既存850問：74.96%
-  - 新規150問：75.00%（既存850問より 0.04pt 高い）
+  - 既存850問：86.06%
+  - 新規150問：84.18%（既存850問より 1.88pt 低い）
   - 新規150問は、同音異義語（文脈依存）・1文内の同音異義語・長文脈・複数文・複合名詞・誤変換しやすいビジネス／口語／固有表現を中心に、やや難しめ（d1 7 / d2 60 / d3 83）で作問しています。
-- 難易度調整：当時の全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）に入れ替えました。層とカテゴリの構成、総数1,000問は変えずに、上位モデルの正解率を 80%前後に調整しています。
-- 層別の傾向：`smartphone_short` の30行平均が 69.77% で最も低く、続いて `orthography` 70.03%、`long_context` 75.15% でした。`long_context` の中では複数文の `multi_sentence` が 68.22% です。全30行が正解した問題は 379問（37.90%）です。
+- 難易度調整：当時の全23モデルが正解していた222問（d2・d3）を、日常・実務で差がつく実用難問（同音異義語の書き分け・ひらがなで書く語・表記ゆれ・長文脈・固有表現など）に入れ替えました。層とカテゴリの構成、総数1,000問は変えずに、難易度調整時点の上位モデルの正解率を 80%前後に調整しました。表記揺れ許容回答の追加・再採点後は、30行平均 85.78%、最上位 `zenz-v3.2-small` 90.30% です。
+- 層別の傾向：`long_context` の30行平均が 82.30% で最も低く、続いて `tech_web` 82.97%、`smartphone_short` 84.52% でした。`long_context` の中では複数文の `multi_sentence` が 74.89% です。表記の規範を扱う `orthography` 層は 90.17%（`hiragana_open` 98.93%、`okurigana` 96.51%、`compound_kana` 97.25%）になり、同音異義語・異字同訓を扱う `ijidokun` は 70.83% のまま厳格に残っています。全30行が正解した問題は 485問（48.50%）です。
 - 端数処理：パーセンテージと pt の差は、正解数から計算した割合を小数第3位で四捨五入し、小数第2位まで表示しています。
 
 同梱の `scripts/build_results_v1_1000.py` を実行すると、`predictions/` の30ファイルから [`docs/ime-bench-v1-eval-results.csv`](docs/ime-bench-v1-eval-results.csv) と [`docs/ime-bench-v1-eval-breakdowns.csv`](docs/ime-bench-v1-eval-breakdowns.csv) と同一内容の CSV を再生成できます（出力先の既定は `results/`、集計 JSON は `docs/ime-bench-v1-eval-summary.json` と同一内容です）。
@@ -91,14 +91,14 @@ configs:
 
 ### データファイルのサイズとハッシュ
 
-`ime-bench-v1-1000.jsonl` は凍結済みの本体です（805,618 bytes / SHA-256 `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります。2026-12-21 に通常入力1,000問の構成へ整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました。同日、全1,000問の表記揺れ許容（`acceptable`）を見直し、文脈の自然化修正を20問に施して、該当20問を全23評価行で再推論しました。続いて、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現も修正して、該当2問を全23評価行で再推論しました。さらに、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替え、該当222問を全23評価行で再推論しました。2026-12-22 には軽量〜中量7モデルを追加して全30評価行としました（データ本体 `ime-bench-v1-1000.jsonl` は変更していません）。
+`ime-bench-v1-1000.jsonl` は凍結済みの本体です（939,224 bytes / SHA-256 `e92df5da0ab6ad6b40f10c9c0c10129ce715813ee8300341685394e54a441e4c`）。改訂履歴は [`docs/ime-bench-v1-spec.md`](docs/ime-bench-v1-spec.md) §11 にあります。2026-12-21 に通常入力1,000問の構成へ整理し、名称を「日本語かな漢字変換ベンチマーク」に統一しました。同日、全1,000問の表記揺れ許容（`acceptable`）を見直し、文脈の自然化修正を20問に施して、該当20問を全23評価行で再推論しました。続いて、c-0857 の文脈・入力・正解を自然な文脈へ修正し、c-0717 の重複表現も修正して、該当2問を全23評価行で再推論しました。さらに、全23モデルが正解していた222問（d2・d3）を実用難問へ入れ替え、該当222問を全23評価行で再推論しました。2026-12-22 には軽量〜中量7モデルを追加して全30評価行としました。続いて同日、表記揺れ許容回答（`acceptable`）の追加（391問・1,279件）と、それに矛盾する禁止表記（`forbidden`）の削除（147問・162件）を行い、予測ログは変えずに全30評価行を再採点しました。
 
 | ファイル | 行数 | バイト数 | SHA-256 |
 |---|---:|---:|---|
-| `data/ime-bench-v1-1000.jsonl` | 1,000 | 805,618 | `cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde` |
+| `data/ime-bench-v1-1000.jsonl` | 1,000 | 939,224 | `e92df5da0ab6ad6b40f10c9c0c10129ce715813ee8300341685394e54a441e4c` |
 
 - 問題セットは分割せず、全1,000問を1本にまとめています。
-- 先頭850問（c-0001〜c-0850）に当たる先頭850行は 672,699 bytes / SHA-256 `0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576` です（2026-12-21 の全1,000問監査・c-0717 の重複表現修正・222問の入れ替えを反映）。
+- 先頭850問（c-0001〜c-0850）に当たる先頭850行は 776,730 bytes / SHA-256 `384b62db75c651d4ce1bd3e461a6da06866d545da310e41c1de7393d64b4d1e9` です（2026-12-22 の表記揺れ許容回答追加を反映）。
 
 ### 各レコードの項目
 
@@ -108,7 +108,7 @@ configs:
 - `track`：問題の種類（全問 `clean` = 通常入力）
 - `stratum`：場面や問題の層 / `category`：細かい分類
 - `input`：入力する読み（全角カタカナ）
-- `expected`：正解 / `acceptable`：許容する表記の配列（最大8件） / `forbidden`：含まれると不正解となる禁止表記の配列（部分一致で判定）
+- `expected`：正解 / `acceptable`：許容する表記の配列（最大128件） / `forbidden`：含まれると不正解となる禁止表記の配列（部分一致で判定）
 - `left_context` / `right_context`：左右の文脈 / `context_type`：文脈の種類（`none` なし / `left` 左のみ / `both` 左右）
 - `tags`：難所のタグ / `difficulty`：難易度（1〜3、1がやさしい） / `unit`：文の単位 / `requires_addon_dict`：追加辞書がないと解けない語を含むか
 - `expected_action`：その問で求める動作（全問 `convert` = 変換）
@@ -118,7 +118,7 @@ configs:
 
 テスト問題がモデルの学習データに含まれていると、実力以上に高いスコアが出てしまいます。本ベンチマークは「学習データとの重複はゼロ」とまでは言い切れません。
 
-全1,000問が書き下ろしであることを確認するため、2026-12-21 に手元の外部データ 33ファイル（延べ 285,333件）と照合しました。比較したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字の連続一致（12-gram）の有無です。
+全1,000問が書き下ろしであることを確認するため、2026-12-21 に手元の外部データ 33ファイル（延べ 285,333件）と照合し、2026-12-22 の表記揺れ許容回答の追加後に再照合しました。比較したのは、正規化したうえでの完全一致（文全体・正解や許容表記・入力の読み）と、12文字の連続一致（12-gram）の有無です。
 
 - 新規150問（c-0851〜c-1000）の完全一致・12-gram 一致は 0件です。
 - 全1,000問でも、文全体の流用は 0件です。完全一致・12-gram 一致は、定型の挨拶やビジネス表現、よくある言い回しの重なりに限られ、ID範囲は既存850問（c-0001〜c-0850）のものだけです。最長の共通部分は表記で17文字、読みで15文字でした。該当する ID や内容は [`docs/ime-bench-v1-validation-report.md`](docs/ime-bench-v1-validation-report.md) の §5 と [`docs/ime-bench-v1-overlap-report.json`](docs/ime-bench-v1-overlap-report.json) を参照してください。

@@ -29,12 +29,12 @@ ROOT = os.path.dirname(BASE)
 sys.path.insert(0, BASE)
 import v1lib as V  # noqa: E402
 
-# 凍結データの期待ハッシュ（2026-12-21 難易度調整（222問入れ替え）後）
+# 凍結データの期待ハッシュ（2026-12-22 表記揺れ許容回答の追加後）
 EXPECTED_SHA256 = {
-    "ime-bench-v1-1000.jsonl": "cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde",
+    "ime-bench-v1-1000.jsonl": "e92df5da0ab6ad6b40f10c9c0c10129ce715813ee8300341685394e54a441e4c",
 }
-# 先頭850問（c-0001〜c-0850）の先頭850行のハッシュ（2026-12-21 難易度調整（222問入れ替え）後、666,632 bytes）。
-EXPECTED_PREFIX850 = (672699, "0e95bca0e1a3c1e1756dba12b4bdcf69e68b286d0be08cf7e31e7c042fa16576")
+# 先頭850問（c-0001〜c-0850）の先頭850行のハッシュ（2026-12-22 表記揺れ許容回答の追加後、776,730 bytes）。
+EXPECTED_PREFIX850 = (776730, "384b62db75c651d4ce1bd3e461a6da06866d545da310e41c1de7393d64b4d1e9")
 
 OBSOLETE_FILES = (
     "ime-bench-v1-clean-850.jsonl",

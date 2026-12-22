@@ -129,8 +129,8 @@ def validate_common(records):
             errs.append((rid, "bad unit", r["unit"]))
         if not r["tags"] or any(t not in TAG_VOCAB for t in r["tags"]):
             errs.append((rid, "bad tags", r["tags"]))
-        if len(r["acceptable"]) > 8:
-            errs.append((rid, "acceptable >8"))
+        if len(r["acceptable"]) > 128:
+            errs.append((rid, "acceptable >128"))
         refs = [r["expected"]] + r["acceptable"]
         if len(set(refs)) != len(refs):
             errs.append((rid, "duplicate refs", refs))

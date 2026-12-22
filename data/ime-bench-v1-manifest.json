@@ -38,6 +38,14 @@
       "kind": "全員正解だった222問を実用難問へ入れ替え・全23評価行で再推論",
       "changed_ids": "c-0001〜c-1000 のうち222問（d2・d3、全23モデル正解）を同一IDのまま差し替え（層・カテゴリの内訳は維持）",
       "summary": "全1,000問のうち、全23モデルで全員正解（23/23）だった d2・d3 の222問を、日常・実務で差がつく実用難問（同音異義語・異字同訓の書き分け、ひらがなで書く語、送り仮名と表記ゆれ、助数詞と数字表記、ビジネス・技術・固有名詞の読み、長文脈での判別など）へ入れ替えた。層・カテゴリ構成と総数は変えず、差し替え対象は既存のID（c-0001〜c-1000）のまま更新した。差し替えた222問は全23評価行で再推論し、予測ログ・評価CSV・内訳CSV・集計JSON・評価レポート・検証レポートを再生成した。上位モデル zenz-v3.2-small の strict Acc@1 は 91.80% から 80.30% になり、23行平均は 88.74% から 75.21%、全23行が正解した問題は 627問 から 432問 になった。"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "表記揺れ許容回答（acceptable）の追加と30評価行の再集計",
+      "changed_ids": "acceptable 追加 391問・1279件、forbidden 削除 147問・162件",
+      "summary": "ユーザー決定「表記揺れを許容回答に追加して再集計する（純粋な変換力で比べ直す）」に基づき、全1,000問について同じ語・同じ意味の標準的なひらがな/漢字・送り仮名の表記揺れを acceptable に追加し、矛盾する forbidden（多分・綺麗・結構・美味しい・一旦 など）を外した。同音異義語・異字同訓・誤変換・誤った送り仮名・全角半角数字・英字の大小文字は引き続き許容しない。予測ログ predictions/*.json は変更せず、30評価行を再集計した。",
+      "acceptable_max_items": 95,
+      "forbidden_removed_entries": 162
     }
   ],
   "total_questions": 1000,
@@ -161,8 +169,8 @@
       "all_inputs_katakana_only": true,
       "hiragana_chars_in_input": 0
     },
-    "acceptable_nonempty": 408,
-    "acceptable_empty": 592,
+    "acceptable_nonempty": 649,
+    "acceptable_empty": 351,
     "new_150": {
       "difficulty": {
         "1": 7,
@@ -202,7 +210,8 @@
         "unit-symbol": 6,
         "unpredictable-name": 3
       }
-    }
+    },
+    "acceptable_max_items": 95
   },
   "clean_stratum_table": {
     "smartphone_short": {
@@ -312,9 +321,9 @@
   },
   "files": {
     "ime-bench-v1-1000.jsonl": {
-      "bytes": 805618,
-      "sha256": "cd632b20e5aadc32a5ba954f5bed28dfaa9a9c0aff504084845cce9c43898fde",
-      "md5": "344c80c26ce8fde3e3612b096d0aa022",
+      "bytes": 939224,
+      "sha256": "e92df5da0ab6ad6b40f10c9c0c10129ce715813ee8300341685394e54a441e4c",
+      "md5": "0b1f36ab755a4dcdeff350eca583944e",
       "lines": 1000
     }
   },
@@ -417,7 +426,7 @@
     "record_license_field_note": "全1,000問のレコード内 license フィールドは CC BY 4.0 に統一済み（spec・本 manifest の license、JSONL の3者で一致）。"
   },
   "overlap_check": {
-    "target_file": "data/ime-bench-v1-1000.jsonl",
+    "target_file": "japanese-flick-kanakanji-benchmark-release/data/ime-bench-v1-1000.jsonl",
     "target_questions": 1000,
     "ngram_n": 12,
     "normalization": {
@@ -1768,11 +1777,12 @@
     },
     "ngram_12": {
       "surface": {
-        "match_entries": 73,
-        "distinct_target_ids": 38,
+        "match_entries": 81,
+        "distinct_target_ids": 39,
         "ids": [
           "ime-bench-v1-c-0110",
           "ime-bench-v1-c-0112",
+          "ime-bench-v1-c-0126",
           "ime-bench-v1-c-0204",
           "ime-bench-v1-c-0256",
           "ime-bench-v1-c-0257",
@@ -1824,6 +1834,7 @@
           ],
           "Tatoeba 日本語文（一般文コーパス）": [
             "ime-bench-v1-c-0112",
+            "ime-bench-v1-c-0126",
             "ime-bench-v1-c-0204",
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0257",
@@ -1889,6 +1900,7 @@
           ],
           "surface": [
             "ime-bench-v1-c-0112",
+            "ime-bench-v1-c-0126",
             "ime-bench-v1-c-0204",
             "ime-bench-v1-c-0256",
             "ime-bench-v1-c-0257",
@@ -1972,9 +1984,10 @@
             ]
           },
           "Tatoeba 日本語文（一般文コーパス）": {
-            "distinct_target_ids": 33,
+            "distinct_target_ids": 34,
             "ids": [
               "ime-bench-v1-c-0112",
+              "ime-bench-v1-c-0126",
               "ime-bench-v1-c-0204",
               "ime-bench-v1-c-0256",
               "ime-bench-v1-c-0257",
@@ -2084,6 +2097,30 @@
             "gram_count": 1
           },
           {
+            "id": "ime-bench-v1-c-0126",
+            "view": "acceptable",
+            "source_count": 1,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）"
+            ],
+            "source_kinds": [
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "147685",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "出来るだけゆっくり話して"
+            ],
+            "gram_count": 1
+          },
+          {
             "id": "ime-bench-v1-c-0204",
             "view": "full",
             "source_count": 1,
@@ -2344,6 +2381,73 @@
               "ましてありがとうございま"
             ],
             "gram_count": 2
+          },
+          {
+            "id": "ime-bench-v1-c-0259",
+            "view": "acceptable",
+            "source_count": 7,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）",
+              "ZeroConvert-IME"
+            ],
+            "source_kinds": [
+              "full",
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11557416",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "172438",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "8415545",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "4",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "4",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "4",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "4",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "、ご確認のほどよろしくお",
+              "ご確認のほどよろしくお願",
+              "のほどよろしくお願いしま",
+              "ほどよろしくお願いします",
+              "申し訳ございませんが、ご",
+              "確認のほどよろしくお願い"
+            ],
+            "gram_count": 6
           },
           {
             "id": "ime-bench-v1-c-0259",
@@ -3458,6 +3562,179 @@
           },
           {
             "id": "ime-bench-v1-c-0304",
+            "view": "acceptable",
+            "source_count": 34,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）",
+              "ZeroConvert-IME",
+              "so-5699 の既存公開データセット群"
+            ],
+            "source_kinds": [
+              "full",
+              "left",
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10610336",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10899723",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "172435",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "348664",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "9211475",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/conversion.jsonl",
+                "id": "458",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/parity_cases.jsonl",
+                "id": "17",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/parity_cases.jsonl",
+                "id": "18",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "13",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "2",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "2",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "29",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "29",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "4",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/common/predictive.jsonl",
+                "id": "4",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "13",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "2",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "2",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "29",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "29",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "4",
+                "kind": "full"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/predictive_testset.jsonl",
+                "id": "4",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/benchmarks/research/typo_testset.jsonl",
+                "id": "3",
+                "kind": "surface"
+              },
+              {
+                "group": "ZeroConvert-IME",
+                "file": "ime-bench-src/ZeroConvert-IME/data/kana_kanji_hard_context_testset.jsonl",
+                "id": "228",
+                "kind": "surface"
+              },
+              {
+                "group": "so-5699 の既存公開データセット群",
+                "file": "hf-crosslink8/data/dokeiiongo.jsonl",
+                "id": "1090",
+                "kind": "full"
+              }
+            ],
+            "matched_grams": [
+              "、よろしくお願いいたしま",
+              "よろしくお願いいたします"
+            ],
+            "gram_count": 2
+          },
+          {
+            "id": "ime-bench-v1-c-0304",
             "view": "full",
             "source_count": 34,
             "source_groups": [
@@ -3858,6 +4135,39 @@
           },
           {
             "id": "ime-bench-v1-c-0309",
+            "view": "acceptable",
+            "source_count": 2,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）",
+              "so-5699 の既存公開データセット群"
+            ],
+            "source_kinds": [
+              "full",
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10646979",
+                "kind": "surface"
+              },
+              {
+                "group": "so-5699 の既存公開データセット群",
+                "file": "hf-crosslink8/data/hirakiwake.jsonl",
+                "id": "369",
+                "kind": "full"
+              }
+            ],
+            "matched_grams": [
+              "。しばらくお待ちください",
+              "す。しばらくお待ちくださ"
+            ],
+            "gram_count": 2
+          },
+          {
+            "id": "ime-bench-v1-c-0309",
             "view": "full",
             "source_count": 2,
             "source_groups": [
@@ -3919,6 +4229,55 @@
             "matched_grams": [
               "。しばらくお待ちください",
               "す。しばらくお待ちくださ"
+            ],
+            "gram_count": 2
+          },
+          {
+            "id": "ime-bench-v1-c-0314",
+            "view": "acceptable",
+            "source_count": 5,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）"
+            ],
+            "source_kinds": [
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10921235",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11140729",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11561424",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "123560",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "1506935",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "き、ありがとうございます",
+              "頂き、ありがとうございま"
             ],
             "gram_count": 2
           },
@@ -4632,6 +4991,179 @@
               "よろしくお願いいたします"
             ],
             "gram_count": 5
+          },
+          {
+            "id": "ime-bench-v1-c-0316",
+            "view": "acceptable",
+            "source_count": 42,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）",
+              "ZeroConvert-IME"
+            ],
+            "source_kinds": [
+              "full",
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10022374",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10022375",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10230436",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10336691",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10882187",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "10941279",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11298308",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11384796",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11384873",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11588974",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11831401",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "11900863",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "12412338",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "13178799",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "13440784",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "144795",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "150554",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "1714827",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "175585",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "182157",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "217123",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "2177218",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "2177311",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "2177313",
+                "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "222566",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "いただきありがとうござい",
+              "きありがとうございました",
+              "ただきありがとうございま",
+              "だきありがとうございまし"
+            ],
+            "gram_count": 4
           },
           {
             "id": "ime-bench-v1-c-0316",
@@ -5555,6 +6087,30 @@
           },
           {
             "id": "ime-bench-v1-c-0321",
+            "view": "acceptable",
+            "source_count": 1,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）"
+            ],
+            "source_kinds": [
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "8415545",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "申し訳ございませんが、ご"
+            ],
+            "gram_count": 1
+          },
+          {
+            "id": "ime-bench-v1-c-0321",
             "view": "full",
             "source_count": 2,
             "source_groups": [
@@ -5605,6 +6161,30 @@
             ],
             "matched_grams": [
               "申し訳ございませんが、ご"
+            ],
+            "gram_count": 1
+          },
+          {
+            "id": "ime-bench-v1-c-0421",
+            "view": "acceptable",
+            "source_count": 1,
+            "source_groups": [
+              "Tatoeba 日本語文（一般文コーパス）"
+            ],
+            "source_kinds": [
+              "surface"
+            ],
+            "matched_texts": [],
+            "sources": [
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "2595685",
+                "kind": "surface"
+              }
+            ],
+            "matched_grams": [
+              "再度ログインしてください"
             ],
             "gram_count": 1
           },
@@ -5839,7 +6419,7 @@
           {
             "id": "ime-bench-v1-c-0694",
             "view": "acceptable",
-            "source_count": 1,
+            "source_count": 2,
             "source_groups": [
               "Tatoeba 日本語文（一般文コーパス）"
             ],
@@ -5853,12 +6433,19 @@
                 "file": "zenz_ds/jpn_sentences.tsv.bz2",
                 "id": "13059155",
                 "kind": "surface"
+              },
+              {
+                "group": "Tatoeba 日本語文（一般文コーパス）",
+                "file": "zenz_ds/jpn_sentences.tsv.bz2",
+                "id": "189780",
+                "kind": "surface"
               }
             ],
             "matched_grams": [
-              "で映画を観ることにした。"
+              "で映画を観ることにした。",
+              "雨が降っていたので、いっ"
             ],
-            "gram_count": 1
+            "gram_count": 2
           },
           {
             "id": "ime-bench-v1-c-0714",
@@ -6806,7 +7393,7 @@
       "exact_full_distinct_ids": 4,
       "exact_target_distinct_ids": 9,
       "exact_input_distinct_ids": 4,
-      "ngram_surface_distinct_ids": 38,
+      "ngram_surface_distinct_ids": 39,
       "ngram_reading_distinct_ids": 10
     },
     "content_check": {
